@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gerador de Vídeo • Serviços Tech (1080×1920)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0F2A3D; --blue:#1E88E5; --light:#F5F7FA; --ink:#0b1620;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1620;color:#e7eef5;
+    font-family:Inter,"Segoe UI",Arial,sans-serif;min-height:100vh;display:flex}
+  .wrap{display:flex;gap:30px;margin:auto;padding:26px;align-items:center;
+    flex-wrap:wrap;justify-content:center}
+  canvas{height:86vh;max-height:86vh;width:auto;border-radius:30px;background:#000;
+    box-shadow:0 30px 90px rgba(0,0,0,.55);display:block}
+  .panel{width:340px;max-width:90vw}
+  h1{font-size:20px;margin:0 0 4px;font-weight:700}
+  .sub{font-size:13px;color:#8fa6b8;margin:0 0 22px;line-height:1.5}
+  label.field{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:#8fa6b8;margin:18px 0 8px;font-weight:600}
+  select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #243748;
+    background:#13212e;color:#e7eef5;font:inherit;font-size:15px}
+  button{width:100%;border:0;border-radius:14px;padding:15px 16px;font:inherit;
+    font-weight:700;font-size:16px;cursor:pointer;margin-top:12px;transition:.15s;color:#fff}
+  button:disabled{opacity:.5;cursor:default}
+  .btn-primary{background:var(--blue)} .btn-primary:hover:not(:disabled){background:#1769b8}
+  .btn-rec{background:#e23b54} .btn-rec:hover:not(:disabled){background:#c52f46}
+  .btn-ghost{background:#1b2a38;border:1px solid #2a3e50}
+  .btn-ghost:hover:not(:disabled){background:#223344}
+  .status{margin-top:16px;font-size:13px;color:#9fb6c8;min-height:40px;line-height:1.5}
+  .tag{display:inline-block;background:#13212e;border:1px solid #243748;border-radius:999px;
+    padding:4px 12px;font-size:12px;color:#9fb6c8;margin:2px 4px 2px 0}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;background:#3ddc7e}
+  hr{border:0;border-top:1px solid #1d2c3a;margin:22px 0}
+  a{color:#7fb6e8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" width="1080" height="1920"></canvas>
+
+  <div class="panel">
+    <h1>Vídeo para Reels / WhatsApp</h1>
+    <p class="sub">1080×1920 vertical · ~14s · azul/branco Serviços Tech.<br>
+       Pré-visualização ao lado roda em loop.</p>
+
+    <span class="tag"><span class="dot"></span>1080 × 1920</span>
+    <span class="tag">~14 s</span>
+    <span class="tag">MP4 / WebM</span>
+
+    <label class="field">Roteiro</label>
+    <select id="variant">
+      <option value="padrao">Versão padrão</option>
+      <option value="promo">Versão com promoção</option>
+    </select>
+
+    <button id="btnRec" class="btn-rec" disabled>● Gerar vídeo</button>
+    <button id="btnPoster" class="btn-ghost" disabled>Baixar capa (PNG)</button>
+    <button id="btnReplay" class="btn-ghost" disabled>↻ Reiniciar prévia</button>
+
+    <div class="status" id="status">Carregando fonte e logo…</div>
+
+    <hr>
+    <p class="sub" style="margin:0">
+      Dica: use o <b>Google Chrome</b> (gera MP4 direto).<br>
+      Depois é só enviar no WhatsApp / Reels e, se quiser, adicionar uma
+      trilha pelo próprio app.
+    </p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   GERADOR DE VÍDEO — SERVIÇOS TECH
+   Tudo desenhado em <canvas> 1080x1920 e exportado via MediaRecorder.
+   Para editar TEXTOS: veja o objeto VARIANTS abaixo.
+   Para editar TEMPOS: veja o array SCENES (campo dur, em segundos).
+   ============================================================ */
+
+/* ---- Logos embutidas (injetadas pelo build em base64) ---- */
+const LOGO_AZUL_URI   = "__LOGO_AZUL__";   // logo navy (fundos claros)
+const LOGO_BRANCA_URI = "__LOGO_BRANCA__"; // logo branca (fundos escuros)
+
+/* ---- Paleta oficial (DESIGN.md) ---- */
+const C = {
+  navy:'#0F2A3D', navyDark:'#0A1E2C', blue:'#1E88E5', blueDk:'#1769b8',
+  ink:'#111827', light:'#F5F7FA', white:'#FFFFFF', wa:'#25D366',
+  slate:'#5C6B7A', line:'#E2E8F0', lightBlue:'#7FB6E8'
+};
+
+/* ---- Textos dos dois roteiros ---- */
+const VARIANTS = {
+  padrao: {
+    s1: 'Seu negócio ainda não tem um site profissional?',
+    s2: 'Seus clientes pesquisam sua empresa antes de entrar em contato.',
+    eyebrow3: 'O que fazemos',
+    s3: 'Sites modernos, responsivos e com WhatsApp integrado.',
+    cards: ['Site institucional','Blog / Portal','Projetos sob medida','WhatsApp integrado'],
+    s4: 'Solicite seu orçamento pelo WhatsApp',
+    promo: 'Condição especial para novos projetos',
+    cta: 'Enviar mensagem'
+  },
+  promo: {
+    s1: 'Sua empresa precisa de uma presença online mais profissional?',
+    s2: 'Criamos sites modernos para empresas e prestadores de serviço.',
+    eyebrow3: 'O que entregamos',
+    s3: 'Site institucional, blog, portal de notícias e projetos sob medida.',
+    cards: ['Site institucional','Blog / Portal','Portal de notícias','Projetos sob medida'],
+    s4: 'Chame no WhatsApp e solicite seu orçamento',
+    promo: 'Condição especial para novos projetos',
+    cta: 'Enviar mensagem'
+  }
+};
+
+const CONTACT = 'servicostech.com.br   •   (11) 91515-5349';
+
+/* ---- Setup canvas ---- */
+const W = 1080, H = 1920, FPS = 30;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+// offscreens p/ transição (crossfade)
+const oA = document.createElement('canvas'); oA.width=W; oA.height=H; const cA = oA.getContext('2d');
+const oB = document.createElement('canvas'); oB.width=W; oB.height=H; const cB = oB.getContext('2d');
+
+/* ---- Util ---- */
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const easeOutCubic = x => 1-Math.pow(1-x,3);
+const easeInOut = x => x<0.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+const appear = (t,s,d)=>easeOutCubic(clamp((t-s)/d,0,1)); // 0..1
+
+function rr(c,x,y,w,h,r){
+  r = Math.min(r, w/2, h/2);
+  if (c.roundRect){ c.beginPath(); c.roundRect(x,y,w,h,r); return; }
+  c.beginPath();
+  c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+}
+
+function wrapText(c, text, maxW){
+  const words = text.split(' '); const lines=[]; let line='';
+  for (const w of words){
+    const test = line ? line+' '+w : w;
+    if (c.measureText(test).width > maxW && line){ lines.push(line); line=w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function headline(c, text, o){
+  c.font = `${o.weight||700} ${o.size}px Inter, "Segoe UI", Arial, sans-serif`;
+  c.textAlign='center'; c.textBaseline='middle';
+  const lines = wrapText(c, text, o.maxW);
+  const lh = o.size*(o.lineH||1.16);
+  let y = o.cy - (lines.length*lh)/2 + lh/2;
+  for (let i=0;i<lines.length;i++){
+    const a = appear(o.t, (o.start||0)+i*(o.stagger||0.12), 0.55);
+    if (a>0){
+      c.globalAlpha=a; c.fillStyle=o.color;
+      c.fillText(lines[i], o.cx, y + (1-a)*40);
+      c.globalAlpha=1;
+    }
+    y += lh;
+  }
+}
+
+function eyebrow(c, text, cx, cy, a, color){
+  if (a<=0) return;
+  c.save(); c.globalAlpha=a; c.fillStyle=color;
+  c.font='700 30px Inter, "Segoe UI", Arial'; c.textAlign='center'; c.textBaseline='middle';
+  try{ c.letterSpacing='5px'; }catch(e){}
+  c.fillText(text.toUpperCase(), cx, cy + (1-a)*-10);
+  try{ c.letterSpacing='0px'; }catch(e){}
+  c.restore();
+}
+
+function imgContain(c, img, cx, cy, maxW, maxH, a=1, dy=0){
+  if (!img || a<=0) return;
+  const r = Math.min(maxW/img.width, maxH/img.height);
+  const w = img.width*r, h = img.height*r;
+  c.globalAlpha=a; c.drawImage(img, cx-w/2, cy-h/2+dy, w, h); c.globalAlpha=1;
+}
+
+function centeredLines(c, text, cx, cy, maxW, lh, color, font){
+  c.font=font; c.fillStyle=color; c.textAlign='center'; c.textBaseline='middle';
+  const lines = wrapText(c, text, maxW);
+  const total = (lines.length-1)*lh;
+  lines.forEach((l,i)=>c.fillText(l, cx, cy - total/2 + i*lh));
+}
+
+/* ---- Fundos ---- */
+function bgLight(c){
+  const g=c.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#FFFFFF'); g.addColorStop(1, C.light);
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.fillStyle=C.blue; c.fillRect(0,0,W,8); // hairline azul topo
+}
+function bgNavy(c){
+  const g=c.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#14384F'); g.addColorStop(.55, C.navy); g.addColorStop(1, C.navyDark);
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.fillStyle=C.blue; c.fillRect(0,0,W,8);
+}
+
+/* ---- Ícones (linha azul) ---- */
+function iconBrowser(c,cx,cy,r){
+  c.save(); c.strokeStyle=C.blue; c.fillStyle=C.blue; c.lineWidth=6; c.lineCap='round';
+  const w=r*2.0, h=r*1.55, x=cx-w/2, y=cy-h/2;
+  rr(c,x,y,w,h,12); c.stroke();
+  c.beginPath(); c.moveTo(x, y+h*0.34); c.lineTo(x+w, y+h*0.34); c.stroke();
+  c.beginPath(); c.arc(x+20,y+h*0.17,5,0,7); c.arc(x+42,y+h*0.17,5,0,7); c.fill();
+  c.restore();
+}
+function iconDoc(c,cx,cy,r){
+  c.save(); c.strokeStyle=C.blue; c.lineWidth=6; c.lineCap='round';
+  const w=r*1.55, h=r*1.95, x=cx-w/2, y=cy-h/2;
+  rr(c,x,y,w,h,10); c.stroke();
+  for(let i=0;i<4;i++){ const ly=y+h*0.28+i*(h*0.165);
+    c.beginPath(); c.moveTo(x+16,ly); c.lineTo(x+w-16-(i===3?w*0.32:0),ly); c.stroke(); }
+  c.restore();
+}
+function iconNews(c,cx,cy,r){
+  c.save(); c.strokeStyle=C.blue; c.fillStyle=C.blue; c.lineWidth=6; c.lineCap='round';
+  const w=r*1.95, h=r*1.6, x=cx-w/2, y=cy-h/2;
+  rr(c,x,y,w,h,10); c.stroke();
+  rr(c,x+14,y+14,w*0.34,h*0.4,6); c.fill();           // bloco "imagem"
+  const tx=x+14+w*0.34+14;
+  for(let i=0;i<3;i++){ const ly=y+22+i*16;
+    c.beginPath(); c.moveTo(tx,ly); c.lineTo(x+w-14,ly); c.stroke(); }
+  for(let i=0;i<2;i++){ const ly=y+h*0.62+i*16;
+    c.beginPath(); c.moveTo(x+14,ly); c.lineTo(x+w-14-(i?w*0.25:0),ly); c.stroke(); }
+  c.restore();
+}
+function iconGear(c,cx,cy,r){
+  c.save(); c.translate(cx,cy); c.fillStyle=C.blue;
+  for(let i=0;i<8;i++){ c.save(); c.rotate(i*Math.PI/4); rr(c,-7,-r-2,14,16,4); c.fill(); c.restore(); }
+  c.beginPath(); c.arc(0,0,r*0.8,0,7); c.fill();
+  c.fillStyle='#FFFFFF'; c.beginPath(); c.arc(0,0,r*0.4,0,7); c.fill();
+  c.restore();
+}
+function drawIcon(c,label,cx,cy,r){
+  const L = label.toLowerCase();
+  if (L.includes('whatsapp')) return c.drawImage(IMG.waGreen, cx-r, cy-r, r*2, r*2);
+  if (L.includes('blog'))     return iconDoc(c,cx,cy,r);
+  if (L.includes('portal')||L.includes('not'))  return iconNews(c,cx,cy,r);
+  if (L.includes('projeto'))  return iconGear(c,cx,cy,r);
+  return iconBrowser(c,cx,cy,r);
+}
+
+/* ---- Card (cena 3) ---- */
+function card(c,x,y,w,h,label,a){
+  if (a<=0) return;
+  c.save(); c.globalAlpha=a; c.translate(0,(1-a)*30);
+  c.shadowColor='rgba(6,18,28,0.45)'; c.shadowBlur=44; c.shadowOffsetY=20;
+  c.fillStyle='#FFFFFF'; rr(c,x,y,w,h,28); c.fill();
+  c.shadowColor='transparent';
+  drawIcon(c, label, x+w/2, y+98, 52);
+  centeredLines(c, label, x+w/2, y+h-78, w-56, 40, C.navy, '600 33px Inter, "Segoe UI", Arial');
+  c.restore();
+}
+
+/* ---- Mockup de celular (cena 2) ---- */
+function phone(c,cx,cy,a){
+  if (a<=0) return;
+  c.save(); c.globalAlpha=a;
+  const s=0.95+0.05*a; c.translate(cx,cy); c.scale(s,s); c.translate(0,(1-a)*46/s);
+  const w=440,h=860,x=-w/2,y=-h/2;
+  c.shadowColor='rgba(6,18,28,0.5)'; c.shadowBlur=70; c.shadowOffsetY=34;
+  c.fillStyle=C.navy; rr(c,x,y,w,h,58); c.fill(); c.shadowColor='transparent';
+  const m=18, sx=x+m, sy=y+m, sw=w-2*m, sh=h-2*m;
+  c.fillStyle='#FFFFFF'; rr(c,sx,sy,sw,sh,42); c.fill();
+  c.save(); rr(c,sx,sy,sw,sh,42); c.clip();
+  // header
+  c.fillStyle=C.navy; c.fillRect(sx,sy,sw,98);
+  c.fillStyle='#fff'; c.font='700 27px Inter'; c.textAlign='left'; c.textBaseline='middle';
+  c.fillText('Serviços Tech', sx+26, sy+51);
+  c.strokeStyle='#fff'; c.lineWidth=4; c.lineCap='round';
+  for(let i=0;i<3;i++){ c.beginPath(); c.moveTo(sx+sw-66,sy+40+i*11); c.lineTo(sx+sw-30,sy+40+i*11); c.stroke(); }
+  // hero
+  const hy=sy+98; c.fillStyle='#E8F0F8'; c.fillRect(sx,hy,sw,250);
+  c.fillStyle=C.navy; rr(c,sx+28,hy+58,sw*0.62,26,7); c.fill();
+  c.fillStyle='#9DB4C6'; rr(c,sx+28,hy+102,sw*0.46,18,6); c.fill();
+  c.fillStyle=C.blue; rr(c,sx+28,hy+150,184,54,27); c.fill();
+  c.fillStyle='#fff'; c.font='600 21px Inter'; c.textAlign='center'; c.fillText('Saiba mais', sx+28+92, hy+150+28);
+  // linhas de conteúdo
+  let ly=hy+300; c.fillStyle='#E2E8F0';
+  for(let i=0;i<5;i++){ rr(c,sx+28,ly,sw-56-(i%2?90:0),16,6); c.fill(); ly+=40; }
+  c.fillStyle='#EEF3F8'; rr(c,sx+28,ly+12,sw*0.42,120,14); c.fill();
+  rr(c,sx+sw-28-sw*0.42,ly+12,sw*0.42,120,14); c.fill();
+  c.restore(); // unclip
+  // FAB whatsapp
+  const fx=sx+sw-58, fy=sy+sh-58;
+  c.fillStyle=C.wa; c.beginPath(); c.arc(fx,fy,40,0,7); c.fill();
+  c.drawImage(IMG.waWhite, fx-23, fy-23, 46, 46);
+  c.restore();
+}
+
+/* ---- Spark (estrela 4 pontas) ---- */
+function spark(c,cx,cy,r,color){
+  c.save(); c.fillStyle=color; c.translate(cx,cy); c.beginPath();
+  for(let i=0;i<8;i++){ const a=i*Math.PI/4; const rad=(i%2===0)?r:r*0.42;
+    const px=Math.cos(a)*rad, py=Math.sin(a)*rad; i?c.lineTo(px,py):c.moveTo(px,py); }
+  c.closePath(); c.fill(); c.restore();
+}
+
+/* ---- Pílula promo ---- */
+function pill(c,text,cx,cy,a){
+  if (a<=0) return;
+  c.save(); c.globalAlpha=a;
+  c.font='600 32px Inter, "Segoe UI", Arial';
+  const tw=c.measureText(text).width, padX=36, w=tw+padX*2+40, h=72, x=cx-w/2, y=cy-h/2;
+  c.fillStyle='rgba(30,136,229,0.16)'; rr(c,x,y,w,h,h/2); c.fill();
+  c.lineWidth=2; c.strokeStyle='rgba(127,182,232,0.55)'; rr(c,x,y,w,h,h/2); c.stroke();
+  spark(c, x+32, cy, 12, C.lightBlue);
+  c.fillStyle='#DCEAF8'; c.textAlign='left'; c.textBaseline='middle'; c.fillText(text, x+padX+22, cy);
+  c.restore();
+}
+
+/* ---- Botão CTA ---- */
+function ctaButton(c,text,cx,cy,a,t){
+  if (a<=0) return;
+  c.save(); c.globalAlpha=a; c.translate(cx,cy);
+  const s=1+0.018*Math.sin(t*4.5); c.scale(s,s);
+  c.font='700 40px Inter, "Segoe UI", Arial';
+  const tw=c.measureText(text).width, icon=54, gap=22, padX=58;
+  const w=tw+icon+gap+padX*2, h=104;
+  c.shadowColor='rgba(30,136,229,0.55)'; c.shadowBlur=46; c.shadowOffsetY=14;
+  c.fillStyle=C.blue; rr(c,-w/2,-h/2,w,h,h/2); c.fill(); c.shadowColor='transparent';
+  const contentW=icon+gap+tw, startX=-contentW/2;
+  c.drawImage(IMG.waWhite, startX, -icon/2, icon, icon);
+  c.fillStyle='#fff'; c.textAlign='left'; c.textBaseline='middle'; c.fillText(text, startX+icon+gap, 2);
+  c.restore();
+}
+
+/* ===================== CENAS ===================== */
+function sceneHook(c,t,V){
+  bgLight(c);
+  imgContain(c, IMG.logoAzul, W/2, 470, 440, 240, appear(t,0,0.6), (1-appear(t,0,0.6))*-18);
+  eyebrow(c, 'Criação de sites profissionais', W/2, 770, appear(t,0.25,0.5), C.blue);
+  headline(c, V.s1, {cx:W/2, cy:1080, maxW:870, size:84, color:C.navy, t, start:0.35, stagger:0.13});
+}
+function sceneProblem(c,t,V){
+  bgLight(c);
+  headline(c, V.s2, {cx:W/2, cy:540, maxW:890, size:72, color:C.navy, t, start:0.1, stagger:0.12});
+  phone(c, W/2, 1250, appear(t,0.35,0.7));
+}
+function sceneSolution(c,t,V){
+  bgNavy(c);
+  eyebrow(c, V.eyebrow3, W/2, 360, appear(t,0,0.5), C.lightBlue);
+  headline(c, V.s3, {cx:W/2, cy:610, maxW:900, size:66, color:'#FFFFFF', t, start:0.1, stagger:0.12});
+  const cw=400, ch=300, gx=44, gy=44, gw=cw*2+gx, x0=(W-gw)/2, y0=970;
+  for(let i=0;i<4;i++){
+    const col=i%2, row=(i/2|0);
+    card(c, x0+col*(cw+gx), y0+row*(ch+gy), cw, ch, V.cards[i], appear(t, 0.45+i*0.12, 0.5));
+  }
+}
+function sceneCta(c,t,V){
+  bgNavy(c);
+  imgContain(c, IMG.logoBranca, W/2, 600, 470, 290, appear(t,0,0.6), (1-appear(t,0,0.6))*-16);
+  headline(c, V.s4, {cx:W/2, cy:990, maxW:850, size:62, color:'#FFFFFF', t, start:0.25, stagger:0.12});
+  pill(c, V.promo, W/2, 1190, appear(t,0.5,0.5));
+  ctaButton(c, V.cta, W/2, 1370, appear(t,0.7,0.5), t);
+  const ca=appear(t,0.95,0.5);
+  c.save(); c.globalAlpha=ca; c.fillStyle='#9FB3C4';
+  c.font='500 33px Inter, "Segoe UI", Arial'; c.textAlign='center'; c.textBaseline='middle';
+  c.fillText(CONTACT, W/2, 1530); c.restore();
+}
+
+const SCENES = [
+  {dur:3.0, render:sceneHook},
+  {dur:3.6, render:sceneProblem},
+  {dur:4.3, render:sceneSolution},
+  {dur:3.6, render:sceneCta},
+];
+const STARTS=[]; { let a=0; for(const s of SCENES){ STARTS.push(a); a+=s.dur; } }
+const TOTAL = STARTS[STARTS.length-1] + SCENES[SCENES.length-1].dur;
+const TRANS = 0.5;
+
+function renderInto(c, idx, lt, V){
+  c.clearRect(0,0,W,H); c.save(); SCENES[idx].render(c, lt, V); c.restore();
+}
+function renderFrame(gt, V){
+  let i = SCENES.length-1;
+  for (let k=0;k<SCENES.length;k++){ if (gt < STARTS[k]+SCENES[k].dur){ i=k; break; } }
+  const lt = gt - STARTS[i];
+  const remain = (STARTS[i]+SCENES[i].dur) - gt;
+  ctx.clearRect(0,0,W,H);
+  if (i < SCENES.length-1 && remain < TRANS){
+    const p = 1 - remain/TRANS;
+    renderInto(cA, i, lt, V);
+    renderInto(cB, i+1, Math.max(0, gt-STARTS[i+1]), V);
+    ctx.globalAlpha=1; ctx.drawImage(oA,0,0);
+    ctx.globalAlpha=easeInOut(p);
+    const s=1+0.03*(1-p);
+    ctx.save(); ctx.translate(W/2,H/2); ctx.scale(s,s); ctx.translate(-W/2,-H/2);
+    ctx.drawImage(oB,0,0); ctx.restore();
+    ctx.globalAlpha=1;
+  } else {
+    renderInto(cA, i, lt, V); ctx.drawImage(oA,0,0);
+  }
+  // barra de progresso
+  ctx.fillStyle='rgba(30,136,229,0.22)'; ctx.fillRect(0,H-8,W,8);
+  ctx.fillStyle=C.blue; ctx.fillRect(0,H-8, W*(gt/TOTAL), 8);
+}
+
+/* ===================== ASSETS ===================== */
+const IMG = {};
+function loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
+function waSVG(fill){
+  const p = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.892c0 2.096.549 4.142 1.595 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.582 0 11.940-5.359 11.943-11.893a11.821 11.821 0 00-3.416-8.452";
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${fill}" d="${p}"/></svg>`);
+}
+async function ensureFonts(){
+  try{
+    await Promise.all([
+      document.fonts.load('700 84px Inter'), document.fonts.load('600 33px Inter'),
+      document.fonts.load('500 33px Inter'), document.fonts.load('700 40px Inter')
+    ]);
+    await document.fonts.ready;
+  }catch(e){}
+}
+
+/* ===================== LOOP / EXPORT ===================== */
+const $ = id => document.getElementById(id);
+let t0 = 0, exporting=false, recorder=null, chunks=[];
+const variantSel = $('variant');
+const curV = () => VARIANTS[variantSel.value];
+
+function frame(now){
+  let gt = (now - t0)/1000;
+  if (exporting){
+    if (gt >= TOTAL){ finishExport(); gt = TOTAL; }
+  } else {
+    gt = gt % TOTAL;
+  }
+  renderFrame(gt, curV());
+  requestAnimationFrame(frame);
+}
+
+function pickMime(){
+  const cands = [
+    'video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1.42E01E','video/mp4',
+    'video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'
+  ];
+  for (const m of cands) if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  return '';
+}
+function setStatus(html){ $('status').innerHTML = html; }
+
+function startExport(){
+  if (exporting) return;
+  const mime = pickMime();
+  if (!mime){ setStatus('⚠ Navegador sem suporte a gravação. Use o Google Chrome.'); return; }
+  chunks=[];
+  const stream = canvas.captureStream(FPS);
+  try{
+    recorder = new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond:12_000_000});
+  }catch(e){ recorder = new MediaRecorder(stream); }
+  recorder.ondataavailable = e=>{ if (e.data && e.data.size) chunks.push(e.data); };
+  recorder.onstop = ()=>{
+    const type = recorder.mimeType || mime;
+    const blob = new Blob(chunks, {type});
+    const ext = type.includes('mp4') ? 'mp4' : 'webm';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `servicostech-reel-${variantSel.value}-1080x1920.${ext}`;
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    const note = ext==='webm'
+      ? ' <br><b>.webm</b> gerado — se o WhatsApp/Reels não aceitar, me avise que converto p/ MP4.'
+      : '';
+    setStatus(`✅ Vídeo salvo: <b>${a.download}</b> (${(blob.size/1e6).toFixed(1)} MB).${note}`);
+    btnEnable(true);
+  };
+  exporting=true; btnEnable(false);
+  $('btnRec').textContent='● Gravando…';
+  t0 = performance.now();
+  recorder.start();
+}
+function finishExport(){
+  if (recorder && recorder.state!=='inactive') recorder.stop();
+  exporting=false;
+  t0 = performance.now();
+  $('btnRec').textContent='● Gerar vídeo';
+}
+function btnEnable(on){ ['btnRec','btnPoster','btnReplay'].forEach(id=>$(id).disabled=!on); }
+
+/* poster PNG (frame atual) */
+function savePoster(){
+  canvas.toBlob(b=>{
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b);
+    a.download=`servicostech-capa-${variantSel.value}.png`; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    setStatus('🖼️ Capa (PNG) salva.');
+  }, 'image/png');
+}
+
+/* ===================== INIT ===================== */
+(async function init(){
+  await ensureFonts();
+  try{
+    IMG.logoAzul   = await loadImg(LOGO_AZUL_URI);
+    IMG.logoBranca = await loadImg(LOGO_BRANCA_URI);
+  }catch(e){ /* logos opcionais */ }
+  IMG.waWhite = await loadImg(waSVG('#FFFFFF'));
+  IMG.waGreen = await loadImg(waSVG('#25D366'));
+
+  t0 = performance.now();
+  requestAnimationFrame(frame);
+  btnEnable(true);
+  const fmt = pickMime();
+  const fmtTxt = fmt.includes('mp4') ? 'MP4 (H.264)' : (fmt ? 'WebM' : 'indisponível');
+  setStatus(`Pronto. Formato de exportação detectado: <b>${fmtTxt}</b>.<br>Clique em <b>Gerar vídeo</b> — a prévia toca uma vez e o arquivo baixa ao final (~${TOTAL.toFixed(1)}s).`);
+
+  $('btnRec').onclick = startExport;
+  $('btnPoster').onclick = savePoster;
+  $('btnReplay').onclick = ()=>{ if(!exporting) t0=performance.now(); };
+  variantSel.onchange = ()=>{ if(!exporting) t0=performance.now(); };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --primary:#0F2A3D; --secondary:#1E88E5; --dark:#111827; --light:#F5F7FA;
+    --white:#FFFFFF; --slate:#5C6B7A; --line:#E2E8F0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px}
+  body{
+    font-family:"Inter","Segoe UI",Arial,sans-serif;
+    color:var(--dark);
+    position:relative; overflow:hidden;
+    background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FA 100%);
+  }
+  body::before{content:"";position:absolute;left:0;top:0;width:1080px;height:8px;background:var(--secondary);z-index:5}
+  .bg-lines{position:absolute;inset:0;width:1080px;height:1350px;z-index:0}
+  .glow{
+    position:absolute;z-index:1;left:50%;top:70px;width:900px;height:520px;transform:translateX(-50%);
+    background:radial-gradient(60% 60% at 50% 40%, rgba(245,247,250,0.92) 0%, rgba(245,247,250,0.55) 45%, rgba(245,247,250,0) 75%);
+    pointer-events:none;
+  }
+  .poster{
+    position:relative;z-index:2;width:1080px;height:1350px;
+    padding:150px 84px;display:flex;flex-direction:column;justify-content:center;
+  }
+
+  /* selo de contagem */
+  .chip{
+    position:absolute;top:58px;right:84px;z-index:4;
+    font-family:"Montserrat";font-weight:700;font-size:24px;letter-spacing:1px;
+    color:var(--slate);
+    background:rgba(15,42,61,0.05);
+    border:1px solid rgba(15,42,61,0.1);
+    padding:8px 18px;border-radius:999px;
+  }
+  .brand{position:absolute;top:58px;left:84px;z-index:4;height:46px;width:auto}
+
+  .eyebrow{
+    font-family:"Montserrat";font-weight:700;font-size:26px;letter-spacing:5px;
+    text-transform:uppercase;color:var(--secondary);margin-bottom:16px;
+  }
+  h2{
+    font-family:"Montserrat";font-weight:800;font-size:56px;line-height:1.05;
+    letter-spacing:.3px;color:var(--primary);
+  }
+
+  /* ---- capa ---- */
+  .logo{height:82px;width:auto;margin-bottom:30px}
+  h1{
+    font-family:"Montserrat";font-weight:800;font-size:112px;line-height:.92;
+    letter-spacing:.5px;color:var(--primary);text-transform:uppercase;
+  }
+  .subtitle{
+    margin-top:30px;font-size:32px;font-weight:400;line-height:1.4;color:var(--slate);max-width:800px;
+  }
+  .swipe{
+    display:flex;align-items:center;gap:16px;margin-top:50px;
+    font-family:"Montserrat";font-weight:700;font-size:30px;color:var(--secondary);
+  }
+  .swipe .arrow{
+    display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;
+    background:var(--secondary);color:#fff;font-size:36px;box-shadow:0 14px 30px rgba(30,136,229,.4);
+  }
+
+  .head{margin-bottom:28px}
+
+  /* ---- lista de motivos (compacta, cabe tudo na área segura) ---- */
+  .reasons{display:flex;flex-direction:column;gap:18px;margin-top:16px;margin-bottom:180px}
+  .reason{
+    display:flex;gap:26px;align-items:center;background:var(--white);
+    border:1px solid var(--line);border-radius:22px;padding:26px 30px;
+    box-shadow:0 14px 34px rgba(15,42,61,.06);
+  }
+  .reason .ic{
+    flex:0 0 auto;width:64px;height:64px;border-radius:16px;background:rgba(30,136,229,.12);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .reason .ic svg{width:34px;height:34px;stroke:var(--secondary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reason h3{font-family:"Montserrat";font-weight:700;font-size:31px;color:var(--primary);line-height:1.12;margin-bottom:6px}
+  .reason p{font-size:24px;line-height:1.3;color:#42525F;font-weight:400}
+
+  /* ---- grid de cards ---- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px;margin-bottom:140px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px 30px;
+    display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(15,42,61,.06);min-height:236px;
+  }
+  .card .ic{width:70px;height:70px;border-radius:18px;background:rgba(30,136,229,.12);
+    display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+  .card .ic svg{width:38px;height:38px;stroke:var(--secondary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card .label{font-family:"Montserrat";font-weight:600;font-size:33px;line-height:1.16;color:var(--primary)}
+  .card .desc{margin-top:12px;font-size:24px;line-height:1.3;color:var(--slate)}
+
+  /* ---- lista de itens inclusos ---- */
+  .incl{display:flex;flex-direction:column;gap:16px;margin-top:14px;margin-bottom:120px}
+  .incl li{
+    list-style:none;display:flex;gap:24px;align-items:center;background:var(--white);
+    border:1px solid var(--line);border-radius:20px;padding:22px 30px;
+    box-shadow:0 12px 30px rgba(15,42,61,.05);
+  }
+  .incl .ic{flex:0 0 auto;width:62px;height:62px;border-radius:16px;background:rgba(30,136,229,.12);
+    display:flex;align-items:center;justify-content:center}
+  .incl .ic svg{width:36px;height:36px;stroke:var(--secondary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .incl .txt{font-family:"Montserrat";font-weight:600;font-size:33px;color:var(--primary);line-height:1.12}
+  .incl .txt small{display:block;font-family:"Inter";font-weight:400;font-size:24px;color:var(--slate);margin-top:4px}
+
+  /* ---- CTA ---- */
+  .cta{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .cta .logo{height:96px;width:auto;margin-bottom:30px}
+  .cta h2{max-width:840px}
+  .cta .lead{margin-top:24px;font-size:31px;line-height:1.4;color:#AFC6D8;max-width:760px}
+  .pill{
+    display:inline-flex;align-items:center;gap:14px;margin-top:34px;
+    padding:15px 32px;border-radius:999px;font-family:"Montserrat";font-weight:600;font-size:29px;color:#DCEAF8;
+    background:rgba(30,136,229,.16);border:1px solid rgba(127,182,232,.5);
+  }
+  .pill svg{width:26px;height:26px;fill:#7FB6E8}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:22px;margin-top:32px;
+    padding:28px 54px;border-radius:999px;background:var(--secondary);color:#fff;
+    font-family:"Montserrat";font-weight:800;font-size:42px;letter-spacing:.5px;
+    box-shadow:0 22px 50px rgba(30,136,229,.5);
+  }
+  .cta-btn svg{width:50px;height:50px;fill:#fff}
+  .contact{margin-top:34px;font-size:31px;font-weight:600;color:#9FB3C4;letter-spacing:.5px}
+
+  /* rodapé leve (slides claros) */
+  .foot{margin-top:auto;padding-top:26px;display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line);font-size:24px}
+  .foot .site{font-family:"Montserrat";font-weight:700;color:var(--primary);letter-spacing:.3px}
+  .foot .wpp{display:flex;align-items:center;gap:10px;color:var(--slate);font-weight:600}
+  .foot .wpp svg{width:26px;height:26px;fill:#25D366}
+</style>
+</head>
+<body data-theme="light">
+  <svg class="bg-lines" id="lines" viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="glow"></div>
+  <div class="poster">
+    <span class="chip">1 / 5</span>
+
+    <div style="margin-bottom:330px">
+      <img class="logo" src="data:image/png;base64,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" alt="Serviços Tech" />
+      <div class="eyebrow">Serviços Tech</div>
+      <h1>Criação<br>de Sites</h1>
+      <p class="subtitle">O guia rápido para colocar o seu negócio online com um site profissional.</p>
+      <div class="swipe"><span class="arrow">→</span> Arraste para o lado</div>
+    </div>
+
+  </div>
+  <script>
+  (function(){
+    var NS="http://www.w3.org/2000/svg", svg=document.getElementById("lines");
+    var W=1080,H=1350, PI=Math.PI, x0=-90, x1=W+90;
+    var navy=document.body.dataset.theme==="navy";
+    var colors=navy?["#1E4A66","#245A70","#2C6488"]:["#9FB2C2","#AEC0CE","#C6D1DB"];
+    function addPath(d,w,o,c){var p=document.createElementNS(NS,"path");p.setAttribute("d",d);
+      p.setAttribute("fill","none");p.setAttribute("stroke",c);p.setAttribute("stroke-width",w);
+      p.setAttribute("opacity",o);svg.appendChild(p);}
+    function ribbon(cfg){
+      for(var li=0;li<cfg.N;li++){
+        var s=(li/(cfg.N-1))*2-1, d="";
+        for(var x=x0;x<=x1;x+=4){
+          var t=(x-x0)/(x1-x0);
+          var sy=cfg.spineY+cfg.ampEspinha*Math.sin(2*PI*cfg.freq*t+cfg.fase);
+          var w=cfg.halfWidth*(1+0.06*Math.sin(2*PI*0.8*t+cfg.wph));
+          var tw=cfg.base*t+cfg.A1*Math.sin(cfg.k1*t+cfg.p1)+cfg.A2*Math.sin(cfg.k2*t+cfg.p2)+cfg.tw0;
+          var y=sy+s*w*Math.cos(tw);
+          d+=(d===""?"M":"L")+x.toFixed(1)+","+y.toFixed(1)+" ";
+        }
+        var col=colors[li%colors.length];
+        var op=cfg.opBase+(li%3)*0.05+0.04*Math.sin(li*1.7);
+        if(op<0.30)op=0.30; if(op>0.55)op=0.55;
+        if(navy){op*=0.85;}
+        var wd=cfg.wBase+0.18*Math.sin(li*0.9+cfg.fase);
+        if(wd<0.6)wd=0.6; if(wd>1.1)wd=1.1;
+        addPath(d.trim(),wd.toFixed(2),op.toFixed(2),col);
+      }
+    }
+    // topo
+    ribbon({spineY:300,ampEspinha:40,freq:1.15,fase:0.6,halfWidth:210,wph:0.4,
+      base:11.0,A1:2.6,k1:5.3,p1:0.9,A2:1.3,k2:11.7,p2:2.3,tw0:0.2,N:28,opBase:0.42,wBase:0.95});
+    // meio (sutil)
+    ribbon({spineY:700,ampEspinha:28,freq:0.95,fase:1.5,halfWidth:150,wph:1.1,
+      base:9.5,A1:2.2,k1:6.7,p1:1.4,A2:1.1,k2:10.5,p2:1.0,tw0:0.6,N:18,opBase:0.24,wBase:0.80});
+    // base
+    ribbon({spineY:1140,ampEspinha:50,freq:0.85,fase:2.4,halfWidth:220,wph:1.9,
+      base:13.0,A1:3.0,k1:4.1,p1:2.0,A2:1.6,k2:9.3,p2:0.5,tw0:1.1,N:30,opBase:0.43,wBase:1.00});
+  })();
+  </script>
+</body>
+</html>
