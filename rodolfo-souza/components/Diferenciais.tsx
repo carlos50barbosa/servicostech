@@ -31,7 +31,7 @@ const ITENS: Diferencial[] = [
   },
   {
     icon: CreditCard,
-    title: "Parcele em até 18x",
+    title: "Parcele em até 21x",
     desc: "Condições flexíveis que cabem no seu orçamento, com uma das menores taxas do mercado.",
   },
   {

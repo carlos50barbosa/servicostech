@@ -23,7 +23,7 @@ const PERGUNTAS = [
   },
   {
     q: "Em quantas vezes posso parcelar?",
-    a: "Em até 18x, com condições que cabem no seu bolso.",
+    a: "Em até 21x, com condições que cabem no seu bolso.",
   },
   {
     q: "Quais cartões são aceitos?",

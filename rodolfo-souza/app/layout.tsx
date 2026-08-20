@@ -20,7 +20,7 @@ const inter = Inter({
 });
 
 const description =
-  "Transforme o limite do seu cartão em dinheiro na conta via PIX. Crédito facilitado em até 18x, sem consulta ao SPC ou Serasa e sem comprovação de renda. Simule sem compromisso.";
+  "Transforme o limite do seu cartão em dinheiro na conta via PIX. Crédito facilitado em até 21x, sem consulta ao SPC ou Serasa e sem comprovação de renda. Simule sem compromisso.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

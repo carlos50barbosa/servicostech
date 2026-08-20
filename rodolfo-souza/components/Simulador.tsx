@@ -99,7 +99,7 @@ export function Simulador() {
                 Número de parcelas
               </label>
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
-                {[1, 3, 6, 10, 12, 18].map((n) => (
+                {[1, 3, 6, 10, 12, 21].map((n) => (
                   <button
                     key={n}
                     type="button"

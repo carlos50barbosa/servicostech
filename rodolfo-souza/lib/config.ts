@@ -61,7 +61,7 @@ export const SIMULADOR = {
   valorMax: 20000,
   valorPasso: 100,
   valorInicial: 3000,
-  parcelaMax: 18,
+  parcelaMax: 21,
   parcelaInicial: 12,
 } as const;
 

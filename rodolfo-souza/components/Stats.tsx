@@ -6,7 +6,7 @@ import { RevealGroup, RevealItem } from "./ui/Reveal";
 
 // Estatisticas de impacto. `numeric` controla se ha contador animado.
 const STATS = [
-  { value: 18, suffix: "x", label: "Parcelamento máximo", numeric: true },
+  { value: 21, suffix: "x", label: "Parcelamento máximo", numeric: true },
   { value: 0, suffix: "", label: "Consultas ao SPC/Serasa", numeric: true },
   { text: "PIX", label: "Liberação na hora", numeric: false },
   { value: 100, suffix: "%", label: "Sem comprovação de renda", numeric: true },

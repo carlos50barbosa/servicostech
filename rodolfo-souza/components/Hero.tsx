@@ -47,7 +47,7 @@ export function Hero() {
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
             Transforme o limite do seu cartão em dinheiro na sua conta. Liberação
-            via PIX, parcelamento em até 18x — sem consulta ao SPC ou Serasa e sem
+            via PIX, parcelamento em até 21x — sem consulta ao SPC ou Serasa e sem
             comprovação de renda.
           </p>
 
