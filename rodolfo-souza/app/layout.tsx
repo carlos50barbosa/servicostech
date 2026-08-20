@@ -103,8 +103,8 @@ const jsonLd = {
     longitude: ENDERECO.geo.lng,
   },
   sameAs: [CONTATO.instagramUrl],
-  // NOTE: vatID/CNPJ e placeholder — preencher dado real antes de publicar.
-  ...(LEGAL.cnpj.startsWith("[") ? {} : { vatID: LEGAL.cnpj }),
+  // vatID so entra no JSON-LD quando LEGAL.cnpj estiver preenchido.
+  ...(LEGAL.cnpj ? { vatID: LEGAL.cnpj } : {}),
 };
 
 export default function RootLayout({

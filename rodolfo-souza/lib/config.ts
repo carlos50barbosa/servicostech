@@ -5,8 +5,10 @@
  * deste arquivo, entao manutencao = mexer apenas neste lugar.
  *
  * IMPORTANTE (conformidade):
- *  - CNPJ, registro e "credenciado e autorizado" sao PLACEHOLDERS.
- *    O responsavel deve preencher/validar com dados reais antes de publicar.
+ *  - LEGAL.cnpj e LEGAL.registro estao vazios (nao aparecem no site).
+ *    Preencha quando o responsavel validar os dados reais.
+ *  - As mencoes a "credenciado e autorizado" nos componentes ainda precisam
+ *    ser validadas pelo responsavel.
  *  - A taxa do simulador e ILUSTRATIVA. O valor real e definido na
  *    simulacao oficial via WhatsApp.
  */
@@ -40,12 +42,14 @@ export const ENDERECO = {
 } as const;
 
 /**
- * DADOS LEGAIS — PLACEHOLDERS.
- * Preencher com os dados reais validados pelo responsavel.
+ * DADOS LEGAIS.
+ * cnpj e registro estao vazios de proposito: campo vazio NAO e renderizado
+ * no rodape nem no JSON-LD. Basta preencher aqui quando o dado real for
+ * validado pelo responsavel que ele volta a aparecer no site.
  */
 export const LEGAL = {
-  cnpj: "[PREENCHER CNPJ]",
-  registro: "[Texto legal/registro a ser revisado pelo responsável]",
+  cnpj: "",
+  registro: "",
   disclaimer:
     "Crédito sujeito a análise e aprovação. As condições, taxas e prazos podem variar conforme a operação.",
 } as const;

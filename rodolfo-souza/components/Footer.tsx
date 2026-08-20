@@ -105,7 +105,9 @@ export function Footer() {
         {/* Disclaimer legal */}
         <div className="mt-12 border-t border-white/10 pt-8">
           <p className="text-xs leading-relaxed text-white/40">
-            {LEGAL.disclaimer} CNPJ: {LEGAL.cnpj}. {LEGAL.registro}
+            {LEGAL.disclaimer}
+            {LEGAL.cnpj ? ` CNPJ: ${LEGAL.cnpj}.` : ""}
+            {LEGAL.registro ? ` ${LEGAL.registro}` : ""}
           </p>
           <p className="mt-4 text-xs text-white/40">
             © {ANO} {SITE.nome}. Todos os direitos reservados.
