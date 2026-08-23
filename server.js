@@ -21,11 +21,23 @@ let requestSequence = 0;
 const LUIZ_PREFIX = "/luiz-gustavo-personal-trainer";
 const RODOLFO_PREFIX = "/rodolfo-souza";
 const ACADEMIA_PREFIX = "/academia-romanos";
+const SEVEN_SPORT_PREFIX = "/seven-sport";
 const STATIC_EXPORT_SITES = [
   { prefix: LUIZ_PREFIX, dir: "luiz-gustavo-personal-trainer", label: "luiz" },
   { prefix: RODOLFO_PREFIX, dir: "rodolfo-souza", label: "rodolfo" },
-  { prefix: ACADEMIA_PREFIX, dir: "academia-romanos", label: "academia" }
+  { prefix: ACADEMIA_PREFIX, dir: "academia-romanos", label: "academia" },
+  { prefix: SEVEN_SPORT_PREFIX, dir: "seven-sport", label: "seven" }
 ];
+
+// As rotas de imagem de metadados do Next (app/icon.tsx, app/opengraph-image.tsx)
+// sao exportadas SEM extensao no nome; sem este mapa o sendFile responderia
+// application/octet-stream e o navegador nao renderizaria o favicon/OG.
+const NEXT_METADATA_IMAGE_TYPES = {
+  "icon": "image/png",
+  "apple-icon": "image/png",
+  "opengraph-image": "image/png",
+  "twitter-image": "image/png"
+};
 
 // Reverse proxy do webscraper (app Flask/Playwright em Python).
 const WEBSCRAPER_PREFIX = "/webscraper-estabelecimentos";
@@ -1582,11 +1594,11 @@ function sendText(response, text, contentType = "text/plain; charset=utf-8", sta
   response.end(text);
 }
 
-async function sendFile(response, filePath) {
+async function sendFile(response, filePath, contentType) {
   const file = await fs.readFile(filePath);
   const extension = path.extname(filePath).toLowerCase();
   const headers = {
-    "Content-Type": mimeTypes[extension] || "application/octet-stream"
+    "Content-Type": contentType || mimeTypes[extension] || "application/octet-stream"
   };
 
   if (isStaticAssetPath(filePath)) {
@@ -1666,7 +1678,7 @@ async function serveStaticExport(response, url, pathname, prefix, projectDir, la
   // Sub-recursos: remove o prefixo e resolve dentro de out/, com proteção
   // contra path traversal.
   const subPath = pathname.slice(prefix.length);
-  const file = path.normalize(path.join(exportDir, subPath));
+  let file = path.normalize(path.join(exportDir, subPath));
   const relative = path.relative(exportDir, file);
 
   if (relative.startsWith("..") || path.isAbsolute(relative)) {
@@ -1675,16 +1687,53 @@ async function serveStaticExport(response, url, pathname, prefix, projectDir, la
     return "static.forbidden";
   }
 
+  // Com trailingSlash: true, cada rota interna vira uma PASTA com index.html
+  // dentro (out/uniformes/index.html). Serve o index e, se veio sem a barra
+  // final, redireciona antes — é a URL que o próprio Next gera nos links.
+  const stats = await statOrNull(file);
+  if (stats && stats.isDirectory()) {
+    if (!url.pathname.endsWith("/")) {
+      response.writeHead(301, { Location: `${prefix}${subPath}/${url.search || ""}` });
+      response.end();
+      return `page.${label}_redirect`;
+    }
+    file = path.join(file, "index.html");
+  }
+
   try {
-    await sendFile(response, file);
+    await sendFile(response, file, NEXT_METADATA_IMAGE_TYPES[path.basename(file)]);
     return `page.${label}_asset`;
   } catch (error) {
-    const statusCode = error.code === "ENOENT" ? 404 : 500;
-    response.writeHead(statusCode, {
-      "Content-Type": "text/plain; charset=utf-8"
-    });
-    response.end(statusCode === 404 ? "Pagina nao encontrada" : "Erro interno");
-    return statusCode === 404 ? `page.${label}_not_found` : `page.${label}_error`;
+    if (error.code !== "ENOENT") {
+      response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+      response.end("Erro interno");
+      return `page.${label}_error`;
+    }
+
+    // 404 do próprio site (out/404.html), para o visitante não cair numa
+    // página de erro em branco fora da identidade do cliente.
+    const notFound = await fs
+      .readFile(path.join(exportDir, "404.html"), "utf8")
+      .catch(() => null);
+
+    if (notFound) {
+      sendHtml(response, notFound, 404);
+    } else {
+      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      response.end("Pagina nao encontrada");
+    }
+
+    return `page.${label}_not_found`;
+  }
+}
+
+// stat que devolve null em vez de lançar quando o caminho não existe.
+async function statOrNull(filePath) {
+  try {
+    return await fs.stat(filePath);
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") return null;
+    throw error;
   }
 }
 

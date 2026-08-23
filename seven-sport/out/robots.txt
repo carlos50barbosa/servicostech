@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://servicostech.com.br/seven-sport/sitemap.xml

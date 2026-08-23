@@ -1,0 +1,105 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, Check, Store } from 'lucide-react';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Reveal } from '@/components/ui/Reveal';
+import { WhatsAppIcon } from '@/components/ui/Icons';
+import { Button } from '@/components/ui/Button';
+import { Localizacao } from '@/components/sections/Localizacao';
+import { produtos } from '@/data/produtos';
+import { mensagens, site } from '@/data/site';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+
+export const metadata: Metadata = {
+  title: 'Bolas, chuteiras e meiões',
+  description:
+    'Bolas de futebol de campo, society e futsal, chuteiras e meiões na loja da Seven Sport em Taboão da Serra/SP. Consulte disponibilidade pelo WhatsApp.',
+  alternates: { canonical: `${site.url}/produtos/` },
+  openGraph: {
+    title: `Bolas, chuteiras e meiões — ${site.nome}`,
+    description:
+      'Artigos esportivos na loja física em Taboão da Serra. Consulte modelos e numeração pelo WhatsApp.',
+    url: `${site.url}/produtos/`,
+  },
+};
+
+export default function ProdutosPage() {
+  return (
+    <>
+      <section className="pb-14 pt-[calc(var(--header-h)+3rem)] lg:pt-[calc(var(--header-h)+5rem)]">
+        <div className="mx-auto max-w-conteudo px-5 sm:px-8">
+          <p className="marcador-secao text-vermelho">Produtos da loja</p>
+          <h1 className="mt-5 max-w-3xl text-display-lg text-carvao">
+            Além do uniforme, o que o seu jogo precisa
+          </h1>
+          <p className="mt-6 max-w-2xl text-body-lg text-carvao-claro">
+            Bola, chuteira e meião você encontra na loja em {site.endereco.cidade}. Como o estoque
+            gira rápido, o jeito mais seguro é mandar mensagem perguntando pelo modelo e pela
+            numeração antes de vir.
+          </p>
+
+          <Button href={buildWhatsAppUrl(mensagens.produtos)} className="mt-8">
+            <WhatsAppIcon className="h-5 w-5" />
+            Consultar disponibilidade
+          </Button>
+        </div>
+      </section>
+
+      <section className="border-t border-carvao/10 bg-white py-20 lg:py-24">
+        <div className="mx-auto max-w-conteudo px-5 sm:px-8">
+          <SectionTitle marcador="Catálogo" titulo="O que tem na loja" />
+
+          <div className="mt-14 grid gap-px border border-carvao/10 bg-carvao/10 sm:grid-cols-2">
+            {produtos.map((produto, i) => {
+              const Icone = produto.icone;
+              return (
+                <Reveal key={produto.slug} delay={i * 60}>
+                  <article className="flex h-full flex-col bg-white p-8">
+                    {/* Enquanto não há foto do produto, a cartela da marca segura o lugar. */}
+                    <div className="mb-7 flex h-32 items-center justify-center border border-carvao/10 bg-osso">
+                      <Icone aria-hidden="true" className="h-14 w-14 text-verde" strokeWidth={1} />
+                    </div>
+                    <h3 className="text-title text-carvao">{produto.nome}</h3>
+                    <p className="mt-3 text-[0.9375rem] leading-relaxed text-carvao-claro">
+                      {produto.descricao}
+                    </p>
+                    <ul className="mt-5 space-y-2 text-[0.875rem] text-carvao-claro">
+                      {produto.detalhes.map((detalhe) => (
+                        <li key={detalhe} className="flex items-start gap-2.5">
+                          <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
+                          {detalhe}
+                        </li>
+                      ))}
+                    </ul>
+                    {produto.slug === 'uniformes' && (
+                      <Link
+                        href="/uniformes"
+                        className="mt-6 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-vermelho"
+                      >
+                        Ver página de uniformes
+                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
+                      </Link>
+                    )}
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal delay={120}>
+            <div className="mt-10 flex items-start gap-4 border border-dashed border-carvao/25 p-7">
+              <Store aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-verde" strokeWidth={1.25} />
+              <p className="text-[0.9375rem] leading-relaxed text-carvao-claro">
+                Disponibilidade, modelos e numeração mudam conforme o estoque da semana. Mande uma
+                mensagem no WhatsApp com o que você procura e a gente confirma na hora — ou passe na
+                loja para experimentar.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <Localizacao />
+    </>
+  );
+}
