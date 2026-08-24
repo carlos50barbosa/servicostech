@@ -40,8 +40,9 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-body-lg text-carvao-claro">
-            Camisa, calção e meião personalizados com o escudo, as cores, os nomes e a numeração do
-            seu time. Arte digital antes de produzir — você aprova, a gente costura.
+            Camisa, shorts e meião personalizados com o escudo, as cores, os nomes e a numeração
+            do seu time. Também agasalho, bermuda e uniforme corporativo. Arte digital antes de
+            produzir — você aprova, a gente costura.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

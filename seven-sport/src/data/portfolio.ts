@@ -29,8 +29,8 @@ export type Uniforme = {
     numero: string;
     /** Contorno do número e do nome. Obrigatório em camisa listrada, senão o número some. */
     contorno?: string;
-    /** Cor do calção. */
-    calcao: string;
+    /** Cor do shorts (calção). */
+    shorts: string;
   };
   numero: string;
   nomeJogador: string;
@@ -47,7 +47,7 @@ export const portfolio: Uniforme[] = [
     time: 'Santa Isabel',
     contexto: 'Futebol de campo',
     padrao: 'listras',
-    cores: { base: '#F4F5F3', detalhe: '#0F7A33', numero: '#FFFFFF', contorno: '#08351A', calcao: '#0F7A33' },
+    cores: { base: '#F4F5F3', detalhe: '#0F7A33', numero: '#FFFFFF', contorno: '#08351A', shorts: '#0F7A33' },
     numero: '10',
     nomeJogador: 'Santa Isabel',
   },
@@ -56,7 +56,7 @@ export const portfolio: Uniforme[] = [
     time: 'Grêmio Cacimbinha',
     contexto: 'Futebol de campo',
     padrao: 'listras',
-    cores: { base: '#12233F', detalhe: '#3E8FD6', numero: '#FFFFFF', contorno: '#0A1526', calcao: '#12233F' },
+    cores: { base: '#12233F', detalhe: '#3E8FD6', numero: '#FFFFFF', contorno: '#0A1526', shorts: '#12233F' },
     numero: '07',
     nomeJogador: 'Cacimbinha',
   },
@@ -65,7 +65,7 @@ export const portfolio: Uniforme[] = [
     time: 'Serraria',
     contexto: 'Society',
     padrao: 'faixa',
-    cores: { base: '#14181B', detalhe: '#E1251B', numero: '#C9A24A', calcao: '#14181B' },
+    cores: { base: '#14181B', detalhe: '#E1251B', numero: '#C9A24A', shorts: '#14181B' },
     numero: '09',
     nomeJogador: 'Serraria',
   },

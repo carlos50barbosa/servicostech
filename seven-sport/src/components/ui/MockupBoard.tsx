@@ -17,7 +17,7 @@ const alturas: Record<Tamanho, string> = {
 
 function altDe(uniforme: Uniforme, lado: 'frente' | 'costas') {
   return `Uniforme personalizado do time ${uniforme.time}, ${
-    lado === 'frente' ? 'frente da camisa com calção e meião' : 'costas da camisa com nome e numeração'
+    lado === 'frente' ? 'frente da camisa com shorts e meião' : 'costas da camisa com nome e numeração'
   }.`;
 }
 

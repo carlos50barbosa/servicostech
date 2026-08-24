@@ -4,10 +4,10 @@ type Lado = 'frente' | 'costas';
 
 const CAMISA =
   'M62 26 L84 18 C92 31 108 31 116 18 L138 26 L172 50 L152 84 L140 74 L142 152 L58 152 L60 74 L48 84 L28 50 Z';
-const CALCAO = 'M64 160 H136 L141 212 H106 L100 180 L94 212 H59 Z';
+const SHORTS = 'M64 160 H136 L141 212 H106 L100 180 L94 212 H59 Z';
 
 /**
- * Reconstrução vetorial do kit (camisa + calção + meiões) nas cores do time.
+ * Reconstrução vetorial do kit (camisa + shorts + meiões) nas cores do time.
  * Substitui a foto enquanto as pranchas reais não chegam, e evita reproduzir
  * escudos de clubes profissionais.
  */
@@ -16,7 +16,7 @@ export function KitSvg({ uniforme, lado }: { uniforme: Uniforme; lado: Lado }) {
   // Contorno: garante que número e nome sejam legíveis mesmo sobre listras.
   const contorno = cores.contorno;
   const clipCamisa = `clip-camisa-${slug}-${lado}`;
-  const clipCalcao = `clip-calcao-${slug}-${lado}`;
+  const clipShorts = `clip-shorts-${slug}-${lado}`;
   const listras = [28, 54, 80, 106, 132, 158];
 
   return (
@@ -31,8 +31,8 @@ export function KitSvg({ uniforme, lado }: { uniforme: Uniforme; lado: Lado }) {
         <clipPath id={clipCamisa}>
           <path d={CAMISA} />
         </clipPath>
-        <clipPath id={clipCalcao}>
-          <path d={CALCAO} />
+        <clipPath id={clipShorts}>
+          <path d={SHORTS} />
         </clipPath>
       </defs>
 
@@ -140,13 +140,13 @@ export function KitSvg({ uniforme, lado }: { uniforme: Uniforme; lado: Lado }) {
         </g>
       )}
 
-      {/* ---------- calção ---------- */}
-      <g clipPath={`url(#${clipCalcao})`}>
-        <rect x="0" y="155" width="200" height="60" fill={cores.calcao} />
+      {/* ---------- shorts ---------- */}
+      <g clipPath={`url(#${clipShorts})`}>
+        <rect x="0" y="155" width="200" height="60" fill={cores.shorts} />
         <rect x="0" y="155" width="200" height="7" fill={cores.detalhe} />
         {padrao === 'listras' && <rect x="126" y="155" width="10" height="60" fill={cores.detalhe} />}
       </g>
-      <path d={CALCAO} fill="none" stroke="#14181B" strokeOpacity="0.35" strokeWidth="1.5" />
+      <path d={SHORTS} fill="none" stroke="#14181B" strokeOpacity="0.35" strokeWidth="1.5" />
 
       {/* ---------- meiões ---------- */}
       {[
@@ -154,7 +154,7 @@ export function KitSvg({ uniforme, lado }: { uniforme: Uniforme; lado: Lado }) {
         { x: 112, y: 220 },
       ].map((m) => (
         <g key={m.x}>
-          <rect x={m.x} y={m.y} width="24" height="34" rx="7" fill={cores.calcao} />
+          <rect x={m.x} y={m.y} width="24" height="34" rx="7" fill={cores.shorts} />
           <rect x={m.x} y={m.y} width="24" height="8" rx="4" fill={cores.detalhe} />
           <rect
             x={m.x}

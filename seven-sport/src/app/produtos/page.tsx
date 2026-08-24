@@ -11,14 +11,14 @@ import { mensagens, site } from '@/data/site';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
-  title: 'Bolas, chuteiras e meiões',
+  title: 'Produtos: uniformes, agasalhos, bolas, chuteiras e tênis',
   description:
-    'Bolas de futebol de campo, society e futsal, chuteiras e meiões na loja da Seven Sport em Taboão da Serra/SP. Consulte disponibilidade pelo WhatsApp.',
+    'Uniformes esportivos e corporativos personalizados, agasalhos, bermudas de passeio, bolas de futebol, chuteiras e tênis na Seven Sport, em Taboão da Serra/SP.',
   alternates: { canonical: `${site.url}/produtos/` },
   openGraph: {
-    title: `Bolas, chuteiras e meiões — ${site.nome}`,
+    title: `Produtos — ${site.nome}`,
     description:
-      'Artigos esportivos na loja física em Taboão da Serra. Consulte modelos e numeração pelo WhatsApp.',
+      'Uniformes esportivos e corporativos sob medida, agasalhos, bermudas, bolas, chuteiras e tênis na loja em Taboão da Serra.',
     url: `${site.url}/produtos/`,
   },
 };
@@ -30,12 +30,14 @@ export default function ProdutosPage() {
         <div className="mx-auto max-w-conteudo px-5 sm:px-8">
           <p className="marcador-secao text-vermelho">Produtos da loja</p>
           <h1 className="mt-5 max-w-3xl text-display-lg text-carvao">
-            Além do uniforme, o que o seu jogo precisa
+            Tudo o que o seu time veste, e o que o seu jogo precisa
           </h1>
           <p className="mt-6 max-w-2xl text-body-lg text-carvao-claro">
-            Bola, chuteira e meião você encontra na loja em {site.endereco.cidade}. Como o estoque
-            gira rápido, o jeito mais seguro é mandar mensagem perguntando pelo modelo e pela
-            numeração antes de vir.
+            O nicho principal é uniforme esportivo sob medida — camisa, shorts, meião, agasalho e
+            bermuda. Também fazemos uniforme corporativo para empresas e vendemos bola, chuteira e
+            tênis na loja em {site.endereco.cidade}. Como o estoque de prateleira gira rápido, o
+            jeito mais seguro é mandar mensagem perguntando pelo modelo e pela numeração antes de
+            vir.
           </p>
 
           <Button href={buildWhatsAppUrl(mensagens.produtos)} className="mt-8">
@@ -47,9 +49,13 @@ export default function ProdutosPage() {
 
       <section className="border-t border-carvao/10 bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-conteudo px-5 sm:px-8">
-          <SectionTitle marcador="Catálogo" titulo="O que tem na loja" />
+          <SectionTitle
+            marcador="Catálogo"
+            titulo="As categorias da Seven Sport"
+            descricao="Peças marcadas como sob medida são produzidas com a identidade do seu time ou da sua empresa. As de prateleira você leva na hora, direto da loja."
+          />
 
-          <div className="mt-14 grid gap-px border border-carvao/10 bg-carvao/10 sm:grid-cols-2">
+          <div className="mt-14 grid gap-px border border-carvao/10 bg-carvao/10 sm:grid-cols-2 lg:grid-cols-3">
             {produtos.map((produto, i) => {
               const Icone = produto.icone;
               return (
@@ -59,11 +65,20 @@ export default function ProdutosPage() {
                     <div className="mb-7 flex h-32 items-center justify-center border border-carvao/10 bg-osso">
                       <Icone aria-hidden="true" className="h-14 w-14 text-verde" strokeWidth={1} />
                     </div>
-                    <h3 className="text-title text-carvao">{produto.nome}</h3>
+
+                    <p
+                      className={`text-[0.7rem] font-semibold uppercase tracking-[0.08em] ${
+                        produto.personalizado ? 'text-verde' : 'text-carvao-claro'
+                      }`}
+                    >
+                      {produto.personalizado ? 'Sob medida' : 'Pronta entrega'}
+                    </p>
+
+                    <h3 className="mt-2 text-title text-carvao">{produto.nome}</h3>
                     <p className="mt-3 text-[0.9375rem] leading-relaxed text-carvao-claro">
                       {produto.descricao}
                     </p>
-                    <ul className="mt-5 space-y-2 text-[0.875rem] text-carvao-claro">
+                    <ul className="mt-5 flex-1 space-y-2 text-[0.875rem] text-carvao-claro">
                       {produto.detalhes.map((detalhe) => (
                         <li key={detalhe} className="flex items-start gap-2.5">
                           <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
@@ -71,12 +86,13 @@ export default function ProdutosPage() {
                         </li>
                       ))}
                     </ul>
-                    {produto.slug === 'uniformes' && (
+
+                    {produto.href && (
                       <Link
-                        href="/uniformes"
-                        className="mt-6 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-vermelho"
+                        href={produto.href}
+                        className="mt-6 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-carvao-claro transition-colors hover:text-verde"
                       >
-                        Ver página de uniformes
+                        Ver detalhes
                         <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
                       </Link>
                     )}
@@ -86,13 +102,13 @@ export default function ProdutosPage() {
             })}
           </div>
 
-          <Reveal delay={120}>
+          <Reveal delay={180}>
             <div className="mt-10 flex items-start gap-4 border border-dashed border-carvao/25 p-7">
               <Store aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-verde" strokeWidth={1.25} />
               <p className="text-[0.9375rem] leading-relaxed text-carvao-claro">
-                Disponibilidade, modelos e numeração mudam conforme o estoque da semana. Mande uma
-                mensagem no WhatsApp com o que você procura e a gente confirma na hora — ou passe na
-                loja para experimentar.
+                Disponibilidade, modelos e numeração de bola, chuteira e tênis mudam conforme o
+                estoque da semana. Mande uma mensagem no WhatsApp com o que você procura e a gente
+                confirma na hora — ou passe na loja para experimentar.
               </p>
             </div>
           </Reveal>

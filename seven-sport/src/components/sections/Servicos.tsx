@@ -1,34 +1,34 @@
 import Link from 'next/link';
-import { ArrowUpRight, Building2, Goal, Shirt, Volleyball } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Layers, Shirt, Volleyball } from 'lucide-react';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
 
 const servicos = [
   {
     icone: Shirt,
-    titulo: 'Uniforme completo de futebol',
-    texto: 'Camisa, calção e meião, com nome e número de cada jogador do elenco.',
+    titulo: 'Uniforme esportivo completo',
+    texto: 'Camisa, shorts e meião, com escudo, nome e número de cada jogador do elenco.',
     href: '/uniformes',
-    linkRotulo: 'Ver detalhes dos uniformes',
+    linkRotulo: 'Ver detalhes dos uniformes esportivos',
   },
   {
-    icone: Goal,
-    titulo: 'Futsal e society',
-    texto: 'Modelagem e tecido pensados para quadra: mais leve, secagem rápida.',
+    icone: Layers,
+    titulo: 'Agasalhos e bermudas',
+    texto: 'Agasalho esportivo do time e bermuda de passeio, na mesma identidade do uniforme.',
     href: '/uniformes',
-    linkRotulo: 'Ver modelagens de quadra',
+    linkRotulo: 'Ver agasalhos e bermudas',
   },
   {
-    icone: Building2,
-    titulo: 'Escolinhas e empresas',
-    texto: 'Pedidos com muitas peças, numeração sequencial e controle por lista.',
-    href: '/uniformes',
-    linkRotulo: 'Ver pedidos em volume',
+    icone: Briefcase,
+    titulo: 'Uniforme corporativo',
+    texto: 'Camisa e camiseta com a marca da empresa, para a equipe, a loja ou o evento.',
+    href: '/uniformes#corporativo',
+    linkRotulo: 'Ver uniformes corporativos',
   },
   {
     icone: Volleyball,
-    titulo: 'Artigos esportivos',
-    texto: 'Bolas de futebol, chuteiras e meiões disponíveis na loja em Taboão.',
+    titulo: 'Bolas, chuteiras e tênis',
+    texto: 'Artigos esportivos de prateleira, na loja em Taboão da Serra.',
     href: '/produtos',
     linkRotulo: 'Ver produtos da loja',
   },
@@ -41,7 +41,7 @@ export function Servicos() {
         <SectionTitle
           marcador="O que fazemos"
           titulo="Do time de várzea ao uniforme da empresa"
-          descricao="Tudo é produzido sob medida para o seu grupo. Nada de estoque pronto: você escolhe modelo, tecido, cores e o que vai escrito em cada peça."
+          descricao="O nicho principal é uniforme esportivo, produzido sob medida para o seu grupo. Nada de estoque pronto: você escolhe modelo, tecido, cores e o que vai escrito em cada peça."
         />
 
         <div className="mt-14 grid gap-px overflow-hidden border border-carvao/10 bg-carvao/10 sm:grid-cols-2 lg:grid-cols-4">

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Check, Ruler, Shirt, Sparkles } from 'lucide-react';
+import { Briefcase, Check, Layers, Ruler, Shirt, ShoppingBag, Sparkles } from 'lucide-react';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
 import { MockupBoard } from '@/components/ui/MockupBoard';
@@ -13,19 +13,19 @@ import { portfolio } from '@/data/portfolio';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
-  title: 'Uniformes esportivos personalizados',
+  title: 'Uniformes esportivos e corporativos personalizados',
   description:
-    'Uniforme completo de futebol, society e futsal personalizado com escudo, nome do time, nome e número de cada jogador. Arte digital antes da produção, em Taboão da Serra/SP.',
+    'Camisa, shorts, meião, agasalho esportivo e bermuda de passeio personalizados para o seu time, além de uniforme corporativo para empresas. Arte digital antes da produção, em Taboão da Serra/SP.',
   alternates: { canonical: `${site.url}/uniformes/` },
   openGraph: {
-    title: `Uniformes esportivos personalizados — ${site.nome}`,
+    title: `Uniformes esportivos e corporativos — ${site.nome}`,
     description:
-      'Camisa, calção e meião sob medida para o seu time. Você aprova a arte antes de produzirmos.',
+      'Camisa, shorts, meião, agasalhos e bermudas sob medida para o seu time — e uniforme corporativo para empresas.',
     url: `${site.url}/uniformes/`,
   },
 };
 
-const composicao = [
+const pecas = [
   {
     icone: Shirt,
     titulo: 'Camisa',
@@ -39,7 +39,7 @@ const composicao = [
   },
   {
     icone: Ruler,
-    titulo: 'Calção',
+    titulo: 'Shorts (calção)',
     itens: [
       'Modelagem campo, society ou futsal',
       'Numeração combinando com a camisa',
@@ -57,13 +57,33 @@ const composicao = [
       'Fecha o kit completo do time',
     ],
   },
+  {
+    icone: Layers,
+    titulo: 'Agasalho esportivo',
+    itens: [
+      'Jaqueta e calça em conjunto',
+      'Ou peça avulsa, só a jaqueta',
+      'Escudo, nome do time e do atleta',
+      'Para aquecimento, viagem e frio',
+    ],
+  },
+  {
+    icone: ShoppingBag,
+    titulo: 'Bermuda de passeio',
+    itens: [
+      'Para usar fora de campo',
+      'Modelo liso ou personalizado',
+      'Avulsa ou junto com o kit',
+      'Vários tamanhos',
+    ],
+  },
 ];
 
 const modalidades = [
   {
     nome: 'Futebol de campo',
     texto:
-      'Modelagem tradicional, tecido com boa respirabilidade para jogo em grama. Kit completo com camisa, calção e meião.',
+      'Modelagem tradicional, tecido com boa respirabilidade para jogo em grama. Kit completo com camisa, shorts e meião.',
   },
   {
     nome: 'Society',
@@ -73,13 +93,21 @@ const modalidades = [
   {
     nome: 'Futsal',
     texto:
-      'Modelagem e tecido de quadra: mais leve, com secagem rápida. Numeração também no calção.',
+      'Modelagem e tecido de quadra: mais leve, com secagem rápida. Numeração também no shorts.',
   },
   {
-    nome: 'Escolinhas e empresas',
+    nome: 'Escolinhas e grupos',
     texto:
       'Pedidos grandes com numeração sequencial, controle por lista de nomes e reposição de peças depois.',
   },
+];
+
+const corporativo = [
+  'Camisa polo, camiseta e camisa de manga longa',
+  'Logo da empresa aplicado em bordado ou estampa',
+  'Nome do funcionário e do setor em cada peça',
+  'Pedidos de poucas ou de muitas unidades',
+  'Reposição depois, mantendo o mesmo padrão',
 ];
 
 export default function UniformesPage() {
@@ -92,12 +120,13 @@ export default function UniformesPage() {
           <div>
             <p className="marcador-secao text-vermelho">Uniformes personalizados</p>
             <h1 className="mt-5 text-display-lg text-carvao">
-              Camisa, calção e meião com a cara do seu time
+              Camisa, shorts e meião com a cara do seu time
             </h1>
             <p className="mt-6 max-w-xl text-body-lg text-carvao-claro">
               A gente produz o kit inteiro sob medida: você escolhe o modelo, o tecido e as cores, e
-              a gente aplica escudo, nome do time e a numeração de cada jogador. A arte digital vem
-              antes — nada é costurado sem a sua aprovação.
+              a gente aplica escudo, nome do time e a numeração de cada jogador. Também fazemos
+              agasalho esportivo, bermuda de passeio e uniforme corporativo para empresas. A arte
+              digital vem antes — nada é costurado sem a sua aprovação.
             </p>
 
             <ul className="mt-8 space-y-2.5 text-[0.9375rem] text-carvao-claro">
@@ -126,21 +155,21 @@ export default function UniformesPage() {
       <section className="border-t border-carvao/10 py-20 lg:py-24">
         <div className="mx-auto max-w-conteudo px-5 sm:px-8">
           <SectionTitle
-            marcador="O kit"
-            titulo="O que entra em cada peça"
+            marcador="As peças"
+            titulo="O que a gente produz sob medida"
             descricao="Tudo é combinado no atendimento. Se o seu time quiser algo fora do padrão, é só falar."
           />
 
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {composicao.map((bloco, i) => {
-              const Icone = bloco.icone;
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {pecas.map((peca, i) => {
+              const Icone = peca.icone;
               return (
-                <Reveal key={bloco.titulo} delay={i * 60}>
+                <Reveal key={peca.titulo} delay={i * 60}>
                   <div className="h-full border border-carvao/10 bg-white p-8">
                     <Icone aria-hidden="true" className="h-8 w-8 text-verde" strokeWidth={1.25} />
-                    <h3 className="mt-6 text-title text-carvao">{bloco.titulo}</h3>
+                    <h3 className="mt-6 text-title text-carvao">{peca.titulo}</h3>
                     <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-carvao-claro">
-                      {bloco.itens.map((item) => (
+                      {peca.itens.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
                           {item}
@@ -171,6 +200,40 @@ export default function UniformesPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="corporativo" className="scroll-mt-24 border-t border-carvao/10 py-20 lg:py-24">
+        <div className="mx-auto grid max-w-conteudo gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div>
+            <SectionTitle
+              marcador="Uniforme corporativo"
+              titulo="A marca da sua empresa vestida pela equipe"
+              descricao="É uma categoria à parte do esportivo: camisa e camiseta com o logo do seu negócio, para a equipe do dia a dia, a loja, a feira ou o evento."
+            />
+            <Button
+              href={buildWhatsAppUrl(mensagens.corporativo)}
+              className="mt-9"
+              tamanho="md"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Orçar uniforme da empresa
+            </Button>
+          </div>
+
+          <Reveal delay={60}>
+            <div className="flex h-full flex-col justify-center border border-carvao/10 bg-white p-8 lg:p-10">
+              <Briefcase aria-hidden="true" className="h-8 w-8 text-verde" strokeWidth={1.25} />
+              <ul className="mt-7 space-y-3.5 text-[0.9375rem] text-carvao-claro">
+                {corporativo.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 

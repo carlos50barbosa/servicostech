@@ -35,7 +35,7 @@ const corpo = Archivo({
 
 const titulo = `${site.nome} — Uniformes Esportivos Personalizados em ${site.endereco.cidade}/${site.endereco.estado}`;
 const descricao =
-  'Uniformes de futebol personalizados com escudo, nome e numeração do seu time. Arte digital antes de produzir. Loja física em Taboão da Serra/SP e envio para todo o Brasil.';
+  'Uniformes esportivos personalizados: camisa, shorts, meião, agasalho e bermuda com o escudo e a numeração do seu time. Também uniforme corporativo para empresas, bolas, chuteiras e tênis. Loja física em Taboão da Serra/SP.';
 
 export const metadata: Metadata = {
   // Somente a origem: o Next ja acrescenta o basePath ao resolver as imagens
@@ -54,9 +54,13 @@ export const metadata: Metadata = {
     'uniforme de futebol personalizado SP',
     'camisa de time personalizada',
     'uniforme esportivo personalizado',
+    'agasalho esportivo personalizado',
+    'bermuda de passeio',
+    'uniforme corporativo para empresas',
+    'uniforme de empresa personalizado',
     'artigos esportivos Taboão da Serra',
     'bolas de futebol',
-    'chuteiras',
+    'chuteiras e tênis',
     'meiões de futebol',
   ],
   // Absoluto de proposito: o Next resolve `alternates` contra a metadataBase
@@ -96,8 +100,7 @@ const jsonLd = {
   '@id': `${site.url}/#loja`,
   name: site.nome,
   url: `${site.url}/`,
-  description:
-    'Uniformes esportivos personalizados, bolas de futebol, chuteiras e meiões.',
+  description: site.descricaoCurta,
   telephone: site.telefone.e164,
   priceRange: '$$',
   address: {

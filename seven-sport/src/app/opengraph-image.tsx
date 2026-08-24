@@ -60,7 +60,7 @@ export default function OpenGraphImage() {
           </div>
 
           <div style={{ display: 'flex', fontSize: 27, color: '#C7D5CB', marginTop: 26 }}>
-            Camisa, calção e meião personalizados · Arte digital antes de produzir
+            Camisa, shorts e meião personalizados · Arte digital antes de produzir
           </div>
 
           <div style={{ display: 'flex', fontSize: 24, color: '#8FA894', marginTop: 34 }}>

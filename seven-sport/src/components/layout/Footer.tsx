@@ -10,7 +10,8 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
 const paginas = [
   { rotulo: 'Início', href: '/' },
   { rotulo: 'Uniformes personalizados', href: '/uniformes' },
-  { rotulo: 'Bolas, chuteiras e meiões', href: '/produtos' },
+  { rotulo: 'Uniforme corporativo', href: '/uniformes#corporativo' },
+  { rotulo: 'Bolas, chuteiras e tênis', href: '/produtos' },
   { rotulo: 'Contato e localização', href: '/contato' },
 ];
 
@@ -31,8 +32,8 @@ export function Footer() {
           <div>
             <Logo escuro tamanho="padrao" />
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed">
-              Uniformes esportivos personalizados, bolas, chuteiras e meiões. Loja física em{' '}
-              {site.endereco.cidade}/{site.endereco.estado}.
+              Uniformes esportivos e corporativos personalizados, agasalhos, bermudas, bolas,
+              chuteiras e tênis. Loja física em {site.endereco.cidade}/{site.endereco.estado}.
             </p>
 
             <ul className="mt-6 space-y-3 text-[0.9375rem]">

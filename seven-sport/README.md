@@ -1,6 +1,18 @@
 # Seven Sport — site institucional
 
-Site institucional de página única (mais três rotas de apoio) para a **Seven Sport — Artigos Esportivos**, loja de uniformes esportivos personalizados em Taboão da Serra/SP.
+Site institucional de página única (mais três rotas de apoio) para a **Seven Sport — Artigos Esportivos**, em Taboão da Serra/SP.
+
+**Categorias, na ordem definida pelo dono:**
+
+| Categoria | Como aparece no site |
+|---|---|
+| **Uniformes esportivos** (nicho principal): camisa, shorts, meião | Sob medida — `/uniformes` |
+| **Agasalhos esportivos** | Sob medida — `/uniformes` |
+| **Bermudas de passeio** | Sob medida — `/uniformes` |
+| **Uniformes corporativos para empresas** | Categoria à parte — `/uniformes#corporativo` |
+| **Bolas de futebol, chuteiras e tênis** | Pronta entrega — `/produtos` |
+
+O vocabulário do site usa **shorts** (palavra do dono); "calção" aparece uma vez em `/uniformes` e nas keywords, porque o público busca pelos dois termos.
 
 O site **não vende**: ele existe para transformar visitante em conversa qualificada no WhatsApp. Todo CTA abre `wa.me` com uma mensagem pré-preenchida diferente conforme o contexto.
 
@@ -52,7 +64,7 @@ Para adicionar um time, basta uma linha no array:
   time: 'Novo Time',
   contexto: 'Futsal · kit completo',
   padrao: 'listras',            // listras | solido | faixa | ombro
-  cores: { base: '#FFFFFF', detalhe: '#1B8F3A', numero: '#FFFFFF', contorno: '#08351A', calcao: '#1B8F3A' },
+  cores: { base: '#FFFFFF', detalhe: '#1B8F3A', numero: '#FFFFFF', contorno: '#08351A', shorts: '#1B8F3A' },
   numero: '10',
   nomeJogador: 'Novo Time',
 }
@@ -67,7 +79,12 @@ foto: { frente: '/uniformes/novo-time-frente.webp', costas: '/uniformes/novo-tim
 ```
 
 ### Produtos — `src/data/produtos.ts`
-Bolas, chuteiras, meiões e o bloco de uniformes.
+As seis categorias da loja. Cada uma tem `personalizado: true | false` — isso decide se o card
+mostra o selo **Sob medida** (vermelho) ou **Pronta entrega**, e `href` opcional para a página
+com mais detalhe.
+
+Para criar uma categoria nova, acrescente um item ao array e escolha um ícone do `lucide-react`.
+A grade de `/produtos` é de 3 colunas: múltiplos de 3 fecham a última linha certinho.
 
 ---
 
@@ -137,12 +154,18 @@ git push
 ```
 
 Na VPS, `git pull` em `/var/www/servicostech.com.br`. Sem `npm ci`, sem build e sem
-`pm2 restart`: o `server.js` lê o `out/` do disco a cada requisição.
+`pm2 restart`: o `server.js` lê o `out/` do disco a cada requisição. (Só quando o
+próprio `server.js` muda é que o processo precisa ser reiniciado.)
 
 **Rotas de metadados**: `icon.tsx` e `opengraph-image.tsx` (next/og) exigem
 `export const dynamic = 'force-static'` sob `output: 'export'`, e são exportadas
 como arquivos **sem extensão** (`out/icon`, `out/opengraph-image`) — o `server.js`
 responde `image/png` para elas.
+
+**Ao editar metadados**: `metadataBase` é **só a origem** — o Next já acrescenta o
+basePath ao resolver o `og:image`, e com o subcaminho ali ele sairia duplicado.
+Em compensação, `alternates.canonical` **não** recebe o basePath: os canonicais são
+escritos absolutos (`${site.url}/rota/`).
 
 **Domínio próprio**: se o cliente registrar `sevensport.com.br`, troque `site.url`
 (`src/data/site.ts`), o `basePath` do `next.config.mjs` e o `BASE_PATH` de
@@ -158,7 +181,8 @@ responde `image/png` para elas.
 - [ ] **Domínio** — hoje o site vive em `https://servicostech.com.br/seven-sport`. Se o cliente quiser domínio próprio, verificar `sevensport.com.br` no Registro.br e seguir o passo "Domínio próprio" da seção de deploy (afeta canonical, sitemap, robots e OG).
 - [ ] **6 a 10 fotos de uniformes produzidos** em boa resolução (frente e costas separadas), para `public/uniformes/*.webp` → campo `foto` em `portfolio.ts`.
   ⚠ **Atenção jurídica:** priorizar artes com escudo próprio dos times amadores. Mockups que reproduzem escudos de clubes profissionais são marca registrada de terceiros — não publicar sem recorte ou desfoque do escudo.
-- [ ] **Fotos das bolas, chuteiras e meiões** em estoque.
+- [ ] **Fotos por categoria**: agasalhos esportivos, bermudas de passeio, uniformes corporativos, bolas, chuteiras e tênis. Hoje cada categoria é um ícone de traço fino na cartela da marca.
+- [ ] **Detalhes do uniforme corporativo**: tipos de peça (polo, camiseta, manga longa), se a aplicação do logo é bordado, estampa ou os dois, e se há pedido mínimo. O texto atual em `/uniformes#corporativo` é conservador — confirme antes de publicar.
 - [ ] **Logo em alta** → `public/logo-seven-sport.png`.
 - [ ] **Confirmar envio para todo o Brasil** e o prazo médio de produção (hoje o texto afirma que sim, conforme o briefing).
 - [ ] **Cores reais dos uniformes do portfólio** — as do vetor são uma reconstrução aproximada.

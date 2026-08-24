@@ -7,7 +7,7 @@ export const site = {
   nome: 'Seven Sport',
   nomeCompleto: 'Seven Sport — Artigos Esportivos',
   descricaoCurta:
-    'Uniformes esportivos personalizados, bolas de futebol, chuteiras e meiões em Taboão da Serra/SP.',
+    'Uniformes esportivos e corporativos personalizados, agasalhos, bermudas, bolas de futebol, chuteiras e tênis em Taboão da Serra/SP.',
   // Publicado como rota do site da ServiçosTech (static export sob /seven-sport).
   // Se o cliente registrar domínio próprio, troque aqui e no basePath do next.config.mjs
   // + src/lib/base-path.ts.
@@ -92,8 +92,13 @@ export const mensagens = {
   galeria:
     'Olá, Seven Sport! Vi os uniformes no site e quero um parecido para o meu time. Podemos conversar?',
   processo: 'Olá, Seven Sport! Quero começar a arte digital do uniforme do meu time.',
-  produtos: 'Olá, Seven Sport! Quero saber sobre bolas, chuteiras e meiões disponíveis na loja.',
-  uniformes: 'Olá, Seven Sport! Quero um orçamento de uniforme completo (camisa, calção e meião).',
+  produtos:
+    'Olá, Seven Sport! Quero saber sobre os produtos da loja (bolas, chuteiras e tênis).',
+  uniformes: 'Olá, Seven Sport! Quero um orçamento de uniforme completo (camisa, shorts e meião).',
+  agasalhos:
+    'Olá, Seven Sport! Quero um orçamento de agasalho esportivo personalizado para o meu time.',
+  corporativo:
+    'Olá, Seven Sport! Quero um orçamento de uniforme corporativo para a minha empresa.',
   localizacao: 'Olá, Seven Sport! Quero confirmar o horário de atendimento da loja.',
   contato: 'Olá, Seven Sport! Estou entrando em contato pelo site.',
 } as const;
