@@ -23,7 +23,7 @@ export default function ContatoPage() {
     <>
       <section className="pb-14 pt-[calc(var(--header-h)+3rem)] lg:pt-[calc(var(--header-h)+5rem)]">
         <div className="mx-auto max-w-conteudo px-5 sm:px-8">
-          <p className="marcador-secao text-vermelho">Contato</p>
+          <p className="marcador-secao text-vermelho-escuro">Contato</p>
           <h1 className="mt-5 max-w-3xl text-display-lg text-carvao">
             Fale direto com quem produz o uniforme
           </h1>

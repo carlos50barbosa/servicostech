@@ -2,16 +2,26 @@ import type { Uniforme } from '@/data/portfolio';
 
 type Lado = 'frente' | 'costas';
 
-const CAMISA =
+/** Silhuetas compartilhadas: a prancha de mockup e os desenhos de categoria usam as mesmas. */
+export const CAMISA =
   'M62 26 L84 18 C92 31 108 31 116 18 L138 26 L172 50 L152 84 L140 74 L142 152 L58 152 L60 74 L48 84 L28 50 Z';
-const SHORTS = 'M64 160 H136 L141 212 H106 L100 180 L94 212 H59 Z';
+export const SHORTS = 'M64 160 H136 L141 212 H106 L100 180 L94 212 H59 Z';
 
 /**
  * Reconstrução vetorial do kit (camisa + shorts + meiões) nas cores do time.
  * Substitui a foto enquanto as pranchas reais não chegam, e evita reproduzir
  * escudos de clubes profissionais.
  */
-export function KitSvg({ uniforme, lado }: { uniforme: Uniforme; lado: Lado }) {
+export function KitSvg({
+  uniforme,
+  lado,
+  mostrarNome = true,
+}: {
+  uniforme: Uniforme;
+  lado: Lado;
+  /** false esconde o nome nas costas — é o que a chave do portfólio desliga. */
+  mostrarNome?: boolean;
+}) {
   const { cores, padrao, slug, numero, nomeJogador } = uniforme;
   // Contorno: garante que número e nome sejam legíveis mesmo sobre listras.
   const contorno = cores.contorno;
@@ -76,6 +86,7 @@ export function KitSvg({ uniforme, lado }: { uniforme: Uniforme; lado: Lado }) {
       {lado === 'costas' && (
         <>
           {/* textLength trava a largura: qualquer nome de time cabe nas costas */}
+          {mostrarNome && (
           <text
             x="100"
             y="54"
@@ -93,6 +104,7 @@ export function KitSvg({ uniforme, lado }: { uniforme: Uniforme; lado: Lado }) {
           >
             {nomeJogador.toUpperCase()}
           </text>
+          )}
           <text
             x="100"
             y="124"

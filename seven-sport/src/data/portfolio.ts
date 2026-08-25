@@ -12,6 +12,22 @@
  * de terceiros — não subir sem recorte/desfoque do escudo.
  */
 
+/**
+ * Mostrar ou não o nome do time em cada prancha do portfólio.
+ *
+ * Recomendação: manter `true`. O nome do time é a prova social da galeria —
+ * sem ele o card vira um desenho genérico e a seção perde a razão de existir.
+ *
+ * ⚠ Mas: enquanto as fotos reais não chegarem, o uniforme desenhado é uma
+ * RECONSTRUÇÃO aproximada das cores. Publicar o nome do time ao lado de um
+ * uniforme que não é exatamente o dele é o único risco real aqui — por isso a
+ * prioridade é receber as fotos, não esconder os nomes.
+ *
+ * Vire para `false` e a galeria passa a identificar cada prancha só pela
+ * modalidade, sem citar time nenhum.
+ */
+export const mostrarNomeDosTimes = true;
+
 export type PadraoCamisa = 'listras' | 'solido' | 'faixa' | 'ombro';
 
 export type Uniforme = {

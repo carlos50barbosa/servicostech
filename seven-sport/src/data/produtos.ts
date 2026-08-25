@@ -1,13 +1,13 @@
-import type { LucideIcon } from 'lucide-react';
-import { Briefcase, Footprints, Layers, Shirt, ShoppingBag, Volleyball } from 'lucide-react';
+import type { TipoDesenho } from '@/components/ui/DesenhoProduto';
 
 export type Produto = {
   slug: string;
   nome: string;
   descricao: string;
   detalhes: string[];
-  icone: LucideIcon;
-  /** true = produzido sob medida; false = produto de prateleira da loja. */
+  /** Qual desenho vetorial representa a categoria. */
+  desenho: TipoDesenho;
+  /** true = produzido sob medida (vale o pedido mínimo); false = prateleira da loja. */
   personalizado: boolean;
   /** Para onde o card leva quando existe uma página com mais detalhe. */
   href?: string;
@@ -29,11 +29,11 @@ export const produtos: Produto[] = [
     descricao:
       'O carro-chefe da loja: camisa, shorts e meião com o escudo, as cores, o nome e o número de cada jogador do seu time.',
     detalhes: [
-      'Kit completo ou peças avulsas',
+      'Kit completo ou peças separadas',
       'Nome e numeração por jogador',
       'Campo, society e futsal',
     ],
-    icone: Shirt,
+    desenho: 'camisa',
     personalizado: true,
     href: '/uniformes',
   },
@@ -43,11 +43,11 @@ export const produtos: Produto[] = [
     descricao:
       'Jaqueta e calça de agasalho na identidade do time, para o aquecimento, a viagem e o frio da beira do campo.',
     detalhes: [
-      'Conjunto completo ou peça avulsa',
+      'Conjunto completo ou só a jaqueta',
       'Escudo, nome do time e nome do atleta',
       'Tamanhos infantil ao adulto',
     ],
-    icone: Layers,
+    desenho: 'agasalho',
     personalizado: true,
     href: '/uniformes',
   },
@@ -56,8 +56,8 @@ export const produtos: Produto[] = [
     nome: 'Bermudas de passeio',
     descricao:
       'Bermuda para usar fora de campo, na mesma identidade do uniforme ou no modelo liso.',
-    detalhes: ['Modelo liso ou personalizado', 'Pedido avulso ou junto com o kit', 'Vários tamanhos'],
-    icone: ShoppingBag,
+    detalhes: ['Cor lisa ou com a identidade do time', 'Sozinha ou junto com o kit', 'Vários tamanhos'],
+    desenho: 'bermuda',
     personalizado: true,
     href: '/uniformes',
   },
@@ -71,7 +71,7 @@ export const produtos: Produto[] = [
       'Nome do funcionário e do setor',
       'Reposição de peças depois',
     ],
-    icone: Briefcase,
+    desenho: 'polo',
     personalizado: true,
     href: '/uniformes#corporativo',
   },
@@ -81,7 +81,7 @@ export const produtos: Produto[] = [
     descricao:
       'Bolas de campo, society e futsal para treino e jogo, disponíveis na loja em Taboão da Serra.',
     detalhes: ['Campo, society e futsal', 'Modelos de treino e de jogo', 'Retirada imediata na loja'],
-    icone: Volleyball,
+    desenho: 'bola',
     personalizado: false,
   },
   {
@@ -90,7 +90,7 @@ export const produtos: Produto[] = [
     descricao:
       'Chuteiras de campo, society e futsal, além de tênis esportivo. Vale passar na loja para experimentar a numeração.',
     detalhes: ['Trava, society e futsal', 'Tênis esportivo', 'Numeração infantil e adulto'],
-    icone: Footprints,
+    desenho: 'chuteira',
     personalizado: false,
   },
 ];

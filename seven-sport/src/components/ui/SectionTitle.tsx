@@ -16,7 +16,7 @@ export function SectionTitle({
 }) {
   return (
     <Reveal className={centralizado ? 'text-center' : ''}>
-      <p className={`marcador-secao ${escuro ? 'text-dourado' : 'text-vermelho'}`}>{marcador}</p>
+      <p className={`marcador-secao ${escuro ? 'text-dourado' : 'text-vermelho-escuro'}`}>{marcador}</p>
       <h2
         className={`mt-3 text-display-lg ${escuro ? 'text-white' : 'text-carvao'} ${
           centralizado ? 'mx-auto max-w-3xl' : 'max-w-3xl'

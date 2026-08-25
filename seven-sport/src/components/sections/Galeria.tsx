@@ -3,7 +3,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { MockupBoard } from '@/components/ui/MockupBoard';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import { Button } from '@/components/ui/Button';
-import { portfolio } from '@/data/portfolio';
+import { mostrarNomeDosTimes, portfolio } from '@/data/portfolio';
 import { mensagens } from '@/data/site';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -14,7 +14,11 @@ export function Galeria() {
         <SectionTitle
           marcador="Portfólio"
           titulo="Uniformes que já saíram daqui"
-          descricao="Passe o mouse na prancha (ou toque em “ver as costas”) para conferir a numeração e o nome do time nas costas da camisa."
+          descricao={
+            mostrarNomeDosTimes
+              ? 'Passe o mouse na prancha (ou toque em “ver as costas”) para conferir a numeração e o nome do time nas costas da camisa.'
+              : 'Passe o mouse na prancha (ou toque em “ver as costas”) para conferir a numeração nas costas da camisa.'
+          }
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

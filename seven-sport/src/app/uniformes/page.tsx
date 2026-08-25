@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { Briefcase, Check, Layers, Ruler, Shirt, ShoppingBag, Sparkles } from 'lucide-react';
+import { Briefcase, Check } from 'lucide-react';
+import { DesenhoProduto, type TipoDesenho } from '@/components/ui/DesenhoProduto';
+import { AmostraEscudo, AmostraTecido } from '@/components/ui/Amostras';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
 import { MockupBoard } from '@/components/ui/MockupBoard';
@@ -10,6 +12,7 @@ import { Processo } from '@/components/sections/Processo';
 import { Orcamento } from '@/components/sections/Orcamento';
 import { mensagens, site } from '@/data/site';
 import { portfolio } from '@/data/portfolio';
+import { escudos, tecidos } from '@/data/acabamentos';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
@@ -25,20 +28,20 @@ export const metadata: Metadata = {
   },
 };
 
-const pecas = [
+const pecas: { desenho: TipoDesenho; titulo: string; itens: string[] }[] = [
   {
-    icone: Shirt,
+    desenho: 'camisa',
     titulo: 'Camisa',
     itens: [
       'Gola careca, polo ou V',
       'Manga curta ou regata',
-      'Escudo do time aplicado',
+      'Escudo sublimado, bordado, patch 3D ou emborrachado',
       'Nome e número por jogador',
       'Espaço para patrocinadores',
     ],
   },
   {
-    icone: Ruler,
+    desenho: 'shorts',
     titulo: 'Shorts (calção)',
     itens: [
       'Modelagem campo, society ou futsal',
@@ -48,17 +51,17 @@ const pecas = [
     ],
   },
   {
-    icone: Sparkles,
+    desenho: 'meiao',
     titulo: 'Meião',
     itens: [
       'Cores lisas ou combinadas ao kit',
       'Punho reforçado',
-      'Pode ser vendido avulso',
+      'Pode ser pedido separado do kit',
       'Fecha o kit completo do time',
     ],
   },
   {
-    icone: Layers,
+    desenho: 'agasalho',
     titulo: 'Agasalho esportivo',
     itens: [
       'Jaqueta e calça em conjunto',
@@ -68,12 +71,12 @@ const pecas = [
     ],
   },
   {
-    icone: ShoppingBag,
+    desenho: 'bermuda',
     titulo: 'Bermuda de passeio',
     itens: [
       'Para usar fora de campo',
-      'Modelo liso ou personalizado',
-      'Avulsa ou junto com o kit',
+      'Cor lisa ou com a identidade do time',
+      'Sozinha ou junto com o kit',
       'Vários tamanhos',
     ],
   },
@@ -106,7 +109,6 @@ const corporativo = [
   'Camisa polo, camiseta e camisa de manga longa',
   'Logo da empresa aplicado em bordado ou estampa',
   'Nome do funcionário e do setor em cada peça',
-  'Pedidos de poucas ou de muitas unidades',
   'Reposição depois, mantendo o mesmo padrão',
 ];
 
@@ -118,7 +120,7 @@ export default function UniformesPage() {
       <section className="pb-16 pt-[calc(var(--header-h)+3rem)] lg:pb-20 lg:pt-[calc(var(--header-h)+5rem)]">
         <div className="mx-auto grid max-w-conteudo items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="marcador-secao text-vermelho">Uniformes personalizados</p>
+            <p className="marcador-secao text-vermelho-escuro">Uniformes personalizados</p>
             <h1 className="mt-5 text-display-lg text-carvao">
               Camisa, shorts e meião com a cara do seu time
             </h1>
@@ -131,8 +133,8 @@ export default function UniformesPage() {
 
             <ul className="mt-8 space-y-2.5 text-[0.9375rem] text-carvao-claro">
               {[
-                'Kit completo ou peças avulsas',
-                'Do pedido de 1 peça ao lote da escolinha inteira',
+                'Kit completo ou peças separadas',
+                `Pedido mínimo de ${site.comercial.pedidoMinimo} ${site.comercial.unidade} por produto`,
                 'Retirada em Taboão da Serra ou envio para todo o Brasil',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
@@ -161,25 +163,91 @@ export default function UniformesPage() {
           />
 
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {pecas.map((peca, i) => {
-              const Icone = peca.icone;
-              return (
-                <Reveal key={peca.titulo} delay={i * 60}>
-                  <div className="h-full border border-carvao/10 bg-white p-8">
-                    <Icone aria-hidden="true" className="h-8 w-8 text-verde" strokeWidth={1.25} />
-                    <h3 className="mt-6 text-title text-carvao">{peca.titulo}</h3>
-                    <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-carvao-claro">
-                      {peca.itens.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+            {pecas.map((peca, i) => (
+              <Reveal key={peca.titulo} delay={i * 60}>
+                <div className="h-full border border-carvao/10 bg-white p-8">
+                  <div className="mx-auto h-40 w-40">
+                    <DesenhoProduto tipo={peca.desenho} />
                   </div>
-                </Reveal>
-              );
-            })}
+                  <h3 className="mt-4 text-title text-carvao">{peca.titulo}</h3>
+                  <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-carvao-claro">
+                    {peca.itens.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="tecidos" className="scroll-mt-24 border-t border-carvao/10 bg-white py-20 lg:py-24">
+        <div className="mx-auto max-w-conteudo px-5 sm:px-8">
+          <SectionTitle
+            marcador="Tecidos"
+            titulo="Em que malha o seu uniforme vai ser feito"
+            descricao="Na hora do orçamento a gente mostra as opções e você escolhe. Se quiser, passe na loja para pegar o tecido na mão antes de fechar."
+          />
+
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {tecidos.map((tecido, i) => (
+              <Reveal key={tecido.slug} delay={i * 60}>
+                <div className="flex h-full flex-col border border-carvao/10 bg-osso p-7">
+                  <div className="h-28">
+                    <AmostraTecido textura={tecido.textura} />
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-3">
+                    <h3 className="text-title text-carvao">{tecido.nome}</h3>
+                    {tecido.premium && (
+                      <span className="font-expanded rounded-sm border border-dourado-escuro px-2 py-0.5 text-[0.625rem] uppercase tracking-[0.08em] text-dourado-escuro">
+                        Premium
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-carvao-claro">
+                    {tecido.descricao}
+                  </p>
+                  <p className="mt-5 border-t border-carvao/10 pt-4 text-[0.75rem] uppercase tracking-[0.08em] text-carvao-claro">
+                    {tecido.usoPrincipal}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="escudos" className="scroll-mt-24 border-t border-carvao/10 py-20 lg:py-24">
+        <div className="mx-auto max-w-conteudo px-5 sm:px-8">
+          <SectionTitle
+            marcador="Escudos"
+            titulo="Quatro jeitos de aplicar o escudo do time"
+            descricao="O escudo pode ser impresso junto com o tecido ou aplicado por cima, com relevo. Muda o preço, o acabamento e a cara da camisa."
+          />
+
+          <div className="mt-14 grid gap-px border border-carvao/10 bg-carvao/10 sm:grid-cols-2 lg:grid-cols-4">
+            {escudos.map((escudo, i) => (
+              <Reveal key={escudo.slug} delay={i * 60}>
+                <div className="flex h-full flex-col bg-white p-7">
+                  <div className="h-28">
+                    <AmostraEscudo tipo={escudo.slug} />
+                  </div>
+                  <h3 className="mt-6 text-title text-carvao">{escudo.nome}</h3>
+                  <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-carvao-claro">
+                    {escudo.descricao}
+                  </p>
+                  <p className="mt-5 border-t border-carvao/10 pt-4 text-[0.8125rem] text-carvao-claro">
+                    {escudo.quandoUsar}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

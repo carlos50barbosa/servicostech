@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <section className="flex min-h-[70vh] items-center pt-[var(--header-h)]">
       <div className="mx-auto max-w-conteudo px-5 sm:px-8">
-        <p className="font-expanded text-6xl text-dourado">404</p>
+        <p className="font-expanded text-6xl text-dourado-escuro">404</p>
         <h1 className="mt-5 max-w-2xl text-display-lg text-carvao">
           Essa página saiu de campo
         </h1>

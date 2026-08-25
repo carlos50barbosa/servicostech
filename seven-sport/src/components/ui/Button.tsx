@@ -17,7 +17,7 @@ const variantes: Record<Variante, string> = {
     'bg-vermelho text-white shadow-[0_14px_30px_-16px_rgba(225,37,27,.95)] hover:-translate-y-0.5 hover:bg-vermelho-escuro',
   secundario:
     'border border-carvao/25 text-carvao hover:border-carvao hover:bg-carvao hover:text-osso',
-  verde: 'bg-verde text-white hover:bg-verde-claro',
+  verde: 'bg-verde-forte text-white hover:bg-verde-fundo',
   claro: 'bg-white text-verde-noite hover:bg-dourado',
   fantasma: 'border border-white/30 text-white hover:border-dourado hover:text-dourado',
 };

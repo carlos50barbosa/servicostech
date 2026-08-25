@@ -1,32 +1,39 @@
 import Link from 'next/link';
-import { ArrowUpRight, Briefcase, Layers, Shirt, Volleyball } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { DesenhoProduto, type TipoDesenho } from '@/components/ui/DesenhoProduto';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
 
-const servicos = [
+const servicos: {
+  desenho: TipoDesenho;
+  titulo: string;
+  texto: string;
+  href: string;
+  linkRotulo: string;
+}[] = [
   {
-    icone: Shirt,
+    desenho: 'camisa',
     titulo: 'Uniforme esportivo completo',
     texto: 'Camisa, shorts e meião, com escudo, nome e número de cada jogador do elenco.',
     href: '/uniformes',
     linkRotulo: 'Ver detalhes dos uniformes esportivos',
   },
   {
-    icone: Layers,
+    desenho: 'agasalho',
     titulo: 'Agasalhos e bermudas',
     texto: 'Agasalho esportivo do time e bermuda de passeio, na mesma identidade do uniforme.',
     href: '/uniformes',
     linkRotulo: 'Ver agasalhos e bermudas',
   },
   {
-    icone: Briefcase,
+    desenho: 'polo',
     titulo: 'Uniforme corporativo',
     texto: 'Camisa e camiseta com a marca da empresa, para a equipe, a loja ou o evento.',
     href: '/uniformes#corporativo',
     linkRotulo: 'Ver uniformes corporativos',
   },
   {
-    icone: Volleyball,
+    desenho: 'chuteira',
     titulo: 'Bolas, chuteiras e tênis',
     texto: 'Artigos esportivos de prateleira, na loja em Taboão da Serra.',
     href: '/produtos',
@@ -45,21 +52,17 @@ export function Servicos() {
         />
 
         <div className="mt-14 grid gap-px overflow-hidden border border-carvao/10 bg-carvao/10 sm:grid-cols-2 lg:grid-cols-4">
-          {servicos.map((servico, i) => {
-            const Icone = servico.icone;
-            return (
+          {servicos.map((servico, i) => (
               <Reveal key={servico.titulo} delay={i * 60}>
                 <Link
                   href={servico.href}
                   aria-label={servico.linkRotulo}
                   className="group flex h-full flex-col bg-osso p-7 transition-colors duration-200 hover:bg-white"
                 >
-                  <Icone
-                    aria-hidden="true"
-                    className="h-8 w-8 text-verde transition-transform duration-300 ease-prancha group-hover:-translate-y-0.5"
-                    strokeWidth={1.25}
-                  />
-                  <h3 className="mt-6 text-title text-carvao">{servico.titulo}</h3>
+                  <div className="h-24 w-24 transition-transform duration-300 ease-prancha group-hover:-translate-y-1">
+                    <DesenhoProduto tipo={servico.desenho} />
+                  </div>
+                  <h3 className="mt-5 text-title text-carvao">{servico.titulo}</h3>
                   <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-carvao-claro">
                     {servico.texto}
                   </p>
@@ -73,8 +76,7 @@ export function Servicos() {
                   </span>
                 </Link>
               </Reveal>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>

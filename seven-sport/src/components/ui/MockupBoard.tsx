@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { RotateCw } from 'lucide-react';
-import type { Uniforme } from '@/data/portfolio';
+import { mostrarNomeDosTimes, type Uniforme } from '@/data/portfolio';
 import { withBasePath } from '@/lib/base-path';
 import { KitSvg } from '@/components/ui/KitSvg';
 
@@ -15,9 +15,20 @@ const alturas: Record<Tamanho, string> = {
   mini: 'h-[120px]',
 };
 
+/** Com os nomes desligados, a prancha se identifica pela modalidade. */
+function rotuloDe(uniforme: Uniforme) {
+  return mostrarNomeDosTimes ? uniforme.time : uniforme.contexto;
+}
+
 function altDe(uniforme: Uniforme, lado: 'frente' | 'costas') {
-  return `Uniforme personalizado do time ${uniforme.time}, ${
-    lado === 'frente' ? 'frente da camisa com shorts e meião' : 'costas da camisa com nome e numeração'
+  const quem = mostrarNomeDosTimes
+    ? `do time ${uniforme.time}`
+    : `de ${uniforme.contexto.toLowerCase()}`;
+  const costas = mostrarNomeDosTimes
+    ? 'costas da camisa com nome e numeração'
+    : 'costas da camisa com a numeração';
+  return `Uniforme personalizado ${quem}, ${
+    lado === 'frente' ? 'frente da camisa com shorts e meião' : costas
   }.`;
 }
 
@@ -36,7 +47,7 @@ function Face({ uniforme, lado }: { uniforme: Uniforme; lado: 'frente' | 'costas
   }
   return (
     <div role="img" aria-label={altDe(uniforme, lado)} className="h-full w-full">
-      <KitSvg uniforme={uniforme} lado={lado} />
+      <KitSvg uniforme={uniforme} lado={lado} mostrarNome={mostrarNomeDosTimes} />
     </div>
   );
 }
@@ -90,13 +101,13 @@ export function MockupBoard({
             mini ? 'text-lg' : 'text-2xl sm:text-[1.75rem]'
           }`}
         >
-          {uniforme.time}
+          {rotuloDe(uniforme)}
         </p>
 
         {!mini && (
           <div className="mt-2 flex items-center justify-between gap-3">
             <span className="min-w-0 truncate text-[0.75rem] uppercase tracking-[0.08em] text-carvao-claro">
-              {uniforme.contexto}
+              {mostrarNomeDosTimes ? uniforme.contexto : 'Kit completo'}
             </span>
 
             <button
@@ -105,10 +116,10 @@ export function MockupBoard({
               aria-pressed={virada}
               aria-label={
                 virada
-                  ? `Ver a frente do uniforme do ${uniforme.time}`
-                  : `Ver as costas do uniforme do ${uniforme.time}`
+                  ? `Ver a frente do uniforme ${rotuloDe(uniforme)}`
+                  : `Ver as costas do uniforme ${rotuloDe(uniforme)}`
               }
-              className="prancha-botao-virar inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-carvao/15 px-2.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.05em] text-carvao-claro transition-colors hover:border-verde hover:text-verde"
+              className="prancha-botao-virar inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-carvao/15 px-2.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.05em] text-carvao-claro transition-colors hover:border-verde hover:text-verde-forte"
             >
               <RotateCw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
               {virada ? 'Ver a frente' : 'Ver as costas'}

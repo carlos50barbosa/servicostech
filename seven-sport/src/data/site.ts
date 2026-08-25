@@ -8,9 +8,34 @@ export const site = {
   nomeCompleto: 'Seven Sport — Artigos Esportivos',
   descricaoCurta:
     'Uniformes esportivos e corporativos personalizados, agasalhos, bermudas, bolas de futebol, chuteiras e tênis em Taboão da Serra/SP.',
-  // Publicado como rota do site da ServiçosTech (static export sob /seven-sport).
-  // Se o cliente registrar domínio próprio, troque aqui e no basePath do next.config.mjs
-  // + src/lib/base-path.ts.
+  /**
+   * ⚠ DOMÍNIO AINDA NÃO REGISTRADO. Verificado no Registro.br em 25/08/2026
+   * (API de disponibilidade + RDAP oficial + DNS, com controles):
+   *
+   *   sevensport.com.br            LIVRE  ← registrar este, é o principal
+   *   seevensport.com.br           LIVRE  ← registrar junto, redirecionando
+   *   sevensportuniformes.com.br   LIVRE
+   *   sevensportoficial.com.br     LIVRE
+   *   uniformessevensport.com.br   LIVRE
+   *   sevensportesportes.com.br    LIVRE
+   *
+   * `seevensport` é defesa: o Instagram é @seeven.sport, com dois "e", e quem
+   * vier de lá vai digitar assim. Não deve ser o endereço principal — soletrar
+   * "s-e-e-v-e-n" por telefone é exatamente o problema a evitar.
+   *
+   * Disponibilidade é foto do momento e não reserva nada. Registrar direto no
+   * registro.br.
+   *
+   * Enquanto nenhum deles for registrado, o site vive como rota do
+   * servicostech.com.br (static export sob /seven-sport) — e a `url` abaixo
+   * precisa apontar para onde ele está NO AR: canonical, sitemap, OG e JSON-LD
+   * saem daqui, e apontá-los para um domínio que ainda não resolve tira o site
+   * do índice em vez de prepará-lo.
+   *
+   * Ao registrar o domínio, troque esta linha para 'https://sevensport.com.br'
+   * e, no mesmo passo, o `basePath` do next.config.mjs e o `BASE_PATH` de
+   * src/lib/base-path.ts (para '') — ver a seção "Domínio próprio" do README.
+   */
   url: 'https://servicostech.com.br/seven-sport',
 
   telefone: {
@@ -27,9 +52,6 @@ export const site = {
     estado: 'SP',
     cep: '06767-190',
     pais: 'BR',
-    get linhaUnica() {
-      return `${this.rua} — ${this.bairro}, ${this.cidade}/${this.estado}, ${this.cep}`;
-    },
   },
 
   mapa: {
@@ -70,6 +92,19 @@ export const site = {
     cnpj: '',
   },
 
+  /**
+   * Condições comerciais. Mudou aqui, mudou no site inteiro:
+   * página de uniformes, cards de produto, processo e validação do formulário.
+   *
+   * ⚠ CONFIRMAR COM O DONO: o mínimo de 10 vale por produto PERSONALIZADO
+   * (camisa, shorts, meião, agasalho, bermuda, corporativo). Bola, chuteira e
+   * tênis são de prateleira e não têm mínimo — é assim que o site diz hoje.
+   */
+  comercial: {
+    pedidoMinimo: 10,
+    unidade: 'unidades',
+  },
+
   regioesAtendidas: [
     'Taboão da Serra',
     'Embu das Artes',
@@ -95,8 +130,6 @@ export const mensagens = {
   produtos:
     'Olá, Seven Sport! Quero saber sobre os produtos da loja (bolas, chuteiras e tênis).',
   uniformes: 'Olá, Seven Sport! Quero um orçamento de uniforme completo (camisa, shorts e meião).',
-  agasalhos:
-    'Olá, Seven Sport! Quero um orçamento de agasalho esportivo personalizado para o meu time.',
   corporativo:
     'Olá, Seven Sport! Quero um orçamento de uniforme corporativo para a minha empresa.',
   localizacao: 'Olá, Seven Sport! Quero confirmar o horário de atendimento da loja.',

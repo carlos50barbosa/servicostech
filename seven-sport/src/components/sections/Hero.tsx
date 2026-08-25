@@ -29,7 +29,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-conteudo items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="animate-sobe-fade">
-          <p className="marcador-secao text-vermelho">
+          <p className="marcador-secao text-vermelho-escuro">
             {site.endereco.cidade.toUpperCase()} · {site.endereco.estado}
           </p>
 

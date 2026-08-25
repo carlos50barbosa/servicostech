@@ -5,6 +5,7 @@ import { AlertCircle } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
+import { site } from '@/data/site';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 type Campos = {
@@ -43,10 +44,13 @@ function validar(campos: Campos): Erros {
   if (!campos.time.trim()) erros.time = 'Informe o nome do time.';
 
   const qtd = Number(campos.quantidade);
+  const minimo = site.comercial.pedidoMinimo;
   if (!campos.quantidade.trim()) {
     erros.quantidade = 'Informe a quantidade de kits.';
-  } else if (!Number.isFinite(qtd) || qtd < 1) {
-    erros.quantidade = 'A quantidade precisa ser pelo menos 1 kit.';
+  } else if (!Number.isFinite(qtd)) {
+    erros.quantidade = 'Informe a quantidade em números.';
+  } else if (qtd < minimo) {
+    erros.quantidade = `O pedido mínimo é de ${minimo} ${site.comercial.unidade} por produto.`;
   }
 
   return erros;
@@ -71,6 +75,26 @@ export function montarMensagem(campos: Campos): string {
 
 const classeCampo =
   'w-full rounded-sm border bg-white px-4 py-3.5 text-body text-carvao placeholder:text-carvao-claro/60 transition-colors focus:border-verde';
+
+/**
+ * Fica FORA do componente de propósito: declarada dentro, viraria um tipo novo
+ * a cada render e o React remontaria o role="alert", fazendo o leitor de tela
+ * reanunciar o erro a cada tecla digitada.
+ */
+function Erro({ id, mensagem }: { id: string; mensagem?: string }) {
+  if (!mensagem) return null;
+
+  return (
+    <p
+      id={id}
+      role="alert"
+      className="mt-2 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-vermelho"
+    >
+      <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />
+      {mensagem}
+    </p>
+  );
+}
 
 export function Orcamento() {
   const [campos, setCampos] = useState<Campos>(inicial);
@@ -99,26 +123,26 @@ export function Orcamento() {
     if (!janela) window.location.href = url;
   };
 
-  const campoProps = (chave: keyof Campos) => ({
-    id: `${id}-${chave}`,
-    name: chave,
-    value: campos[chave],
-    'aria-invalid': erros[chave] ? (true as const) : undefined,
-    'aria-describedby': erros[chave] ? `${id}-${chave}-erro` : undefined,
-    className: `${classeCampo} ${erros[chave] ? 'border-vermelho' : 'border-carvao/20'}`,
-  });
+  /**
+   * `ajuda` entra sempre no aria-describedby, com ou sem erro: o leitor de tela
+   * precisa ouvir o pedido mínimo antes de digitar, não só depois de errar.
+   */
+  const campoProps = (chave: keyof Campos, opcoes?: { ajuda?: boolean; obrigatorio?: boolean }) => {
+    const descritores = [
+      erros[chave] ? `${id}-${chave}-erro` : null,
+      opcoes?.ajuda ? `${id}-${chave}-ajuda` : null,
+    ].filter(Boolean);
 
-  const Erro = ({ chave }: { chave: keyof Campos }) =>
-    erros[chave] ? (
-      <p
-        id={`${id}-${chave}-erro`}
-        role="alert"
-        className="mt-2 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-vermelho"
-      >
-        <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />
-        {erros[chave]}
-      </p>
-    ) : null;
+    return {
+      id: `${id}-${chave}`,
+      name: chave,
+      value: campos[chave],
+      required: opcoes?.obrigatorio,
+      'aria-invalid': erros[chave] ? (true as const) : undefined,
+      'aria-describedby': descritores.length ? descritores.join(' ') : undefined,
+      className: `${classeCampo} ${erros[chave] ? 'border-vermelho' : 'border-carvao/20'}`,
+    };
+  };
 
   return (
     <section id="orcamento" className="scroll-mt-24 border-t border-carvao/10 bg-white py-20 lg:py-28">
@@ -134,7 +158,7 @@ export function Orcamento() {
             <ol className="mt-10 space-y-5 border-t border-carvao/10 pt-8">
               {depois.map((passo, i) => (
                 <li key={passo} className="flex gap-4">
-                  <span className="font-expanded text-[0.8125rem] leading-6 text-dourado">
+                  <span className="font-expanded text-[0.8125rem] leading-6 text-dourado-escuro">
                     0{i + 1}
                   </span>
                   <span className="text-[0.9375rem] leading-relaxed text-carvao-claro">{passo}</span>
@@ -154,10 +178,10 @@ export function Orcamento() {
                 type="text"
                 autoComplete="name"
                 placeholder="Ex.: Carlos"
-                {...campoProps('nome')}
+                {...campoProps('nome', { obrigatorio: true })}
                 onChange={(e) => atualizar('nome')(e.target.value)}
               />
-              <Erro chave="nome" />
+              <Erro id={`${id}-nome-erro`} mensagem={erros.nome} />
             </div>
 
             <div className="sm:col-span-1">
@@ -167,10 +191,10 @@ export function Orcamento() {
               <input
                 type="text"
                 placeholder="Ex.: Grêmio Cacimbinha"
-                {...campoProps('time')}
+                {...campoProps('time', { obrigatorio: true })}
                 onChange={(e) => atualizar('time')(e.target.value)}
               />
-              <Erro chave="time" />
+              <Erro id={`${id}-time-erro`} mensagem={erros.time} />
             </div>
 
             <div className="sm:col-span-1">
@@ -199,13 +223,16 @@ export function Orcamento() {
               <input
                 type="number"
                 inputMode="numeric"
-                min={1}
+                min={site.comercial.pedidoMinimo}
                 step={1}
-                placeholder="Ex.: 18"
-                {...campoProps('quantidade')}
+                placeholder={`Ex.: ${site.comercial.pedidoMinimo + 8}`}
+                {...campoProps('quantidade', { ajuda: true, obrigatorio: true })}
                 onChange={(e) => atualizar('quantidade')(e.target.value)}
               />
-              <Erro chave="quantidade" />
+              <Erro id={`${id}-quantidade-erro`} mensagem={erros.quantidade} />
+              <p id={`${id}-quantidade-ajuda`} className="mt-2 text-[0.8125rem] text-carvao-claro">
+                Mínimo de {site.comercial.pedidoMinimo} {site.comercial.unidade} por produto.
+              </p>
             </div>
 
             <div className="sm:col-span-2">

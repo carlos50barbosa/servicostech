@@ -99,10 +99,14 @@ const jsonLd = {
   '@type': 'SportingGoodsStore',
   '@id': `${site.url}/#loja`,
   name: site.nome,
+  alternateName: site.nomeCompleto,
   url: `${site.url}/`,
   description: site.descricaoCurta,
   telephone: site.telefone.e164,
   priceRange: '$$',
+  // Só entram no schema quando o dono confirmar os dados da empresa.
+  ...(site.empresa.cnpj ? { taxID: site.empresa.cnpj } : {}),
+  ...(site.empresa.razaoSocial ? { legalName: site.empresa.razaoSocial } : {}),
   address: {
     '@type': 'PostalAddress',
     streetAddress: `${site.endereco.rua} - ${site.endereco.bairro}`,

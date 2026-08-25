@@ -57,7 +57,7 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="relative text-[0.9375rem] font-medium text-carvao transition-colors hover:text-verde after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-0 after:bg-verde after:transition-all hover:after:w-full"
+                  className="relative text-[0.9375rem] font-medium text-carvao transition-colors hover:text-verde-forte after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-0 after:bg-verde after:transition-all hover:after:w-full"
                 >
                   {item.rotulo}
                 </Link>
@@ -140,7 +140,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuAberto(false)}
-              className="mt-auto inline-flex items-center justify-center gap-2 rounded-sm bg-verde px-5 py-4 text-sm font-semibold uppercase tracking-[0.06em] text-white"
+              className="mt-auto inline-flex items-center justify-center gap-2 rounded-sm bg-verde-forte px-5 py-4 text-sm font-semibold uppercase tracking-[0.06em] text-white"
             >
               <WhatsAppIcon className="h-5 w-5" />
               Falar no WhatsApp

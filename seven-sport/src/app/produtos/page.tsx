@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, Store } from 'lucide-react';
+import { DesenhoProduto } from '@/components/ui/DesenhoProduto';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
 import { WhatsAppIcon } from '@/components/ui/Icons';
@@ -28,7 +29,7 @@ export default function ProdutosPage() {
     <>
       <section className="pb-14 pt-[calc(var(--header-h)+3rem)] lg:pt-[calc(var(--header-h)+5rem)]">
         <div className="mx-auto max-w-conteudo px-5 sm:px-8">
-          <p className="marcador-secao text-vermelho">Produtos da loja</p>
+          <p className="marcador-secao text-vermelho-escuro">Produtos da loja</p>
           <h1 className="mt-5 max-w-3xl text-display-lg text-carvao">
             Tudo o que o seu time veste, e o que o seu jogo precisa
           </h1>
@@ -52,23 +53,21 @@ export default function ProdutosPage() {
           <SectionTitle
             marcador="Catálogo"
             titulo="As categorias da Seven Sport"
-            descricao="Peças marcadas como sob medida são produzidas com a identidade do seu time ou da sua empresa. As de prateleira você leva na hora, direto da loja."
+            descricao={`Peças marcadas como sob medida são produzidas com a identidade do seu time ou da sua empresa, com pedido mínimo de ${site.comercial.pedidoMinimo} ${site.comercial.unidade} por produto. As de prateleira você leva na hora, direto da loja.`}
           />
 
           <div className="mt-14 grid gap-px border border-carvao/10 bg-carvao/10 sm:grid-cols-2 lg:grid-cols-3">
-            {produtos.map((produto, i) => {
-              const Icone = produto.icone;
-              return (
-                <Reveal key={produto.slug} delay={i * 60}>
+            {produtos.map((produto, i) => (
+              <Reveal key={produto.slug} delay={i * 60}>
                   <article className="flex h-full flex-col bg-white p-8">
-                    {/* Enquanto não há foto do produto, a cartela da marca segura o lugar. */}
-                    <div className="mb-7 flex h-32 items-center justify-center border border-carvao/10 bg-osso">
-                      <Icone aria-hidden="true" className="h-14 w-14 text-verde" strokeWidth={1} />
+                    {/* Desenho da peça enquanto a foto real não chega. */}
+                    <div className="mb-7 flex h-48 items-center justify-center border border-carvao/10 bg-osso py-4">
+                      <DesenhoProduto tipo={produto.desenho} />
                     </div>
 
                     <p
                       className={`text-[0.7rem] font-semibold uppercase tracking-[0.08em] ${
-                        produto.personalizado ? 'text-verde' : 'text-carvao-claro'
+                        produto.personalizado ? 'text-verde-forte' : 'text-carvao-claro'
                       }`}
                     >
                       {produto.personalizado ? 'Sob medida' : 'Pronta entrega'}
@@ -87,19 +86,28 @@ export default function ProdutosPage() {
                       ))}
                     </ul>
 
+                    {produto.personalizado && (
+                      <p className="mt-6 border-t border-carvao/10 pt-4 text-[0.8125rem] text-carvao-claro">
+                        Pedido mínimo de{' '}
+                        <strong className="font-semibold text-carvao">
+                          {site.comercial.pedidoMinimo} {site.comercial.unidade}
+                        </strong>{' '}
+                        deste produto.
+                      </p>
+                    )}
+
                     {produto.href && (
                       <Link
                         href={produto.href}
-                        className="mt-6 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-carvao-claro transition-colors hover:text-verde"
+                        className="mt-5 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-carvao-claro transition-colors hover:text-verde-forte"
                       >
                         Ver detalhes
                         <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
                       </Link>
                     )}
                   </article>
-                </Reveal>
-              );
-            })}
+              </Reveal>
+            ))}
           </div>
 
           <Reveal delay={180}>

@@ -40,7 +40,7 @@ export function WhatsAppFloat() {
       aria-label={`Falar com a ${site.nome} no WhatsApp, ${site.telefone.formatado}`}
       aria-hidden={escondido}
       tabIndex={escondido ? -1 : 0}
-      className={`fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-verde text-white shadow-[0_12px_28px_-10px_rgba(27,143,58,.85)] transition-all duration-300 ease-prancha hover:bg-verde-claro sm:bottom-7 sm:right-7 ${
+      className={`fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-verde-forte text-white shadow-[0_12px_28px_-10px_rgba(27,143,58,.85)] transition-all duration-300 ease-prancha hover:bg-verde-fundo sm:bottom-7 sm:right-7 ${
         escondido ? 'pointer-events-none translate-y-4 scale-90 opacity-0' : 'opacity-100'
       }`}
     >

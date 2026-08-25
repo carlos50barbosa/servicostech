@@ -69,7 +69,7 @@ export function Localizacao() {
                     href={site.redes.instagram.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-block text-carvao underline-offset-4 transition-colors hover:text-verde hover:underline"
+                    className="mt-2 inline-block text-carvao underline-offset-4 transition-colors hover:text-verde-forte hover:underline"
                   >
                     {site.redes.instagram.usuario}
                   </a>
