@@ -9,14 +9,14 @@
  *   "shipa"     → chimpa     (malha chimpa / helanca flanelada)
  *   "patch D3"  → patch 3D
  *
- * ⚠ CONFIRMAR COM O DONO antes de publicar:
- *   1. Chimpa — pergunta que fecha o assunto: "o shipa é aquele que por fora é
- *      lisinho e por dentro é felpudo?". Se sim, está certo. Vale perguntar
- *      também se a bermuda usa a mesma chimpa do agasalho ou uma versão mais leve.
- *   2. Patch 3D x emborrachado — na prática das duas pode ser a mesma coisa na
+ * A chimpa foi CONFIRMADA pelo dono em 26/08/2026.
+ *
+ * ⚠ AINDA A CONFIRMAR:
+ *   1. Patch 3D x emborrachado — na prática das duas pode ser a mesma coisa na
  *      loja. Se for, junte num item só: melhor três técnicas verdadeiras que
  *      quatro confusas.
- *   3. A loja faz transfer/DTF e silk? São comuns em várzea e não estão na lista.
+ *   2. A loja faz transfer/DTF e silk? São comuns em várzea e não estão na lista.
+ *   3. A bermuda usa a mesma chimpa do agasalho ou uma versão mais leve?
  *
  * As descrições são deliberadamente conservadoras: nada de "não encolhe, não
  * desbota, proteção UV, antibacteriano". Promessa absoluta sem laudo do

@@ -29,7 +29,7 @@ O site **não vende**: ele existe para transformar visitante em conversa qualifi
 | Fontes | `next/font/google` (self-hosted, sem CDN em runtime) |
 | Ícones | `lucide-react` |
 | Animação | CSS + `IntersectionObserver` próprio (sem framer-motion) |
-| Backend | nenhum — `output: 'export'`, servido como rota estática do `servicostech.com.br/seven-sport` |
+| Backend | nenhum — `output: 'export'`, servido pelo `server.js` da agência a partir de `out/` |
 
 Zero dependência externa em runtime. A única requisição a terceiros é o `iframe` do Google Maps, com `loading="lazy"`.
 
@@ -43,9 +43,12 @@ npm run dev      # http://localhost:3000/seven-sport
 npm run build    # gera o out/ (static export)
 ```
 
-Para conferir o resultado como ele será servido em produção, rode o `server.js`
-da raiz do repositório e abra `http://localhost:3000/seven-sport/`.
+Para ver como fica em produção, rode o `server.js` da raiz do repositório
+`servicostech` e abra `http://localhost:3000/seven-sport/`.
 (`npm start` não se aplica: com `output: 'export'` não há servidor Next.)
+
+⚠ O site roda numa **subpasta** (`/seven-sport`), então o endereço local também tem o prefixo.
+`http://localhost:3000` sem o prefixo dá 404 — é o comportamento correto.
 
 ---
 
@@ -56,6 +59,36 @@ da raiz do repositório e abra `http://localhost:3000/seven-sport/`.
 Nenhum componente tem telefone ou endereço escrito à mão — alterou aqui, alterou no site inteiro (header, hero, footer, JSON-LD, sitemap, metadados).
 
 Também ficam aqui as **mensagens de WhatsApp por contexto** (`mensagens`): a do hero é diferente da do formulário, da galeria, do botão flutuante etc.
+
+### Imagens do cliente — `scripts/preparar-imagens.mjs`
+
+As fotos originais **não** ficam no repositório: o script recorta, redimensiona e converte para
+WebP direto da pasta que o dono enviou.
+
+```bash
+node scripts/preparar-imagens.mjs "C:/Users/josec/Downloads/Seven"
+```
+
+Ele produz `public/uniformes/*.webp` e as três versões do logo. As caixas de corte estão no topo
+do arquivo, uma linha por foto — chegou foto nova, acrescente a linha e rode de novo.
+
+O logo veio sobre fundo branco chapado; o script faz um **flood fill a partir das bordas** para
+deixar o fundo transparente. Um threshold simples furaria o contorno branco das letras — o flood
+fill só apaga o branco de fora.
+
+Como o logo é **empilhado** (marca em cima, letreiro embaixo) e o header é uma barra horizontal,
+o script gera três recortes:
+
+| Arquivo | O que é | Onde é usado |
+|---|---|---|
+| `logo-seven-sport.png` | marca + letreiro + "ARTIGOS ESPORTIVOS" | rodapé |
+| `logo-marca.png` | só o "S" | header (ao lado do texto) |
+| `logo-texto.png` | só o letreiro | header |
+
+O telefone foi removido de todas: o rodapé e o header já têm o número, e num logo de 36px ele
+vira sujeira. ⚠ O dono usa **quatro variantes** de logo nos materiais (duas escritas
+"SevenSport", uma "Seven sport", uma "SEVEN SPORT"). O site adotou a de `25.jpeg` por ser a única
+em alta e sem fundo. Vale ele confirmar qual é a oficial.
 
 ### Portfólio — `src/data/portfolio.ts`
 
@@ -131,7 +164,7 @@ src/
     ui/       MockupBoard (assinatura) · KitSvg · DesenhoProduto · Amostras
               Logo · Button · SectionTitle · Reveal · Icons
   data/       site.ts · portfolio.ts · produtos.ts · acabamentos.ts
-  lib/        whatsapp.ts · base-path.ts
+  lib/        whatsapp.ts · asset.ts
 ```
 
 ---
@@ -151,87 +184,196 @@ src/
 
 4. **Logo em vetor** (`src/components/ui/Logo.tsx`) enquanto o arquivo em alta não chega. Quando chegar, salve em `public/logo-seven-sport.png` e troque o componente por um `<Image />`.
 
-5. **Deploy como `output: 'export'`** (e não `next start` sob PM2, como pedia o briefing): o site é publicado como rota do `servicostech.com.br`, servido pelo `server.js` central a partir de `out/`. Sem Node em produção para este site. Ver "Deploy" abaixo.
+5. **Deploy como SSG servido por `next start` sob PM2** (e não `output: 'export'`), como pede a seção de deploy. Todas as rotas são pré-renderizadas em build; o Node serve arquivos estáticos e mantém `next/image` e a OG image funcionando. Se preferir servir direto pelo Nginx, veja "Alternativa 100% estática" abaixo.
 
 ---
 
-## Deploy — rota do servicostech.com.br
+## Deploy em subpasta — https://servicostech.com.br/seven-sport
 
-O site é publicado como **static export sob o subcaminho `/seven-sport`**, servido
-pelo `server.js` central do repositório `servicostech` (mesmo padrão de
-`rodolfo-souza`, `luiz-gustavo-personal-trainer` e `academia-romanos`).
-Não há Node, PM2 nem Nginx próprios para este site.
+O site é servido de dentro do domínio da agência, não de um domínio próprio. Quem faz isso
+funcionar é o `basePath` do Next: ele prefixa sozinho as rotas do `<Link>`, os assets de `/_next`
+e o `src` do `next/image`. Nenhum componente sabe que existe subpasta.
 
-**Como funciona**
+### Configuração — duas variáveis, um arquivo
 
-- `next.config.mjs`: `output: 'export'`, `basePath: '/seven-sport'`, `trailingSlash: true`,
-  `images.unoptimized: true`.
-- `src/lib/base-path.ts`: `withBasePath()`. O Next prefixa o basePath sozinho nos
-  links internos e nos assets de `_next`, mas **não** em referências diretas a
-  `/public` (`next/image` com `src` de `/public`, `background-image` inline, favicon).
-  Toda referência desse tipo passa por `withBasePath()`.
-- `server.js` (repo raiz): a linha `{ prefix: '/seven-sport', dir: 'seven-sport', label: 'seven' }`
-  em `STATIC_EXPORT_SITES` mapeia o prefixo inteiro para `seven-sport/out/`.
-- O `out/` é **versionado** — o servidor não roda build.
+`.env` (versionado, não tem segredo):
 
-**Publicar uma alteração**
+```
+NEXT_PUBLIC_BASE_PATH=/seven-sport
+NEXT_PUBLIC_SITE_URL=https://servicostech.com.br/seven-sport
+```
+
+São lidas em **tempo de build** e também pelo `next dev` — assim o ambiente local fica igual ao de produção. Mudou aqui, rode `npm run build` de novo.
+
+Para rodar sem o prefixo na sua máquina, crie um `.env.local` (não versionado) com `NEXT_PUBLIC_BASE_PATH=` vazio; ele tem prioridade.
+
+**No dia em que o domínio próprio entrar**, esvazie a primeira e troque a segunda:
+
+```
+NEXT_PUBLIC_BASE_PATH=
+NEXT_PUBLIC_SITE_URL=https://sevensport.com.br
+```
+
+Rebuild e pronto — canonical, sitemap, robots, OG e JSON-LD acompanham sozinhos.
+
+### 1. Build — na sua máquina, não na VPS
 
 ```bash
-npm run build            # dentro de seven-sport/, regenera out/
-git add -A && git commit # o out/ vai junto no commit
+npm run build      # gera out/, já com o basePath aplicado nos caminhos
+```
+
+O `out/` é **versionado**. A VPS não roda `npm ci` nem build: o `server.js` central
+lê os arquivos do disco a cada requisição.
+
+### 2. Publicar
+
+```bash
+git add -A && git commit    # o out/ vai junto
 git push
 ```
 
-Na VPS, `git pull` em `/var/www/servicostech.com.br`. Sem `npm ci`, sem build e sem
-`pm2 restart`: o `server.js` lê o `out/` do disco a cada requisição. (Só quando o
-próprio `server.js` muda é que o processo precisa ser reiniciado.)
+Na VPS:
 
-**Rotas de metadados**: `icon.tsx` e `opengraph-image.tsx` (next/og) exigem
-`export const dynamic = 'force-static'` sob `output: 'export'`, e são exportadas
-como arquivos **sem extensão** (`out/icon`, `out/opengraph-image`) — o `server.js`
-responde `image/png` para elas.
+```bash
+cd /var/www/servicostech.com.br && git pull
+```
 
-**Ao editar metadados**: `metadataBase` é **só a origem** — o Next já acrescenta o
-basePath ao resolver o `og:image`, e com o subcaminho ali ele sairia duplicado.
-Em compensação, `alternates.canonical` **não** recebe o basePath: os canonicais são
-escritos absolutos (`${site.url}/rota/`).
+Sem PM2, sem restart — a não ser que o próprio `server.js` da agência tenha mudado.
 
-### Domínio próprio
+### 3. Como a agência serve isso
 
-Os domínios estão livres mas ainda **não foram registrados** — por isso `site.url`
-aponta para `https://servicostech.com.br/seven-sport`, que é onde o site está no ar.
-Apontar canonical/sitemap/OG para um domínio que não resolve tira o site do índice.
+Não há Nginx nem processo Node próprios deste site. O `server.js` da raiz do
+repositório `servicostech` tem a lista `STATIC_EXPORT_SITES`, e a linha
 
-Ao registrar `sevensport.com.br`, mude os três de uma vez:
+```js
+{ prefix: '/seven-sport', dir: 'seven-sport', label: 'seven' }
+```
 
-1. `site.url` em `src/data/site.ts` → `'https://sevensport.com.br'`
-2. `basePath` em `next.config.mjs` → remover
-3. `BASE_PATH` em `src/lib/base-path.ts` → `''`
+mapeia o prefixo inteiro para `seven-sport/out/`. O helper `serveStaticExport`
+resolve pasta → `index.html`, redireciona 301 quando falta a barra final, serve o
+`out/404.html` do próprio site e responde `image/png` para `out/icon` e
+`out/opengraph-image` (que o Next exporta **sem extensão**).
 
-Depois rode `npm run build` e sirva o `out/` pelo Nginx com
-`try_files $uri $uri.html $uri/index.html =404;` — ou mantenha o `server.js`
-central respondendo pelo novo host.
+É o mesmo padrão de `rodolfo-souza`, `luiz-gustavo-personal-trainer` e
+`academia-romanos`.
+
+### 4. HTTPS
+
+Nada a fazer: o certificado de `servicostech.com.br` já cobre a subpasta.
+
+### 5. ⚠ robots.txt — o passo que quase todo mundo esquece
+
+Crawler só lê `robots.txt` na **raiz do domínio**. O arquivo que este projeto gera fica em
+`https://servicostech.com.br/seven-sport/robots.txt` e **é ignorado**.
+
+Acrescente esta linha ao robots.txt de **servicostech.com.br** (na raiz):
+
+```
+Sitemap: https://servicostech.com.br/seven-sport/sitemap.xml
+```
+
+Sem isso o Google não descobre o sitemap do Seven Sport.
+
+### 6. Search Console
+
+Cadastre a propriedade como **prefixo de URL** `https://servicostech.com.br/seven-sport/`
+(não como domínio) e envie o sitemap por lá também.
+
+### ⚠ O custo de SEO de morar em subpasta
+
+O site é indexável e vai ranquear — mas a autoridade fica no domínio da agência, não no do
+cliente. **Quando migrar para `sevensport.com.br`, é obrigatório um 301** de cada URL antiga
+para a nova, mantido por pelo menos seis meses:
+
+```nginx
+location /seven-sport/ {
+    return 301 https://sevensport.com.br$request_uri;
+}
+```
+
+Como o `$request_uri` traz o `/seven-sport` junto, o redirect precisa reescrever o caminho:
+
+```nginx
+location /seven-sport/ {
+    rewrite ^/seven-sport/(.*)$ https://sevensport.com.br/$1 permanent;
+}
+```
+
+Quanto antes registrar o domínio, menos histórico há para migrar.
+
+### Se um dia precisar do `next/image` em runtime
+
+O modo atual é `output: 'export'`: sem otimizador de imagem em runtime, o navegador
+baixa o `.webp` como ele está em `public/`. Na prática isso custa pouco, porque
+`scripts/preparar-imagens.mjs` já recorta e reduz cada foto para a largura do card
+(900px, a maior tem 136 KB). O que se perde é o `srcset` responsivo — um celular
+baixa a mesma imagem de 900px que o desktop.
+
+Se as fotos crescerem a ponto de isso pesar, o caminho é subir um processo Node
+próprio (`next start` sob PM2) e apontar `location /seven-sport/` do Nginx para ele
+com `proxy_pass http://127.0.0.1:<porta>;` — **sem barra no fim**, senão o prefixo
+é cortado e tudo vira 404. Nesse cenário, tire `output: 'export'` e
+`images.unoptimized` do `next.config.mjs`, e o site sai da lista
+`STATIC_EXPORT_SITES` do `server.js`.
+
+Enquanto as fotos vierem pelo script, não vale o processo extra.
 
 ---
 
 ## Antes de publicar — pendências com o cliente
 
 - [ ] **Horário de funcionamento** — hoje `site.horarios.confirmado` está `false`, e a seção "Onde estamos" mostra "confirme pelo WhatsApp" em vez de anunciar um horário possivelmente errado. Confirme e mude para `true`.
-- [ ] **CNPJ e razão social** — `site.empresa`. O encanamento já está pronto: preencheu, aparece no rodapé e entra no JSON-LD como `taxID` / `legalName`. Enquanto estiver vazio, o site simplesmente omite os dois, sem quebrar nada.
-- [ ] **Domínio — VERIFICADO EM 25/08/2026, todos livres.** Registrar `sevensport.com.br` (principal) e `seevensport.com.br` (defesa, redirecionando — o Instagram é `@seeven.sport` com dois "e" e é assim que o cliente vai digitar). Checado por API do Registro.br + RDAP oficial + DNS, com controles. Registrar direto no registro.br. Detalhes e as outras quatro opções estão no comentário de `site.url`. Até lá o site está no ar em `servicostech.com.br/seven-sport`; ver "Domínio próprio" na seção de deploy para o que trocar.
+- [x] ~~CNPJ e razão social~~ — **confirmados em 26/08/2026**: Everaldo José do Nascimento - ME, CNPJ 16.990.883/0001-64. Aparecem no rodapé e no JSON-LD (`legalName` / `taxID`).
+  Nota: a Receita registra em caixa alta e sem acento (`EVERALDO JOSE DO NASCIMENTO - ME`). O site usa a grafia com acento e caixa mista, que lê melhor no rodapé. Se preferir idêntico ao cartão CNPJ, é só trocar a string em `site.empresa.razaoSocial`.
+- [ ] **Domínio — VERIFICADO EM 25/08/2026, todos livres.** Registrar `sevensport.com.br` (principal) e `seevensport.com.br` (defesa, redirecionando — o Instagram é `@seeven.sport` com dois "e" e é assim que o cliente vai digitar). Checado por API do Registro.br + RDAP oficial + DNS, com controles. Registrar direto no registro.br. Detalhes e as outras quatro opções estão no comentário de `site.url`.
 - [ ] **`shipa` = chimpa?** Uma pergunta fecha: *"o shipa é aquele que por fora é lisinho e por dentro é felpudo?"*. Se sim, o texto publicado está certo. Pergunte junto se a bermuda usa a mesma chimpa do agasalho ou uma versão mais leve — muda o texto do produto.
 - [ ] **Patch 3D x emborrachado são a mesma coisa na loja?** Se forem, junte os dois num item só em `acabamentos.ts`: melhor três técnicas verdadeiras que quatro confusas.
 - [ ] **A loja faz transfer/DTF e silk?** São comuns em várzea e não estavam na lista do dono. Se faz, é só acrescentar em `escudos`.
 - [ ] **Pedido mínimo** — o site diz "10 unidades por produto personalizado" e que prateleira não tem mínimo. Confirmar se é isso mesmo.
-- [ ] **6 a 10 fotos de uniformes produzidos** em boa resolução (frente e costas separadas), para `public/uniformes/*.webp` → campo `foto` em `portfolio.ts`.
-  ⚠ **Atenção jurídica:** priorizar artes com escudo próprio dos times amadores. Mockups que reproduzem escudos de clubes profissionais são marca registrada de terceiros — não publicar sem recorte ou desfoque do escudo.
-- [ ] **Fotos por categoria**: agasalhos esportivos, bermudas de passeio, uniformes corporativos, bolas, chuteiras e tênis. Hoje cada categoria é um ícone de traço fino na cartela da marca.
+- [x] ~~Fotos de uniformes produzidos~~ — **recebidas em 26/08/2026** (25 fotos). Onze entraram no site.
+- [ ] **Fotos que ainda faltam** (o dono ficou de mandar): o agasalho do "Amigos do Gole Diretoria" (`5.jpeg`) em resolução maior — o recebido tem 463px. Também faltam bermuda, chuteiras, tênis e meião reais. Essas categorias seguem com o desenho vetorial até lá.
 - [ ] **Detalhes do uniforme corporativo**: tipos de peça (polo, camiseta, manga longa), se a aplicação do logo é bordado, estampa ou os dois, e se há pedido mínimo. O texto atual em `/uniformes#corporativo` é conservador — confirme antes de publicar.
-- [ ] **Logo em alta** → `public/logo-seven-sport.png`.
+- [x] ~~Logo em alta~~ — **recebido e confirmado**: a variante de `25.jpeg` ("SEVEN SPORT / ARTIGOS ESPORTIVOS") é a oficial do site.
+- [x] ~~Instagram e Threads~~ — **confirmados**: `@seeven.sport` nos dois, com ponto. É o que já estava em `site.redes`.
 - [ ] **Confirmar envio para todo o Brasil** e o prazo médio de produção (hoje o texto afirma que sim, conforme o briefing).
 - [ ] **Cores reais dos uniformes do portfólio** — as do vetor são uma reconstrução aproximada.
 
 ---
+
+## Fotos que NÃO entraram, e por quê
+
+Das 25 recebidas, onze foram publicadas. As outras ficaram de fora por motivo concreto:
+
+**Marca registrada de terceiro (4 fotos) — risco jurídico real, não publicar:**
+
+| Foto | Problema |
+|---|---|
+| `10.jpeg`, `11.jpeg` | Kit com o escudo da **FPF / seleção de Portugal** (time "Portugal de Custódia") |
+| `18.jpeg`, `19.jpeg` | Kit e squeezes com o escudo do **E.C. Bahia** (time "E.C. Bahia 1995") |
+| `21.jpeg` | Prancha com o escudo da **AFA / seleção da Argentina** |
+| `4.jpeg` | Agasalho com o escudo do **E.C. Bahia** |
+
+Produzir para o cliente que traz o escudo é um problema do cliente. **Publicar no seu site como
+peça de propaganda é problema seu** — é uso comercial da marca de terceiro. Os times amadores que
+usam escudo próprio (Ferroviário, Amigos do Gole, Laranjo, Arruma Nada, EREM JMS, Grêmio
+Cacimbinha, Margirius) não têm esse risco e são os que estão no ar.
+
+Nota sobre o Santa Isabel: o escudo é do próprio clube, mas o desenho lembra bastante o do
+Atlético de Madrid. Risco baixo — é a identidade do time, não uma cópia do escudo registrado —
+mas fica o registro.
+
+**Imagem gerada por inteligência artificial (1 foto):**
+`3.jpeg` (chuteiras) traz marca d'água "Dola AI" e as chuteiras são renderizadas, não fotografadas.
+Publicar como se fosse o estoque da loja é anúncio enganoso. Ficou de fora.
+
+**Marca d'água de app de edição (2 fotos):**
+`1.jpeg` e `2.jpeg` têm "Pixelcut" no canto. A `1.jpeg` foi aproveitada com o rodapé cortado;
+a `2.jpeg` (bola Topper) não deu para salvar.
+
+**Resolução insuficiente (3 fotos):**
+`4.jpeg` (543×472), `5.jpeg` (463×487) e `24.jpeg` (logo circular). O agasalho do "Amigos do Gole
+Diretoria" (`5.jpeg`) é ótimo e sem problema de marca — **peça o original ao dono**, ele resolve a
+categoria de agasalhos de uma vez.
 
 ## Cores e contraste — leia antes de mexer na paleta
 

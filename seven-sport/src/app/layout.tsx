@@ -38,8 +38,8 @@ const descricao =
   'Uniformes esportivos personalizados: camisa, shorts, meião, agasalho e bermuda com o escudo e a numeração do seu time. Também uniforme corporativo para empresas, bolas, chuteiras e tênis. Loja física em Taboão da Serra/SP.';
 
 export const metadata: Metadata = {
-  // Somente a origem: o Next ja acrescenta o basePath ao resolver as imagens
-  // de metadados. Com o subcaminho aqui, o og:image sairia duplicado
+  // Somente a origem: com basePath, o Next JA acrescenta o prefixo ao resolver
+  // as imagens de metadados. Com o subcaminho aqui o og:image sairia duplicado
   // (/seven-sport/seven-sport/opengraph-image).
   metadataBase: new URL(new URL(site.url).origin),
   title: {
@@ -63,9 +63,6 @@ export const metadata: Metadata = {
     'chuteiras e tênis',
     'meiões de futebol',
   ],
-  // Absoluto de proposito: o Next resolve `alternates` contra a metadataBase
-  // (so a origem) e nao acrescenta o basePath — um caminho relativo aqui
-  // apontaria o canonical para a raiz do servicostech.com.br.
   alternates: { canonical: `${site.url}/` },
   openGraph: {
     type: 'website',
@@ -100,7 +97,7 @@ const jsonLd = {
   '@id': `${site.url}/#loja`,
   name: site.nome,
   alternateName: site.nomeCompleto,
-  url: `${site.url}/`,
+  url: site.url,
   description: site.descricaoCurta,
   telephone: site.telefone.e164,
   priceRange: '$$',

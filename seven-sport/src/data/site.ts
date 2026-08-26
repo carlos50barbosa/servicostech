@@ -9,8 +9,14 @@ export const site = {
   descricaoCurta:
     'Uniformes esportivos e corporativos personalizados, agasalhos, bermudas, bolas de futebol, chuteiras e tênis em Taboão da Serra/SP.',
   /**
-   * ⚠ DOMÍNIO AINDA NÃO REGISTRADO. Verificado no Registro.br em 25/08/2026
-   * (API de disponibilidade + RDAP oficial + DNS, com controles):
+   * Endereço público do site. Vem de NEXT_PUBLIC_SITE_URL (.env.production),
+   * lido em tempo de build. Alimenta canonical, sitemap, robots, OG e JSON-LD
+   * de uma vez só — trocou a variável, trocou tudo.
+   *
+   * Hoje: https://servicostech.com.br/seven-sport (subpasta do domínio da agência).
+   *
+   * ⚠ DOMÍNIO PRÓPRIO AINDA NÃO REGISTRADO. Verificado no Registro.br em
+   * 25/08/2026 (API de disponibilidade + RDAP oficial + DNS, com controles):
    *
    *   sevensport.com.br            LIVRE  ← registrar este, é o principal
    *   seevensport.com.br           LIVRE  ← registrar junto, redirecionando
@@ -23,20 +29,10 @@ export const site = {
    * vier de lá vai digitar assim. Não deve ser o endereço principal — soletrar
    * "s-e-e-v-e-n" por telefone é exatamente o problema a evitar.
    *
-   * Disponibilidade é foto do momento e não reserva nada. Registrar direto no
-   * registro.br.
-   *
-   * Enquanto nenhum deles for registrado, o site vive como rota do
-   * servicostech.com.br (static export sob /seven-sport) — e a `url` abaixo
-   * precisa apontar para onde ele está NO AR: canonical, sitemap, OG e JSON-LD
-   * saem daqui, e apontá-los para um domínio que ainda não resolve tira o site
-   * do índice em vez de prepará-lo.
-   *
-   * Ao registrar o domínio, troque esta linha para 'https://sevensport.com.br'
-   * e, no mesmo passo, o `basePath` do next.config.mjs e o `BASE_PATH` de
-   * src/lib/base-path.ts (para '') — ver a seção "Domínio próprio" do README.
+   * Quando registrar: em `.env.production`, esvazie NEXT_PUBLIC_BASE_PATH e
+   * aponte NEXT_PUBLIC_SITE_URL para o domínio novo.
    */
-  url: 'https://servicostech.com.br/seven-sport',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://servicostech.com.br/seven-sport',
 
   telefone: {
     // Único lugar onde o número existe. Alterou aqui, alterou no site inteiro.
@@ -86,10 +82,10 @@ export const site = {
     ],
   },
 
-  /** ⚠ PENDENTE: CNPJ e razão social a confirmar com o cliente. */
+  /** Dados cadastrais, confirmados pelo dono. Dígitos do CNPJ conferidos. */
   empresa: {
-    razaoSocial: '',
-    cnpj: '',
+    razaoSocial: 'Everaldo José do Nascimento - ME',
+    cnpj: '16.990.883/0001-64',
   },
 
   /**

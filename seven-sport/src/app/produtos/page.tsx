@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Check, Store } from 'lucide-react';
 import { DesenhoProduto } from '@/components/ui/DesenhoProduto';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -10,6 +11,7 @@ import { Localizacao } from '@/components/sections/Localizacao';
 import { produtos } from '@/data/produtos';
 import { mensagens, site } from '@/data/site';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { asset } from '@/lib/asset';
 
 export const metadata: Metadata = {
   title: 'Produtos: uniformes, agasalhos, bolas, chuteiras e tênis',
@@ -53,16 +55,26 @@ export default function ProdutosPage() {
           <SectionTitle
             marcador="Catálogo"
             titulo="As categorias da Seven Sport"
-            descricao={`Peças marcadas como sob medida são produzidas com a identidade do seu time ou da sua empresa, com pedido mínimo de ${site.comercial.pedidoMinimo} ${site.comercial.unidade} por produto. As de prateleira você leva na hora, direto da loja.`}
+            descricao={`Peças marcadas como sob medida são produzidas com a identidade do seu time ou da sua empresa, com pedido mínimo de ${site.comercial.pedidoMinimo} ${site.comercial.unidade} por produto. Bola, chuteira, tênis e meião são de prateleira, no varejo e no atacado.`}
           />
 
           <div className="mt-14 grid gap-px border border-carvao/10 bg-carvao/10 sm:grid-cols-2 lg:grid-cols-3">
             {produtos.map((produto, i) => (
               <Reveal key={produto.slug} delay={i * 60}>
                   <article className="flex h-full flex-col bg-white p-8">
-                    {/* Desenho da peça enquanto a foto real não chega. */}
-                    <div className="mb-7 flex h-48 items-center justify-center border border-carvao/10 bg-osso py-4">
-                      <DesenhoProduto tipo={produto.desenho} />
+                    {/* Foto real quando o cliente já mandou; senão, o desenho da peça. */}
+                    <div className="relative mb-7 flex h-48 items-center justify-center overflow-hidden border border-carvao/10 bg-osso py-4">
+                      {produto.foto ? (
+                        <Image
+                          src={asset(produto.foto)}
+                          alt={`${produto.nome} à venda na ${site.nome}`}
+                          fill
+                          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 340px"
+                          className="object-contain p-3"
+                        />
+                      ) : (
+                        <DesenhoProduto tipo={produto.desenho} />
+                      )}
                     </div>
 
                     <p
@@ -70,7 +82,11 @@ export default function ProdutosPage() {
                         produto.personalizado ? 'text-verde-forte' : 'text-carvao-claro'
                       }`}
                     >
-                      {produto.personalizado ? 'Sob medida' : 'Pronta entrega'}
+                      {produto.personalizado
+                        ? 'Sob medida'
+                        : produto.atacado
+                          ? 'Pronta entrega · varejo e atacado'
+                          : 'Pronta entrega'}
                     </p>
 
                     <h3 className="mt-2 text-title text-carvao">{produto.nome}</h3>

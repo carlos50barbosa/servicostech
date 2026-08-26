@@ -1,8 +1,11 @@
+import Image from 'next/image';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import { Button } from '@/components/ui/Button';
 import { mensagens } from '@/data/site';
+import { pranchaExemplo } from '@/data/portfolio';
+import { asset } from '@/lib/asset';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 /** Sete etapas — o nome da loja é Seven. O numeral só existe aqui, onde a ordem importa. */
@@ -30,6 +33,23 @@ export function Processo() {
           titulo="Sete passos entre a ideia e o time uniformizado"
           descricao="Nenhuma peça é costurada antes de você ver e aprovar a arte. Todo o processo acontece no WhatsApp, direto com quem produz."
         />
+
+        <Reveal delay={60}>
+          <figure className="mt-12 lg:mt-14">
+            <Image
+              src={asset(pranchaExemplo.src)}
+              alt={pranchaExemplo.alt}
+              width={pranchaExemplo.largura}
+              height={pranchaExemplo.altura}
+              sizes="(max-width: 1024px) 92vw, 900px"
+              className="mx-auto w-full max-w-3xl rounded-prancha border border-white/10"
+            />
+            <figcaption className="mx-auto mt-4 max-w-3xl text-center text-[0.8125rem] text-white/55">
+              A arte que sai daqui antes de qualquer costura — é este arquivo que chega no seu
+              WhatsApp, para você aprovar ou pedir ajuste.
+            </figcaption>
+          </figure>
+        </Reveal>
 
         {/* mobile: timeline vertical */}
         <ol className="mt-14 lg:hidden">

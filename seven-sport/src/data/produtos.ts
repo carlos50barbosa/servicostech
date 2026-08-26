@@ -9,6 +9,10 @@ export type Produto = {
   desenho: TipoDesenho;
   /** true = produzido sob medida (vale o pedido mínimo); false = prateleira da loja. */
   personalizado: boolean;
+  /** Item de prateleira vendido também por atacado, para quem leva quantidade. */
+  atacado?: boolean;
+  /** Foto real do produto, quando existe. Sem ela, o card mostra o desenho. */
+  foto?: string;
   /** Para onde o card leva quando existe uma página com mais detalhe. */
   href?: string;
 };
@@ -80,17 +84,34 @@ export const produtos: Produto[] = [
     nome: 'Bolas de futebol',
     descricao:
       'Bolas de campo, society e futsal para treino e jogo, disponíveis na loja em Taboão da Serra.',
-    detalhes: ['Campo, society e futsal', 'Modelos de treino e de jogo', 'Retirada imediata na loja'],
+    detalhes: [
+      'Campo, society e futsal',
+      'Modelos de treino e de jogo',
+      'Varejo e atacado',
+    ],
     desenho: 'bola',
+    foto: '/uniformes/bola-society.webp',
     personalizado: false,
+    atacado: true,
   },
   {
     slug: 'chuteiras-tenis',
     nome: 'Chuteiras e tênis',
     descricao:
       'Chuteiras de campo, society e futsal, além de tênis esportivo. Vale passar na loja para experimentar a numeração.',
-    detalhes: ['Trava, society e futsal', 'Tênis esportivo', 'Numeração infantil e adulto'],
+    detalhes: ['Trava, society e futsal', 'Tênis esportivo', 'Varejo e atacado'],
     desenho: 'chuteira',
     personalizado: false,
+    atacado: true,
+  },
+  {
+    slug: 'meioes',
+    nome: 'Meiões de futebol',
+    descricao:
+      'Meião liso ou na cor do time, avulso ou fechando o kit. Vendemos no varejo e no atacado.',
+    detalhes: ['Cores lisas e combinadas', 'Tamanho infantil e adulto', 'Varejo e atacado'],
+    desenho: 'meiao',
+    personalizado: false,
+    atacado: true,
   },
 ];

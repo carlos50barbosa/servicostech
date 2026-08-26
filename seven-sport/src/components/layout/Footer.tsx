@@ -30,7 +30,7 @@ export function Footer() {
       <div className="mx-auto max-w-conteudo px-5 py-16 sm:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr_1fr_auto]">
           <div>
-            <Logo escuro tamanho="padrao" />
+            <Logo escuro tamanho="empilhado" />
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed">
               Uniformes esportivos e corporativos personalizados, agasalhos, bermudas, bolas,
               chuteiras e tênis. Loja física em {site.endereco.cidade}/{site.endereco.estado}.
@@ -125,7 +125,8 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-[0.8125rem] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {site.nome}. Todos os direitos reservados.
-            {site.empresa.cnpj ? ` CNPJ ${site.empresa.cnpj}.` : ''}
+            {site.empresa.razaoSocial ? ` · ${site.empresa.razaoSocial}` : ''}
+            {site.empresa.cnpj ? ` · CNPJ ${site.empresa.cnpj}` : ''}
           </p>
           <p>
             Desenvolvido por{' '}

@@ -1,6 +1,26 @@
-import type { Uniforme } from '@/data/portfolio';
-
 type Lado = 'frente' | 'costas';
+
+export type PadraoCamisa = 'listras' | 'solido' | 'faixa' | 'ombro';
+
+export type CoresUniforme = {
+  /** Cor de base da camisa. */
+  base: string;
+  /** Listra, faixa ou ombro. */
+  detalhe: string;
+  /** Cor do número e do nome nas costas. */
+  numero: string;
+  /** Contorno do número e do nome. Obrigatório em camisa listrada, senão o número some. */
+  contorno?: string;
+  /** Cor do shorts (calção). */
+  shorts: string;
+};
+
+export type VetorUniforme = {
+  padrao: PadraoCamisa;
+  cores: CoresUniforme;
+  numero: string;
+  nomeJogador: string;
+};
 
 /** Silhuetas compartilhadas: a prancha de mockup e os desenhos de categoria usam as mesmas. */
 export const CAMISA =
@@ -13,16 +33,19 @@ export const SHORTS = 'M64 160 H136 L141 212 H106 L100 180 L94 212 H59 Z';
  * escudos de clubes profissionais.
  */
 export function KitSvg({
-  uniforme,
+  vetor,
+  slug,
   lado,
   mostrarNome = true,
 }: {
-  uniforme: Uniforme;
+  vetor: VetorUniforme;
+  /** Entra nos ids de clipPath, para duas pranchas na mesma página não colidirem. */
+  slug: string;
   lado: Lado;
   /** false esconde o nome nas costas — é o que a chave do portfólio desliga. */
   mostrarNome?: boolean;
 }) {
-  const { cores, padrao, slug, numero, nomeJogador } = uniforme;
+  const { cores, padrao, numero, nomeJogador } = vetor;
   // Contorno: garante que número e nome sejam legíveis mesmo sobre listras.
   const contorno = cores.contorno;
   const clipCamisa = `clip-camisa-${slug}-${lado}`;

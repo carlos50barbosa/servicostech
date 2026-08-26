@@ -68,7 +68,12 @@ export function Hero() {
         </div>
 
         <div className="animate-sobe-fade [animation-delay:180ms]">
-          <MockupBoard uniforme={destaque} tamanho="hero" className="mx-auto max-w-[420px]" />
+          <MockupBoard
+            uniforme={destaque}
+            tamanho="hero"
+            className="mx-auto max-w-[420px]"
+            prioridade
+          />
           <p className="mx-auto mt-4 max-w-[420px] text-center text-[0.8125rem] text-carvao-claro">
             É exatamente assim que a sua arte chega: frente e costas, antes de qualquer costura.
           </p>

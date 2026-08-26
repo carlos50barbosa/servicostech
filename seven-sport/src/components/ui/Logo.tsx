@@ -1,75 +1,80 @@
+import Image from 'next/image';
+import { asset } from '@/lib/asset';
+
 /**
- * Marca da Seven Sport em vetor: o swoosh duplo (verde + vermelho) e o letreiro.
+ * A marca da loja, no arquivo que o dono enviou.
  *
- * ⚠ Quando o cliente enviar o logo em alta, salve como
- * `public/logo-seven-sport.png` e troque este componente por um <Image />.
- * Até lá o vetor mantém a marca nítida em qualquer densidade e sem requisição extra.
+ * O logo original é EMPILHADO (o "S" em cima, o letreiro embaixo) e o header é
+ * uma barra horizontal. Por isso `scripts/preparar-imagens.mjs` recorta o mesmo
+ * original em duas peças — `logo-marca.png` e `logo-texto.png` — e aqui elas
+ * ficam lado a lado. Em 36px de altura o letreiro continua legível; o logo
+ * inteiro, empilhado, viraria uma mancha.
+ *
+ * `logo-seven-sport.png` é a versão completa (marca + letreiro + "ARTIGOS
+ * ESPORTIVOS"), usada onde há altura sobrando — hoje, o rodapé.
  */
+
+type Tamanho = 'mini' | 'responsivo' | 'padrao' | 'grande' | 'empilhado';
+
+const medidas: Record<Tamanho, { marca: string; texto: string; gap: string }> = {
+  mini: { marca: 'h-6', texto: 'h-[18px]', gap: 'gap-2' },
+  responsivo: { marca: 'h-7 sm:h-9', texto: 'h-[20px] sm:h-[26px]', gap: 'gap-2 sm:gap-2.5' },
+  padrao: { marca: 'h-9', texto: 'h-[26px]', gap: 'gap-2.5' },
+  grande: { marca: 'h-12', texto: 'h-[34px]', gap: 'gap-3' },
+  empilhado: { marca: '', texto: '', gap: '' },
+};
+
 export function Logo({
   escuro = false,
   animado = false,
   className = '',
   tamanho = 'padrao',
 }: {
-  /** true quando o logo está sobre fundo escuro. */
+  /** Só afeta a animação de entrada; o logo tem contorno branco e lê nos dois fundos. */
   escuro?: boolean;
-  /** Desenha o swoosh na entrada do hero. */
+  /** Entrada suave no carregamento da página. */
   animado?: boolean;
   className?: string;
-  tamanho?: 'padrao' | 'grande' | 'mini' | 'responsivo';
+  tamanho?: Tamanho;
 }) {
-  const textoPrincipal = escuro ? '#FFFFFF' : '#14181B';
-  const alturas = { mini: 'h-7', padrao: 'h-9', grande: 'h-12', responsivo: 'h-7 sm:h-9' } as const;
+  const rotulo = 'Seven Sport, artigos esportivos';
+
+  if (tamanho === 'empilhado') {
+    return (
+      <Image
+        src={asset('/logo-seven-sport.png')}
+        alt={rotulo}
+        width={520}
+        height={430}
+        className={`h-auto w-[168px] ${className}`}
+      />
+    );
+  }
+
+  const m = medidas[tamanho];
 
   return (
-    <svg
-      viewBox="0 0 210 56"
-      className={`${alturas[tamanho]} w-auto ${className}`}
+    <span
+      className={`inline-flex items-center ${m.gap} ${animado ? 'animate-sobe-fade' : ''} ${className}`}
+      aria-label={rotulo}
       role="img"
-      aria-label="Seven Sport, artigos esportivos"
     >
-      <g
-        fill="none"
-        strokeLinecap="round"
-        strokeWidth="7"
-        strokeDasharray={animado ? 260 : undefined}
-      >
-        <path
-          d="M4 34 C 16 44, 30 40, 52 12"
-          stroke="#1B8F3A"
-          strokeDashoffset={animado ? 260 : undefined}
-          className={animado ? 'animate-traco-swoosh' : undefined}
-        />
-        <path
-          d="M12 47 C 24 55, 40 49, 60 24"
-          stroke="#E1251B"
-          strokeDashoffset={animado ? 260 : undefined}
-          className={animado ? 'animate-traco-swoosh [animation-delay:120ms]' : undefined}
-        />
-      </g>
-
-      <text
-        x="68"
-        y="30"
-        fontFamily="var(--font-display), Impact, sans-serif"
-        fontWeight="800"
-        fontSize="30"
-        letterSpacing="-0.5"
-        fill={textoPrincipal}
-      >
-        SEVEN
-      </text>
-      <text
-        x="69"
-        y="47"
-        fontFamily="var(--font-corpo), system-ui, sans-serif"
-        fontWeight="700"
-        fontSize="13"
-        letterSpacing="6.4"
-        fill="#1B8F3A"
-      >
-        SPORT
-      </text>
-    </svg>
+      <Image
+        src={asset('/logo-marca.png')}
+        alt=""
+        width={520}
+        height={222}
+        priority
+        className={`${m.marca} w-auto`}
+      />
+      <Image
+        src={asset('/logo-texto.png')}
+        alt=""
+        width={520}
+        height={157}
+        priority
+        className={`${m.texto} w-auto`}
+      />
+    </span>
   );
 }

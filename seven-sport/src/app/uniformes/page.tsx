@@ -11,7 +11,7 @@ import { Galeria } from '@/components/sections/Galeria';
 import { Processo } from '@/components/sections/Processo';
 import { Orcamento } from '@/components/sections/Orcamento';
 import { mensagens, site } from '@/data/site';
-import { portfolio } from '@/data/portfolio';
+import { uniformeCorporativo, uniformeDestaque } from '@/data/portfolio';
 import { escudos, tecidos } from '@/data/acabamentos';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -113,8 +113,6 @@ const corporativo = [
 ];
 
 export default function UniformesPage() {
-  const destaque = portfolio[1] ?? portfolio[0];
-
   return (
     <>
       <section className="pb-16 pt-[calc(var(--header-h)+3rem)] lg:pb-20 lg:pt-[calc(var(--header-h)+5rem)]">
@@ -150,7 +148,12 @@ export default function UniformesPage() {
             </Button>
           </div>
 
-          <MockupBoard uniforme={destaque} tamanho="hero" className="mx-auto max-w-[400px]" />
+          <MockupBoard
+            uniforme={uniformeDestaque}
+            tamanho="hero"
+            className="mx-auto max-w-[400px]"
+            prioridade
+          />
         </div>
       </section>
 
@@ -289,19 +292,25 @@ export default function UniformesPage() {
             </Button>
           </div>
 
-          <Reveal delay={60}>
-            <div className="flex h-full flex-col justify-center border border-carvao/10 bg-white p-8 lg:p-10">
-              <Briefcase aria-hidden="true" className="h-8 w-8 text-verde" strokeWidth={1.25} />
-              <ul className="mt-7 space-y-3.5 text-[0.9375rem] text-carvao-claro">
-                {corporativo.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <Reveal delay={60}>
+              <div className="flex h-full flex-col justify-center border border-carvao/10 bg-white p-8">
+                <Briefcase aria-hidden="true" className="h-8 w-8 text-verde" strokeWidth={1.25} />
+                <ul className="mt-7 space-y-3.5 text-[0.9375rem] text-carvao-claro">
+                  {corporativo.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-verde" strokeWidth={2.5} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <MockupBoard uniforme={uniformeCorporativo} tamanho="galeria" />
+            </Reveal>
+          </div>
         </div>
       </section>
 
