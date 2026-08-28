@@ -1,5 +1,0 @@
-User-Agent: *
-Allow: /seven-sport/
-
-Host: https://servicostech.com.br
-Sitemap: https://servicostech.com.br/seven-sport/sitemap.xml

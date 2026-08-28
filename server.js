@@ -21,12 +21,10 @@ let requestSequence = 0;
 const LUIZ_PREFIX = "/luiz-gustavo-personal-trainer";
 const RODOLFO_PREFIX = "/rodolfo-souza";
 const ACADEMIA_PREFIX = "/academia-romanos";
-const SEVEN_SPORT_PREFIX = "/seven-sport";
 const STATIC_EXPORT_SITES = [
   { prefix: LUIZ_PREFIX, dir: "luiz-gustavo-personal-trainer", label: "luiz" },
   { prefix: RODOLFO_PREFIX, dir: "rodolfo-souza", label: "rodolfo" },
-  { prefix: ACADEMIA_PREFIX, dir: "academia-romanos", label: "academia" },
-  { prefix: SEVEN_SPORT_PREFIX, dir: "seven-sport", label: "seven" }
+  { prefix: ACADEMIA_PREFIX, dir: "academia-romanos", label: "academia" }
 ];
 
 // As rotas de imagem de metadados do Next (app/icon.tsx, app/opengraph-image.tsx)
