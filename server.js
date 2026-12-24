@@ -1662,7 +1662,7 @@ async function serveStaticExport(response, url, pathname, prefix, projectDir, la
 
   if (pathname === prefix) {
     // Garante a barra final para que os links/manifestos do Next resolvam sob
-    // o prefixo (mesmo padrão de bigfly/narimatsu).
+    // o prefixo (mesmo padrão de bigfly).
     if (!url.pathname.endsWith("/")) {
       response.writeHead(301, { Location: prefix + "/" });
       response.end();
@@ -1877,20 +1877,6 @@ const server = http.createServer(async (request, response) => {
 
     route = "page.bigfly";
     await sendFile(response, path.join(PUBLIC_DIR, "bigfly-paragliding", "index.html"));
-    return;
-  }
-
-  if (pathname === "/narimatsu-advogados") {
-    // Garante a barra final para que os assets relativos (styles.css, logo.svg, ...) resolvam sob /narimatsu-advogados/.
-    if (!url.pathname.endsWith("/")) {
-      route = "page.narimatsu_redirect";
-      response.writeHead(301, { Location: "/narimatsu-advogados/" });
-      response.end();
-      return;
-    }
-
-    route = "page.narimatsu";
-    await sendFile(response, path.join(PUBLIC_DIR, "narimatsu-advogados", "index.html"));
     return;
   }
 
