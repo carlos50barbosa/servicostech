@@ -909,6 +909,20 @@ h3 {
   font-weight: 600;
 }
 
+/* Cards de plano sem preço: uma linha dizendo para quem é */
+.plan-note {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.plan-card.featured .plan-note {
+  color: var(--color-primary);
+}
+
 .plan-feats {
   display: grid;
   grid-template-columns: 1fr 1fr;
