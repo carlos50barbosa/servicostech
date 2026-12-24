@@ -1,446 +1,327 @@
+// Modelos do portfólio (/portfolio e /portfolio/:slug), alinhados aos sites
+// demonstrativos em demos/ e aos cards da página inicial (mesma ordem).
+// Os slugs antigos foram mantidos para não quebrar links já indexados.
+// category: saude | servicos | beleza | gastronomia (mesmos filtros da home).
+
 const projects = [
   {
     slug: "site-para-advogado",
-    name: "Site para Advogados",
-    cardTitle: "Defesa Digital Advocacia",
-    category: "Landing Page Juridica Premium",
-    title: "Site profissional para advogados",
+    segment: "Advocacia",
+    category: "servicos",
+    name: "Mendes & Associados",
+    demo: "/demos/advocacia.html",
+    screenshot: "/assets/portfolio/advocacia.webp",
+    screenshotMobile: "/assets/portfolio/advocacia-mobile.webp",
+    ogImage: "/assets/portfolio/advocacia-og.jpg",
+    accentColor: "#B08D57",
+    title: "Site para advogados e escritórios de advocacia",
     subtitle:
-      "Um modelo de presenca digital moderno, estrategico e pensado para transmitir autoridade, confianca e gerar contatos qualificados.",
-    heroMockupTitle: "Atendimento online com clareza e autoridade",
-    heroMockupButton: "WhatsApp",
-    image:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=85",
-    accentColor: "#d6b25e",
-    primaryCta: "Quero um site assim",
-    secondaryCta: "Ver secoes do modelo",
-    whatsappMessage:
-      "Olá! Vi o modelo de site para advogado no portfólio da Serviços Tech e gostaria de solicitar um orçamento.",
-    description:
-      "Modelo para advogado especialista em fraudes bancarias, contas bloqueadas e direito digital.",
-    objective:
-      "Transmitir autoridade juridica, organizar areas de atuacao e facilitar contatos qualificados pelo WhatsApp.",
-    features: [
-      "Especialidades por problema",
-      "Atendimento 100% online",
-      "FAQ e triagem qualificada",
-      "Layout responsivo",
-      "Estrutura para trafego pago"
-    ],
-    technologies: ["HTML semantico", "CSS responsivo", "SEO juridico", "Open Graph", "Schema ProfessionalService"],
-    differentials: [
-      "Passa mais credibilidade",
-      "Facilita o contato pelo WhatsApp",
-      "Apresenta servicos de forma organizada",
-      "Funciona bem no celular",
-      "Ajuda em campanhas de trafego pago"
-    ],
-    sections: {
-      presentation: {
-        title: "Um site pensado para transmitir autoridade",
-        text:
-          "Advogados precisam de uma presenca digital clara, profissional e confiavel para apresentar seus servicos, fortalecer sua imagem e facilitar o contato com potenciais clientes."
-      },
-      about: {
-        title: "Sobre o escritorio",
-        text:
-          "Este modelo foi criado para advogados e escritorios que desejam apresentar sua atuacao de forma clara, objetiva e profissional."
-      },
-      areas: [
-        {
-          title: "Direito do Consumidor",
-          description:
-            "Apresente servicos relacionados a cobrancas indevidas, problemas com empresas e defesa do consumidor."
-        },
-        {
-          title: "Direito Bancario",
-          description:
-            "Destaque sua atuacao em revisoes contratuais, juros abusivos e questoes bancarias."
-        },
-        {
-          title: "Direito Digital",
-          description:
-            "Mostre servicos relacionados a golpes, fraudes online e protecao juridica no ambiente digital."
-        },
-        {
-          title: "Fraudes e Golpes",
-          description:
-            "Organize uma comunicacao clara para visitantes que precisam de suporte juridico apos prejuizos digitais."
-        },
-        {
-          title: "Contratos",
-          description:
-            "Destaque analise, elaboracao e revisao de documentos juridicos importantes."
-        },
-        {
-          title: "Trabalhista",
-          description:
-            "Comunique atuacao em relacoes de trabalho de forma direta, discreta e confiavel."
-        }
-      ],
-      process: [
-        "Entendemos sua area de atuacao",
-        "Criamos o layout personalizado",
-        "Ajustamos textos e secoes",
-        "Publicamos o site pronto para receber clientes"
-      ],
-      finalCta: {
-        title: "Quer um site profissional como este?",
-        text:
-          "A Servicos Tech cria sites modernos para advogados, escritorios e profissionais liberais que querem transmitir mais autoridade e conquistar mais clientes.",
-        button: "Solicitar orcamento pelo WhatsApp"
-      }
+      "Visual sóbrio, áreas de atuação bem explicadas e um caminho direto para o cliente agendar a consulta.",
+    description: "Site institucional sóbrio, com áreas de atuação, autoridade e captação por WhatsApp.",
+    features: ["Áreas de atuação", "História do escritório", "Formulário de consulta", "WhatsApp"],
+    presentation: {
+      title: "Autoridade antes do primeiro contato",
+      text:
+        "Quem procura um advogado quer sentir segurança logo na primeira tela. O modelo combina azul-marinho, dourado e tipografia clássica para transmitir seriedade, e leva o visitante até o agendamento sem rodeios."
     },
-    gallery: [
-      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=85"
+    idealFor: [
+      "Escritórios com várias áreas do Direito",
+      "Advogados que atendem por conta própria",
+      "Bancas que atendem empresas e pessoas físicas"
+    ],
+    sections: [
+      { title: "Abertura com credibilidade", description: "Título forte, ano de fundação e a trajetória do escritório logo na primeira tela." },
+      { title: "Áreas de atuação", description: "Cível, trabalhista, empresarial, família, tributário e consultoria preventiva, cada uma com um resumo claro." },
+      { title: "Sobre o escritório", description: "A história da banca e os valores que guiam o atendimento." },
+      { title: "Diferenciais", description: "Atendimento personalizado, experiência, transparência e discrição em destaque." },
+      { title: "Depoimentos", description: "Relatos de clientes que reforçam a confiança antes do contato." },
+      { title: "Agendamento de consulta", description: "Formulário e WhatsApp para marcar a consulta inicial." }
+    ],
+    differentials: [
+      "Transmite seriedade sem parecer distante",
+      "Explica cada área de atuação em linguagem simples",
+      "Leva o visitante direto para o agendamento",
+      "Funciona bem no celular"
     ]
   },
   {
-    slug: "site-para-clinica",
-    name: "Site para Clinicas",
-    cardTitle: "Clinica Vida Plena",
-    category: "Clinica Premium",
-    title: "Site profissional para clinicas",
+    slug: "site-para-dentista",
+    segment: "Odontologia",
+    category: "saude",
+    name: "Sorriso Vivo",
+    demo: "/demos/dentista.html",
+    screenshot: "/assets/portfolio/dentista.webp",
+    screenshotMobile: "/assets/portfolio/dentista-mobile.webp",
+    ogImage: "/assets/portfolio/dentista-og.jpg",
+    accentColor: "#5B47E0",
+    title: "Site para dentistas e clínicas odontológicas",
     subtitle:
-      "Uma presenca digital moderna para apresentar especialidades, equipe, estrutura e facilitar o agendamento de pacientes.",
-    heroMockupTitle: "Agendamento simples para novos pacientes",
-    heroMockupButton: "Agendar consulta",
-    image:
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1400&q=85",
-    accentColor: "#2f80ed",
-    primaryCta: "Quero um site para minha clinica",
-    secondaryCta: "Ver estrutura do modelo",
-    whatsappMessage:
-      "Olá! Vi o modelo de site para clínica no portfólio da Serviços Tech e gostaria de solicitar um orçamento.",
-    description:
-      "Site institucional para clinica com apresentacao das especialidades, autoridade medica e captacao direta pelo WhatsApp.",
-    objective:
-      "Criar uma presenca digital confiavel para transformar visitantes em pacientes interessados, com navegacao simples e mensagens claras de atendimento.",
-    features: [
-      "Agendamento via WhatsApp",
-      "SEO local",
-      "Secoes de especialidades",
-      "Equipe e estrutura",
-      "Mapa e localizacao"
-    ],
-    technologies: ["HTML semantico", "CSS responsivo", "SEO local", "Schema LocalBusiness", "Integracao WhatsApp"],
-    differentials: [
-      "Visual limpo e confiavel para area da saude",
-      "Hierarquia de conteudo pensada para conversao",
-      "Experiencia otimizada para celular",
-      "Facilita agendamentos e duvidas iniciais",
-      "Valoriza equipe, estrutura e especialidades"
-    ],
-    sections: {
-      presentation: {
-        title: "Uma experiencia digital clara para pacientes",
-        text:
-          "Clinicas precisam apresentar especialidades, profissionais, estrutura e canais de contato com clareza para reduzir duvidas e estimular o agendamento."
-      },
-      about: {
-        title: "Sobre a clinica",
-        text:
-          "Este modelo organiza informacoes essenciais da clinica, como atendimento, especialidades, corpo clinico, convenios e localizacao."
-      },
-      areas: [
-        { title: "Agendamento online", description: "Botao direto para WhatsApp ou sistema de agendamento com chamada clara." },
-        { title: "Especialidades", description: "Cards para explicar servicos medicos, exames ou tratamentos oferecidos." },
-        { title: "Corpo clinico", description: "Espaco para apresentar profissionais, credenciais e areas de atuacao." },
-        { title: "Convenios", description: "Lista organizada de convenios, formas de atendimento e orientacoes iniciais." },
-        { title: "Atendimento humanizado", description: "Texto institucional para reforcar cuidado, acolhimento e confianca." },
-        { title: "Localizacao", description: "Endereco, mapa e orientacoes para facilitar a chegada do paciente." }
-      ],
-      process: [
-        "Mapeamos especialidades e objetivos da clinica",
-        "Organizamos a jornada do paciente",
-        "Criamos secoes de equipe, estrutura e contato",
-        "Publicamos o site pronto para receber agendamentos"
-      ],
-      finalCta: {
-        title: "Sua clinica precisa passar mais confianca online?",
-        text:
-          "Criamos um site profissional para apresentar sua estrutura, especialidades e facilitar o contato de novos pacientes.",
-        button: "Solicitar orcamento pelo WhatsApp"
-      }
+      "Agendamento na primeira tela, tratamentos explicados sem jargão e um comparador de antes e depois que prende a atenção.",
+    description: "Agendamento em dois cliques, tratamentos em abas e comparador de antes e depois.",
+    features: ["Agendamento rápido", "Tratamentos em abas", "Antes e depois", "Convênios e parcelamento"],
+    presentation: {
+      title: "Menos medo, mais agendamentos",
+      text:
+        "Muita gente adia o dentista por receio. O modelo usa um visual leve e acolhedor, apresenta a equipe com CRO e deixa o agendamento a um clique, com a mensagem já pronta para o WhatsApp."
     },
-    gallery: [
-      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=85"
-    ]
-  },
-  {
-    slug: "site-para-barbearia",
-    name: "Site para Barbearias",
-    cardTitle: "Barbearia Prime",
-    category: "Barbearia e Agendamentos",
-    title: "Site profissional para barbearias",
-    subtitle:
-      "Um modelo moderno para apresentar servicos, equipe, horarios, localizacao e receber agendamentos pelo WhatsApp.",
-    heroMockupTitle: "Agende corte e barba em poucos cliques",
-    heroMockupButton: "Reservar horario",
-    image:
-      "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1400&q=85",
-    accentColor: "#b68a4d",
-    primaryCta: "Quero um site para minha barbearia",
-    secondaryCta: "Ver servicos",
-    whatsappMessage:
-      "Olá! Vi o modelo de site para barbearia no portfólio da Serviços Tech e gostaria de solicitar um orçamento.",
-    description:
-      "Site para barbearia com servicos, galeria, equipe, horarios e chamadas diretas para agendamento.",
-    objective:
-      "Valorizar a marca da barbearia, mostrar os servicos mais procurados e facilitar agendamentos recorrentes.",
-    features: ["Agendamento online", "Galeria de trabalhos", "Servicos e combos", "Localizacao", "CTA WhatsApp"],
-    technologies: ["HTML", "CSS responsivo", "SEO local", "Performance web", "WhatsApp CTA"],
-    differentials: [
-      "Mostra estilo e personalidade da barbearia",
-      "Facilita agendamentos pelo celular",
-      "Apresenta combos e promocoes",
-      "Valoriza trabalhos reais em galeria",
-      "Ajuda clientes a encontrarem endereco e horarios"
+    idealFor: [
+      "Consultórios odontológicos",
+      "Clínicas com várias especialidades",
+      "Dentistas que querem a agenda mais cheia"
     ],
-    sections: {
-      presentation: {
-        title: "Um site com visual forte para marcar presenca",
-        text:
-          "Barbearias vendem experiencia, estilo e recorrencia. O site apresenta servicos, fotos, horarios e contato em uma estrutura simples de navegar."
-      },
-      about: {
-        title: "Sobre a barbearia",
-        text:
-          "Este modelo destaca o ambiente, a equipe, os servicos mais pedidos e o caminho rapido para o cliente reservar um horario."
-      },
-      areas: [
-        { title: "Corte masculino", description: "Apresente cortes classicos, modernos e estilos personalizados." },
-        { title: "Barba", description: "Destaque acabamento, toalha quente, desenho e cuidados especiais." },
-        { title: "Combo corte e barba", description: "Crie ofertas claras para aumentar o ticket medio." },
-        { title: "Agendamento online", description: "Direcione o cliente para reservar horario pelo WhatsApp." },
-        { title: "Galeria de trabalhos", description: "Mostre resultados, ambiente e identidade visual da barbearia." },
-        { title: "Fidelizacao de clientes", description: "Use chamadas para planos, combos e visitas recorrentes." }
-      ],
-      process: [
-        "Definimos servicos e identidade visual",
-        "Organizamos fotos, precos e horarios",
-        "Criamos chamadas para agendamento",
-        "Publicamos a pagina pronta para receber reservas"
-      ],
-      finalCta: {
-        title: "Quer uma barbearia mais forte no digital?",
-        text:
-          "Criamos um site moderno para apresentar sua marca, servicos, trabalhos e receber novos agendamentos.",
-        button: "Solicitar orcamento pelo WhatsApp"
-      }
-    },
-    gallery: [
-      "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1622288432450-277d0fef5ed6?auto=format&fit=crop&w=900&q=85"
+    sections: [
+      { title: "Agendamento na primeira tela", description: "O paciente escolhe o tratamento e o período, e a mensagem já sai pronta para o WhatsApp." },
+      { title: "Tratamentos em abas", description: "Estética, ortodontia, implantes e prevenção, cada um com foto e explicação simples." },
+      { title: "Antes e depois interativo", description: "O visitante arrasta o controle e compara o resultado na mesma imagem." },
+      { title: "Equipe com CRO", description: "Foto, especialidade e registro de cada dentista, para gerar confiança." },
+      { title: "Pagamento e convênios", description: "Parcelamento e convênios aceitos, respondendo a dúvida mais comum antes do contato." },
+      { title: "Avaliações, dúvidas e mapa", description: "Avaliações de pacientes, perguntas frequentes e como chegar à clínica." }
+    ],
+    differentials: [
+      "Agendamento sem formulário longo",
+      "Recurso interativo que mostra o resultado",
+      "Responde preço e convênio antes da ligação",
+      "Visual acolhedor para quem tem medo de dentista"
     ]
   },
   {
     slug: "site-para-restaurante",
-    name: "Site para Restaurantes",
-    cardTitle: "Restaurante Sabor da Casa",
-    category: "Restaurante e Delivery",
-    title: "Site profissional para restaurantes",
+    segment: "Restaurante",
+    category: "gastronomia",
+    name: "Fogo & Brasa Trattoria",
+    demo: "/demos/restaurante.html",
+    screenshot: "/assets/portfolio/restaurante.webp",
+    screenshotMobile: "/assets/portfolio/restaurante-mobile.webp",
+    ogImage: "/assets/portfolio/restaurante-og.jpg",
+    accentColor: "#9B2226",
+    title: "Site para restaurantes, bares e cafés",
     subtitle:
-      "Um site pensado para apresentar cardapio, ambiente, localizacao, reservas e pedidos pelo WhatsApp.",
-    heroMockupTitle: "Cardapio, reservas e pedidos em um so lugar",
-    heroMockupButton: "Fazer pedido",
-    image:
-      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=85",
-    accentColor: "#d4562f",
-    primaryCta: "Quero um site para meu restaurante",
-    secondaryCta: "Ver cardapio do modelo",
-    whatsappMessage:
-      "Olá! Vi o modelo de site para restaurante no portfólio da Serviços Tech e gostaria de solicitar um orçamento.",
-    description:
-      "Site para restaurante com cardapio digital, reservas, delivery, fotos de pratos e localizacao.",
-    objective:
-      "Transformar visitantes em reservas, pedidos e clientes recorrentes com apresentacao clara do cardapio e do ambiente.",
-    features: ["Cardapio digital", "Reservas", "Delivery", "Galeria de pratos", "Localizacao"],
-    technologies: ["HTML semantico", "CSS responsivo", "SEO local", "Open Graph", "WhatsApp pedidos"],
-    differentials: [
-      "Cardapio facil de consultar no celular",
-      "Fotos valorizam pratos e ambiente",
-      "Botao direto para pedidos ou reservas",
-      "Ajuda em buscas locais",
-      "Pode destacar promocoes e eventos"
-    ],
-    sections: {
-      presentation: {
-        title: "Um cardapio digital com cara de marca profissional",
-        text:
-          "Restaurantes precisam mostrar pratos, ambiente, horarios e formas de pedido sem complicar a decisao do cliente."
-      },
-      about: {
-        title: "Sobre o restaurante",
-        text:
-          "Este modelo valoriza a historia, o ambiente, os pratos principais e os canais de reserva ou pedido."
-      },
-      areas: [
-        { title: "Cardapio digital", description: "Organize pratos, categorias, precos e destaques da casa." },
-        { title: "Reservas", description: "Direcione clientes para reservar mesas pelo WhatsApp." },
-        { title: "Delivery", description: "Crie chamadas para pedidos rapidos e informacoes de entrega." },
-        { title: "Galeria de pratos", description: "Mostre fotos apetitosas para aumentar desejo e confianca." },
-        { title: "Localizacao", description: "Endereco, mapa, estacionamento e horarios bem visiveis." },
-        { title: "Promocoes", description: "Destaque pratos do dia, combos, eventos e ofertas sazonais." }
-      ],
-      process: [
-        "Organizamos cardapio, fotos e objetivos",
-        "Criamos secoes de pedido, reserva e localizacao",
-        "Ajustamos chamadas para WhatsApp",
-        "Publicamos o site pronto para receber clientes"
-      ],
-      finalCta: {
-        title: "Seu restaurante precisa vender melhor pelo digital?",
-        text:
-          "Criamos um site bonito e funcional para apresentar seu cardapio, gerar reservas e facilitar pedidos.",
-        button: "Solicitar orcamento pelo WhatsApp"
-      }
+      "Fotos que dão fome, cardápio fácil de consultar no celular e reserva de mesa sem precisar ligar.",
+    description: "Site com cardápio, ambiente, reservas e pedidos concentrados em um só lugar.",
+    features: ["Cardápio com fotos", "Reserva de mesa", "Galeria do ambiente", "Horários e mapa"],
+    presentation: {
+      title: "O clima da casa antes da primeira visita",
+      text:
+        "Restaurante se escolhe pelos olhos. O modelo abre com a foto do salão, mostra os pratos da casa com descrição e preço e deixa a reserva sempre à mão, do topo ao rodapé."
     },
-    gallery: [
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=900&q=85"
+    idealFor: [
+      "Restaurantes e trattorias",
+      "Bares, cafés e hamburguerias",
+      "Casas que trabalham com reserva"
+    ],
+    sections: [
+      { title: "Abertura com o clima da casa", description: "Foto do salão, frase de impacto e o botão de reserva em destaque." },
+      { title: "Pratos em destaque", description: "Os pratos da casa com foto, descrição e preço." },
+      { title: "A história da casa", description: "Quem está por trás da cozinha e o que torna o lugar especial." },
+      { title: "Galeria do ambiente", description: "Fotos do salão, da cozinha e dos detalhes que fazem o cliente querer ir." },
+      { title: "Reserva de mesa", description: "Formulário de reserva e WhatsApp, sem precisar ligar." },
+      { title: "Horários e localização", description: "Dias e horários de funcionamento, endereço e mapa." }
+    ],
+    differentials: [
+      "Cardápio fácil de consultar no celular",
+      "Fotos que valorizam pratos e ambiente",
+      "Reserva a um clique em qualquer parte do site",
+      "Ajuda a aparecer nas buscas da região"
+    ]
+  },
+  {
+    slug: "site-para-contador",
+    segment: "Contabilidade",
+    category: "servicos",
+    name: "Saldo Certo",
+    demo: "/demos/contador.html",
+    screenshot: "/assets/portfolio/contador.webp",
+    screenshotMobile: "/assets/portfolio/contador-mobile.webp",
+    ogImage: "/assets/portfolio/contador-og.jpg",
+    accentColor: "#1E7A55",
+    title: "Site para contadores e escritórios de contabilidade",
+    subtitle:
+      "Planos com preço, simulador de imposto e um passo a passo da troca de contador que tira as objeções do caminho.",
+    description: "Planos com preço, simulador de impostos do Simples Nacional e dúvidas frequentes.",
+    features: ["Planos com preço", "Simulador do Simples", "Troca de contador", "Dúvidas frequentes"],
+    presentation: {
+      title: "Um escritório contábil com cara de produto digital",
+      text:
+        "Empresário quer saber quanto vai pagar e quanto trabalho vai dar. O modelo mostra os planos com preço, simula o imposto do Simples Nacional e explica a troca de contador em poucos passos."
+    },
+    idealFor: [
+      "Escritórios de contabilidade",
+      "Contadores que atendem MEI e Simples Nacional",
+      "Contabilidades online"
+    ],
+    sections: [
+      { title: "Painel na primeira tela", description: "Um painel ilustrativo com faturamento, imposto do mês e tarefas mostra como é o atendimento." },
+      { title: "Planos com preço", description: "MEI, Simples Nacional e Lucro Presumido, com o que está incluso em cada um." },
+      { title: "Simulador do Simples Nacional", description: "O visitante informa o faturamento e vê a alíquota e o imposto estimados." },
+      { title: "Serviços", description: "Abertura de empresa, contabilidade mensal, departamento pessoal, impostos e planejamento tributário." },
+      { title: "Troca de contador em 3 passos", description: "Mostra como a mudança é simples e quem cuida de cada etapa." },
+      { title: "Depoimentos, dúvidas e proposta", description: "Prova social, perguntas frequentes e formulário para pedir proposta." }
+    ],
+    differentials: [
+      "Preço claro gera contatos mais qualificados",
+      "Simulador interativo mantém o visitante no site",
+      "Quebra a principal objeção: o trabalho de trocar de contador",
+      "Visual moderno que foge do padrão do setor"
     ]
   },
   {
     slug: "site-para-estetica",
-    name: "Site para Estetica",
-    cardTitle: "Studio Bella Estetica",
-    category: "Estetica e Beleza",
-    title: "Site profissional para estetica",
+    segment: "Estética",
+    category: "beleza",
+    name: "Studio Lumière",
+    demo: "/demos/estetica.html",
+    screenshot: "/assets/portfolio/estetica.webp",
+    screenshotMobile: "/assets/portfolio/estetica-mobile.webp",
+    ogImage: "/assets/portfolio/estetica-og.jpg",
+    accentColor: "#B1767A",
+    title: "Site para clínicas de estética e espaços de beleza",
     subtitle:
-      "Uma pagina elegante para apresentar tratamentos, resultados, equipe, depoimentos e receber agendamentos pelo WhatsApp.",
-    heroMockupTitle: "Tratamentos e agenda com visual premium",
-    heroMockupButton: "Agendar avaliacao",
-    image:
-      "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=85",
-    accentColor: "#b85c8c",
-    primaryCta: "Quero um site para minha estetica",
-    secondaryCta: "Ver tratamentos",
-    whatsappMessage:
-      "Olá! Vi o modelo de site para estética no portfólio da Serviços Tech e gostaria de solicitar um orçamento.",
-    description:
-      "Landing page elegante para clinicas de estetica, beleza e bem-estar com foco em agendamento.",
-    objective:
-      "Apresentar tratamentos de forma premium, gerar confianca e aumentar agendamentos de avaliacao.",
-    features: ["Tratamentos", "Antes e depois", "Depoimentos", "Agendamento", "Promocoes"],
-    technologies: ["HTML", "CSS responsivo", "Performance web", "SEO local", "WhatsApp CTA"],
+      "Uma página elegante para apresentar tratamentos, mostrar o espaço e receber agendamentos de avaliação.",
+    description: "Landing page elegante com tratamentos, resultados e agendamento de avaliação.",
+    features: ["Tratamentos", "Depoimentos", "Avaliação gratuita", "Agendamento pelo WhatsApp"],
+    presentation: {
+      title: "Delicadeza que vende",
+      text:
+        "Estética é sobre confiança e cuidado. O modelo usa tons suaves, tipografia refinada e fotos do espaço para criar desejo, e conduz a cliente até o agendamento da avaliação."
+    },
+    idealFor: [
+      "Clínicas de estética",
+      "Esteticistas e biomédicas",
+      "Espaços de beleza e bem-estar"
+    ],
+    sections: [
+      { title: "Abertura acolhedora", description: "Frase de impacto, foto de atendimento e botão para agendar avaliação." },
+      { title: "Tratamentos", description: "Limpeza de pele, massagem modeladora, drenagem, microagulhamento, sobrancelha e peeling." },
+      { title: "Diferenciais", description: "Os cuidados que tornam o atendimento único, apresentados com leveza." },
+      { title: "Sobre o espaço", description: "A história do studio, a equipe de esteticistas e biomédicas e o ambiente." },
+      { title: "Depoimentos", description: "O que as clientes dizem sobre os resultados e o atendimento." },
+      { title: "Agendamento de avaliação", description: "Endereço, horários e botões para agendar pelo WhatsApp ou ligar." }
+    ],
     differentials: [
       "Visual delicado sem perder objetividade",
-      "Valoriza tratamentos e beneficios",
-      "Facilita agendamento de avaliacao",
-      "Espaco para prova social",
-      "Ideal para campanhas no Instagram"
-    ],
-    sections: {
-      presentation: {
-        title: "Um site elegante para vender cuidado e confianca",
-        text:
-          "Negocios de estetica precisam mostrar tratamentos, beneficios, resultados e prova social em uma experiencia visual acolhedora."
-      },
-      about: {
-        title: "Sobre o espaco",
-        text:
-          "Este modelo apresenta a marca, os tratamentos, a equipe e as chamadas para agendamento de forma clara e sofisticada."
-      },
-      areas: [
-        { title: "Limpeza de pele", description: "Explique beneficios, indicacoes e cuidados do tratamento." },
-        { title: "Harmonizacao facial", description: "Apresente procedimentos com linguagem cuidadosa e profissional." },
-        { title: "Massagens", description: "Destaque relaxamento, bem-estar e pacotes especiais." },
-        { title: "Depilacao", description: "Mostre modalidades, diferenciais e cuidados com atendimento." },
-        { title: "Antes e depois", description: "Espaco para resultados, depoimentos e prova social." },
-        { title: "Agendamento online", description: "Direcione visitantes para marcar avaliacao pelo WhatsApp." }
-      ],
-      process: [
-        "Entendemos tratamentos e publico-alvo",
-        "Criamos uma apresentacao visual premium",
-        "Organizamos servicos, provas sociais e CTA",
-        "Publicamos o site pronto para agendamentos"
-      ],
-      finalCta: {
-        title: "Quer uma estetica com imagem mais profissional?",
-        text:
-          "Criamos um site elegante para destacar tratamentos, gerar confianca e receber agendamentos pelo WhatsApp.",
-        button: "Solicitar orcamento pelo WhatsApp"
-      }
+      "Valoriza tratamentos e benefícios",
+      "Facilita o agendamento da avaliação",
+      "Combina com campanhas no Instagram"
+    ]
+  },
+  {
+    slug: "site-para-barbearia",
+    segment: "Barbearia",
+    category: "beleza",
+    name: "Navalha Barbearia Club",
+    demo: "/demos/barbearia.html",
+    screenshot: "/assets/portfolio/barbearia.webp",
+    screenshotMobile: "/assets/portfolio/barbearia-mobile.webp",
+    ogImage: "/assets/portfolio/barbearia-og.jpg",
+    accentColor: "#C8962A",
+    title: "Site para barbearias",
+    subtitle:
+      "Visual com atitude, serviços com preço, galeria de cortes e agendamento rápido com o barbeiro preferido.",
+    description: "Landing page com atitude: serviços, preços, galeria e agendamento rápido.",
+    features: ["Serviços com preço", "Galeria de cortes", "Escolha do barbeiro", "Agendamento rápido"],
+    presentation: {
+      title: "Personalidade de barbearia de bairro, presença de marca grande",
+      text:
+        "Barbearia vende estilo e recorrência. O modelo aposta em preto e dourado, tipografia forte e fotos reais de cortes, com o botão de agendamento sempre por perto."
     },
-    gallery: [
-      "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85"
+    idealFor: [
+      "Barbearias de bairro",
+      "Barbearias com vários barbeiros",
+      "Studios masculinos"
+    ],
+    sections: [
+      { title: "Abertura com atitude", description: "Título forte, números da casa e agendamento logo no topo." },
+      { title: "Serviços com preço", description: "Corte, barba, combos, acabamento, sobrancelha e química, com valores claros." },
+      { title: "Galeria de cortes", description: "Fotos dos trabalhos para o cliente escolher o estilo." },
+      { title: "Sobre a casa", description: "A história e o clima da barbearia." },
+      { title: "Escolha seu barbeiro", description: "Cada barbeiro com foto e especialidade." },
+      { title: "Horários e localização", description: "Funcionamento, endereço e contato rápido." }
+    ],
+    differentials: [
+      "Mostra o estilo da barbearia logo de cara",
+      "Preço claro evita perguntas repetidas no WhatsApp",
+      "Valoriza os trabalhos em galeria",
+      "Agendamento fácil pelo celular"
+    ]
+  },
+  {
+    slug: "site-para-clinica",
+    segment: "Clínica & Saúde",
+    category: "saude",
+    name: "Clínica Vida Plena",
+    demo: "/demos/clinica.html",
+    screenshot: "/assets/portfolio/clinica.webp",
+    screenshotMobile: "/assets/portfolio/clinica-mobile.webp",
+    ogImage: "/assets/portfolio/clinica-og.jpg",
+    accentColor: "#0E9AA1",
+    title: "Site para clínicas médicas e consultórios",
+    subtitle:
+      "Especialidades, corpo clínico, convênios e agendamento em poucos passos, com visual limpo e acolhedor.",
+    description: "Site institucional com especialidades, equipe e agendamento direto pelo WhatsApp.",
+    features: ["Especialidades", "Corpo clínico", "Convênios", "Agendamento em 3 passos"],
+    presentation: {
+      title: "Uma clínica organizada também na internet",
+      text:
+        "O paciente quer saber se a clínica atende o que ele precisa, quem vai atendê-lo e se aceita o convênio. O modelo responde tudo isso em uma página clara, que termina no agendamento."
+    },
+    idealFor: [
+      "Clínicas médicas com várias especialidades",
+      "Consultórios",
+      "Centros de saúde e de exames"
+    ],
+    sections: [
+      { title: "Especialidades", description: "Clínica geral, cardiologia, pediatria, dermatologia, ginecologia e ortopedia." },
+      { title: "Agendamento em 3 passos", description: "Escolha a especialidade, defina data e horário e venha à clínica." },
+      { title: "Corpo clínico", description: "Foto, especialidade e registro de cada profissional." },
+      { title: "Estrutura", description: "Exames no local, salas de espera confortáveis e resultados digitais." },
+      { title: "Convênios", description: "Os planos de saúde aceitos, em destaque." },
+      { title: "Contato e mapa", description: "Endereço, telefone, WhatsApp, e-mail e horário de funcionamento." }
+    ],
+    differentials: [
+      "Visual limpo e confiável para a área da saúde",
+      "Responde as dúvidas mais comuns antes da ligação",
+      "Valoriza a equipe e a estrutura",
+      "Agendamento simples pelo celular"
     ]
   },
   {
     slug: "site-para-consultoria",
-    name: "Site para Consultorias",
-    cardTitle: "Consultoria Alta Performance",
-    category: "Consultoria Empresarial",
-    title: "Site profissional para consultorias",
+    segment: "Consultoria",
+    category: "servicos",
+    name: "Nexo Consultoria",
+    demo: "/demos/consultoria.html",
+    screenshot: "/assets/portfolio/consultoria.webp",
+    screenshotMobile: "/assets/portfolio/consultoria-mobile.webp",
+    ogImage: "/assets/portfolio/consultoria-og.jpg",
+    accentColor: "#1D4ED8",
+    title: "Site para consultorias e empresas B2B",
     subtitle:
-      "Um site estrategico para apresentar metodologia, servicos, cases, autoridade e gerar reunioes comerciais qualificadas.",
-    heroMockupTitle: "Diagnostico e reuniao consultiva",
-    heroMockupButton: "Agendar reuniao",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85",
-    accentColor: "#1E88E5",
-    primaryCta: "Quero um site para minha consultoria",
-    secondaryCta: "Ver metodologia",
-    whatsappMessage:
-      "Olá! Vi o modelo de site para consultoria no portfólio da Serviços Tech e gostaria de solicitar um orçamento.",
-    description:
-      "Site institucional para consultoria com metodologia, servicos, cases e chamada para reuniao comercial.",
-    objective:
-      "Posicionar a consultoria como especialista, explicar o metodo de trabalho e gerar conversas comerciais mais qualificadas.",
-    features: ["Metodo consultivo", "Cases", "Servicos", "Prova de autoridade", "CTA para reuniao"],
-    technologies: ["HTML semantico", "CSS responsivo", "SEO on-page", "Open Graph", "WhatsApp comercial"],
-    differentials: [
-      "Comunica autoridade e clareza",
-      "Explica metodologia sem excesso de texto",
-      "Ajuda a qualificar leads",
-      "Valoriza cases e resultados",
-      "Funciona bem para B2B e servicos especializados"
-    ],
-    sections: {
-      presentation: {
-        title: "Uma pagina para transformar conhecimento em oportunidades",
-        text:
-          "Consultorias precisam explicar problemas, metodologia e resultados de forma objetiva para gerar confianca antes da primeira reuniao."
-      },
-      about: {
-        title: "Sobre a consultoria",
-        text:
-          "Este modelo organiza posicionamento, servicos, diferenciais, cases e chamada para diagnostico ou reuniao consultiva."
-      },
-      areas: [
-        { title: "Diagnostico empresarial", description: "Explique analise inicial, levantamento de gargalos e plano de acao." },
-        { title: "Gestao e processos", description: "Mostre atuacao em eficiencia operacional e melhoria continua." },
-        { title: "Marketing e vendas", description: "Apresente servicos para crescimento, funil comercial e posicionamento." },
-        { title: "Financas", description: "Destaque planejamento, controle e analise de indicadores." },
-        { title: "Treinamentos", description: "Organize programas, workshops e capacitacoes para equipes." },
-        { title: "Cases e resultados", description: "Valorize provas de experiencia e conquistas de clientes." }
-      ],
-      process: [
-        "Entendemos a oferta e o publico decisor",
-        "Organizamos metodologia e servicos",
-        "Criamos secoes de autoridade e conversao",
-        "Publicamos o site pronto para gerar reunioes"
-      ],
-      finalCta: {
-        title: "Quer uma consultoria com presenca digital mais forte?",
-        text:
-          "Criamos um site estrategico para comunicar autoridade, explicar seu metodo e gerar reunioes comerciais.",
-        button: "Solicitar orcamento pelo WhatsApp"
-      }
+      "Serviços, resultados em números e uma metodologia clara para gerar reuniões comerciais qualificadas.",
+    description: "Site corporativo orientado a resultado, com serviços, metodologia e prova social.",
+    features: ["Serviços", "Resultados em números", "Metodologia", "Agendamento de reunião"],
+    presentation: {
+      title: "Conhecimento transformado em reuniões",
+      text:
+        "Antes de marcar uma reunião, o decisor quer entender o método e ver resultados. O modelo organiza serviços, números e etapas de trabalho em uma página objetiva, com chamada para diagnóstico."
     },
-    gallery: [
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85"
+    idealFor: [
+      "Consultorias empresariais",
+      "Empresas de serviços B2B",
+      "Profissionais especializados que vendem projetos"
+    ],
+    sections: [
+      { title: "Abertura orientada a resultado", description: "Proposta de valor clara, chamada para falar com um especialista e clientes atendidos." },
+      { title: "Serviços", description: "Planejamento estratégico, gestão financeira, processos, expansão comercial e dados." },
+      { title: "Resultados em números", description: "Indicadores que mostram o impacto do trabalho." },
+      { title: "Metodologia em 4 etapas", description: "Diagnóstico, plano, execução e acompanhamento." },
+      { title: "Sobre a consultoria", description: "O sócio-fundador, a experiência do time e a forma de trabalhar." },
+      { title: "Agendamento de reunião", description: "Formulário para solicitar diagnóstico ou reunião." }
+    ],
+    differentials: [
+      "Comunica autoridade sem excesso de texto",
+      "Explica o método em etapas simples",
+      "Ajuda a qualificar os contatos",
+      "Funciona bem para vendas B2B"
     ]
   }
 ];

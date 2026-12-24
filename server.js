@@ -592,6 +592,8 @@ function renderSiteFooter() {
 
 function renderLayout({ title, description, canonicalPath, image, content, headerVariant = "default", headerOptions }) {
   const canonicalUrl = `https://servicostech.com.br${canonicalPath}`;
+  const imagePath = image || "/assets/og-servicostech.jpg?v=20261224";
+  const imageUrl = /^https?:\/\//.test(imagePath) ? imagePath : `https://servicostech.com.br${imagePath}`;
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -641,19 +643,18 @@ function renderLayout({ title, description, canonicalPath, image, content, heade
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:image" content="${escapeHtml(image || "https://servicostech.com.br/og-image.jpg")}" />
+  <meta property="og:image" content="${escapeHtml(imageUrl)}" />
   <meta property="og:image:alt" content="${escapeHtml(title)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
-  <meta name="twitter:image" content="${escapeHtml(image || "https://servicostech.com.br/og-image.jpg")}" />
+  <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
   <meta name="theme-color" content="#0F2A3D" />
   <link rel="icon" href="/favicon.ico?v=20260614-favicon-bigger" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://images.unsplash.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css?v=20260616-portfolio-demos" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=20261224-portfolio" />
 </head>
 <body>
   ${renderSiteHeader(headerOptions || headerVariant)}
@@ -781,7 +782,6 @@ function renderLayout({ title, description, canonicalPath, image, content, heade
 
     const revealTargets = [
       ".section-heading",
-      ".project-card",
       ".project-hero-copy",
       ".project-hero-media",
       ".portfolio-detail-hero-content",
@@ -818,505 +818,295 @@ function renderLayout({ title, description, canonicalPath, image, content, heade
 </html>`;
 }
 
+// Versão dos prints do portfólio (assets/portfolio): troque ao gerar imagens novas.
+const PORTFOLIO_ASSET_VERSION = "20261224b";
+
+const PORTFOLIO_FILTERS = [
+  { id: "all", label: "Todos" },
+  { id: "saude", label: "Saúde" },
+  { id: "servicos", label: "Serviços profissionais" },
+  { id: "beleza", label: "Beleza" },
+  { id: "gastronomia", label: "Gastronomia" }
+];
+
+const PORTFOLIO_PROCESS = [
+  ["Briefing", "Uma conversa rápida pelo WhatsApp para entender o seu negócio, o seu público e o objetivo do site."],
+  ["Layout e textos", "Adaptamos o modelo com a sua marca, fotos e textos, com foco em transmitir confiança e gerar contatos."],
+  ["Revisão", "Você confere o site e indica os ajustes finais antes da publicação."],
+  ["Publicação", "Site no ar, com WhatsApp integrado e estrutura preparada para o Google."]
+];
+
+const PORTFOLIO_INCLUDED = [
+  "Versão para celular e computador",
+  "Botão do WhatsApp integrado",
+  "Painel administrativo",
+  "Estrutura preparada para o Google",
+  "Publicação em até 7 dias"
+];
+
+function portfolioAsset(path) {
+  return `${path}?v=${PORTFOLIO_ASSET_VERSION}`;
+}
+
+function getProjectWhatsAppMessage(project) {
+  return `Olá! Vi o modelo ${project.name} (${project.segment}) no portfólio da Serviços Tech e quero um site parecido.`;
+}
+
+function getDemoLabel(project) {
+  return `servicostech.com.br${project.demo.replace(/\.html$/, "")}`;
+}
+
+function renderPortfolioBreadcrumb(items) {
+  return `
+    <nav class="pd-breadcrumb" aria-label="Você está em">
+      ${items.map((item, index) => {
+        const separator = index > 0 ? `<span aria-hidden="true">/</span>` : "";
+        const label = item.href
+          ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`
+          : `<span aria-current="page">${escapeHtml(item.label)}</span>`;
+        return separator + label;
+      }).join("")}
+    </nav>`;
+}
+
+function renderPortfolioChecks(items) {
+  return `<ul class="pd-checks">${renderList(items)}</ul>`;
+}
+
 function renderProjectCard(project) {
   return `
-    <article class="project-card">
-      <a class="project-image" href="/portfolio/${project.slug}" aria-label="Ver detalhes do projeto ${escapeHtml(project.cardTitle || project.name)}">
-        <img src="${escapeHtml(project.image)}" alt="Mockup do projeto ${escapeHtml(project.cardTitle || project.name)}" width="900" height="600" loading="lazy" decoding="async" />
+    <article class="project-card" data-category="${escapeHtml(project.category)}">
+      <a class="project-image" href="/portfolio/${project.slug}" aria-label="Ver detalhes do modelo ${escapeHtml(project.name)}">
+        <span class="project-browser" aria-hidden="true"><i></i><i></i><i></i><em>${escapeHtml(getDemoLabel(project))}</em></span>
+        <span class="project-viewport">
+          <img src="${escapeHtml(portfolioAsset(project.screenshot))}" alt="Página do site demonstrativo ${escapeHtml(project.name)}, criado pela Serviços Tech" width="960" height="1800" loading="lazy" decoding="async" />
+        </span>
       </a>
       <div class="project-copy">
-        <span>${escapeHtml(project.category)}</span>
-        <h3>${escapeHtml(project.cardTitle || project.name)}</h3>
+        <span>${escapeHtml(project.segment)}</span>
+        <h3>${escapeHtml(project.name)}</h3>
         <p>${escapeHtml(project.description)}</p>
-        <ul>${renderList(project.features.slice(0, 3))}</ul>
-        <a class="project-link" href="/portfolio/${project.slug}">Ver detalhes</a>
+        <div class="project-actions">
+          <a class="project-link" href="/portfolio/${project.slug}">Ver detalhes</a>
+          <a class="project-demo" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener">Abrir demonstração</a>
+        </div>
       </div>
     </article>`;
 }
 
-function renderProjectStats(project) {
-  if (!Array.isArray(project.stats) || project.stats.length === 0) {
-    return "";
-  }
-
+function renderPortfolioFilters() {
   return `
-    <div class="project-stats">
-      ${project.stats.map((stat) => `
-        <div>
-          <strong>${escapeHtml(stat.value)}</strong>
-          <span>${escapeHtml(stat.label)}</span>
-        </div>
-      `).join("")}
+    <div class="portfolio-filters" role="group" aria-label="Filtrar modelos por segmento">
+      ${PORTFOLIO_FILTERS.map((filter) => `<button type="button" class="filter-chip" data-filter="${filter.id}" aria-pressed="${filter.id === "all"}">${escapeHtml(filter.label)}${filter.id === "all" ? ` <small>${projects.length}</small>` : ""}</button>`).join("")}
     </div>`;
 }
 
-function renderProjectSpecialties(project) {
-  if (!Array.isArray(project.specialties) || project.specialties.length === 0) {
-    return "";
-  }
-
+function renderPortfolioFilterScript() {
   return `
-    <section class="project-detail-section specialty-section">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Especialidades</p>
-          <h2>Problemas jurídicos apresentados de forma clara</h2>
-        </div>
-        <div class="specialty-grid">
-          ${project.specialties.map((specialty) => `
-            <article class="specialty-card">
-              <h3>${escapeHtml(specialty.title)}</h3>
-              <p>${escapeHtml(specialty.description)}</p>
-              <a href="#contato">Ver estrutura de atendimento</a>
-            </article>
-          `).join("")}
-        </div>
-      </div>
-    </section>`;
-}
-
-function renderProjectAbout(project) {
-  if (!project.about) {
-    return "";
-  }
-
-  return `
-    <section class="project-detail-section project-about-section">
-      <div class="container project-about-grid">
-        <div>
-          <p class="eyebrow">Quem sou</p>
-          <h2>${escapeHtml(project.about.title)}</h2>
-          <p>${escapeHtml(project.about.text)}</p>
-        </div>
-        <div class="about-proof-card">
-          <span>Modelo ideal para</span>
-          <ul class="feature-list">
-            <li>Advogados consumeristas</li>
-            <li>Direito bancário e digital</li>
-            <li>Atendimento nacional por WhatsApp</li>
-          </ul>
-        </div>
-      </div>
-    </section>`;
-}
-
-function renderProjectFaqs(project) {
-  if (!Array.isArray(project.faqs) || project.faqs.length === 0) {
-    return "";
-  }
-
-  return `
-    <section class="project-detail-section faq-section">
-      <div class="container faq-grid">
-        <div class="section-heading">
-          <p class="eyebrow">FAQ</p>
-          <h2>Dúvidas frequentes antes do contato</h2>
-        </div>
-        <div class="faq-list">
-          ${project.faqs.map((faq) => `
-            <article class="faq-item">
-              <h3>${escapeHtml(faq.question)}</h3>
-              <p>${escapeHtml(faq.answer)}</p>
-            </article>
-          `).join("")}
-        </div>
-      </div>
-    </section>`;
-}
-
-function renderPortfolioIndex() {
-  return renderPortfolioIndexPage();
+  <script>
+    (function () {
+      var chips = document.querySelectorAll(".filter-chip");
+      var cards = document.querySelectorAll(".portfolio .project-card");
+      var grid = document.querySelector(".portfolio .portfolio-grid");
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var filter = chip.getAttribute("data-filter");
+          chips.forEach(function (item) { item.setAttribute("aria-pressed", String(item === chip)); });
+          cards.forEach(function (card) {
+            card.hidden = filter !== "all" && card.getAttribute("data-category") !== filter;
+          });
+          if (grid) grid.scrollLeft = 0;
+        });
+      });
+    })();
+  </script>`;
 }
 
 function renderPortfolioIndexPage() {
+  const whatsappUrl = buildWhatsAppUrl("Olá! Vi o portfólio da Serviços Tech e quero um site para o meu negócio.");
+
   return renderLayout({
-    title: "Portfólio de Projetos | Serviços Tech",
-    description: "Conheça exemplos de sites profissionais para clínicas, advogados, barbearias, restaurantes, estética e consultorias.",
+    title: "Portfólio: modelos de sites por segmento | Serviços Tech",
+    description:
+      "Veja 8 modelos de sites navegáveis criados pela Serviços Tech para advocacia, odontologia, restaurante, contabilidade, estética, barbearia, clínica e consultoria.",
     canonicalPath: "/portfolio",
-    image: projects[0].image,
     content: `
-      <main class="portfolio-page">
-        <section class="project-detail-hero">
-          <div class="container project-hero-grid">
-            <div class="project-hero-copy">
-              <p class="eyebrow">Portfólio</p>
-              <h1>Modelos de sites profissionais por segmento</h1>
-              <p>Escolha um projeto para ver conteúdo, seções, diferenciais e chamada de WhatsApp adaptados ao nicho.</p>
-              <a class="btn btn-primary" href="/#portfolio">Voltar para a página inicial</a>
-            </div>
-            <div class="project-hero-media">
-              <img src="${escapeHtml(projects[0].image)}" alt="Exemplo de projeto profissional da Serviços Tech" width="900" height="600" fetchpriority="high" decoding="async" />
-            </div>
-          </div>
-        </section>
-        <section class="project-detail-section">
-          <div class="container portfolio-grid">
-            ${projects.map(renderProjectCard).join("")}
-          </div>
-        </section>
-      </main>`
-  });
-}
-
-function renderLawyerProjectPage(project) {
-  const whatsappMessage = "Olá! Vi o modelo de site para advogado no portfólio da Serviços Tech e gostaria de solicitar um orçamento.";
-  const featureLabels = project.features || [];
-  const specialties = project.specialties || [];
-  const differentials = project.lawyerDifferentials || project.differentials || [];
-  const processSteps = project.process || [];
-
-  return renderLayout({
-    title: `${project.name} | Portfólio Serviços Tech`,
-    description: project.description,
-    canonicalPath: `/portfolio/${project.slug}`,
-    image: project.image,
-    headerVariant: "lawyer",
-    content: `
-      <main class="project-detail-page portfolio-advogado-page">
-        <section class="portfolio-advogado-hero" id="inicio">
-          <div class="container portfolio-advogado-hero-grid">
-            <div class="portfolio-advogado-hero-copy">
-              <a class="back-link portfolio-advogado-back" href="/#portfolio">Voltar ao portfólio</a>
-              <p class="eyebrow portfolio-advogado-eyebrow">${escapeHtml(project.category)}</p>
-              <h1>${escapeHtml(project.heroTitle)}</h1>
-              <p>${escapeHtml(project.heroSubtitle)}</p>
-              <div class="portfolio-advogado-actions">
-                <a class="btn btn-primary" href="${buildWhatsAppUrl(whatsappMessage)}" target="_blank" rel="noopener">Quero um site assim</a>
-                <a class="btn btn-secondary" href="#areas">Ver seções do modelo</a>
-              </div>
-              <div class="portfolio-advogado-trust">
-                ${(project.badges || []).map((badge) => `<span>${escapeHtml(badge)}</span>`).join("")}
-              </div>
-            </div>
-            <div class="portfolio-advogado-mockup" aria-label="Mockup demonstrativo de site jurídico">
-              <div class="portfolio-advogado-browser">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="portfolio-advogado-mockup-hero">
-                <p>Escritório jurídico</p>
-                <strong>Atendimento online com clareza e autoridade</strong>
-                <a href="${buildWhatsAppUrl(whatsappMessage)}" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
-              <div class="portfolio-advogado-mockup-grid">
-                <article>
-                  <span>01</span>
-                  <strong>Áreas de atuação</strong>
-                  <p>Serviços organizados por necessidade.</p>
-                </article>
-                <article>
-                  <span>02</span>
-                  <strong>Consulta estratégica</strong>
-                  <p>Chamada objetiva para contato qualificado.</p>
-                </article>
-              </div>
-              <div class="portfolio-advogado-mockup-bar">
-                <span>Resposta rápida pelo WhatsApp</span>
-                <strong>Solicitar atendimento</strong>
-              </div>
-            </div>
+      <main class="portfolio-page pd-page">
+        <section class="pd-hero pf-hero">
+          <div class="container pf-hero-inner">
+            ${renderPortfolioBreadcrumb([{ href: "/", label: "Início" }, { label: "Portfólio" }])}
+            <p class="pd-kicker"><span aria-hidden="true"></span>Portfólio Serviços Tech</p>
+            <h1>Modelos de sites prontos para você navegar</h1>
+            <p class="pd-lead">São ${projects.length} sites demonstrativos reais, um para cada tipo de negócio. Abra, navegue pelo celular ou pelo computador e escolha o ponto de partida do seu.</p>
+            <ul class="pf-facts">
+              <li><strong>${projects.length}</strong><span>modelos navegáveis</span></li>
+              <li><strong>7 dias</strong><span>do briefing à publicação</span></li>
+              <li><strong>100%</strong><span>adaptados ao celular</span></li>
+            </ul>
           </div>
         </section>
 
-        <section class="portfolio-advogado-section portfolio-advogado-intro" id="sobre">
-          <div class="container portfolio-advogado-split">
-            <div>
-              <p class="eyebrow portfolio-advogado-eyebrow">Presença digital jurídica</p>
-              <h2>Um site pensado para transmitir autoridade</h2>
-              <p>${escapeHtml(project.lawyerIntro)}</p>
-            </div>
-            <div class="portfolio-advogado-feature-grid">
-              ${featureLabels.map((feature) => `
-                <article class="portfolio-advogado-card portfolio-advogado-feature-card">
-                  <span aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4 10-10" /></svg>
-                  </span>
-                  <h3>${escapeHtml(feature)}</h3>
-                </article>
-              `).join("")}
-            </div>
-          </div>
-        </section>
-
-        <section class="portfolio-advogado-section portfolio-advogado-about">
-          <div class="container portfolio-advogado-about-grid">
-            <div class="portfolio-advogado-photo-placeholder" aria-hidden="true">
-              <svg viewBox="0 0 96 96" focusable="false">
-                <path d="M48 50c11.6 0 21-9.4 21-21S59.6 8 48 8 27 17.4 27 29s9.4 21 21 21Z" />
-                <path d="M16 86c4.7-18.5 16.2-28 32-28s27.3 9.5 32 28" />
-              </svg>
-            </div>
-            <div>
-              <p class="eyebrow portfolio-advogado-eyebrow">Quem sou</p>
-              <h2>${escapeHtml(project.about.title)}</h2>
-              <p>${escapeHtml(project.about.text)}</p>
-              <a class="btn btn-secondary" href="${buildWhatsAppUrl(whatsappMessage)}" target="_blank" rel="noopener">Solicitar avaliação do projeto</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="portfolio-advogado-section portfolio-advogado-areas" id="areas">
+        <section class="portfolio pd-section" aria-labelledby="pf-list-title">
           <div class="container">
-            <div class="section-heading portfolio-advogado-heading">
-              <p class="eyebrow portfolio-advogado-eyebrow">Áreas de atuação</p>
-              <h2>Serviços jurídicos apresentados com ordem e clareza</h2>
+            <div class="portfolio-top">
+              <div class="section-heading">
+                <p class="eyebrow">Escolha o segmento</p>
+                <h2 id="pf-list-title">Todos os modelos</h2>
+              </div>
+              ${renderPortfolioFilters()}
             </div>
-            <div class="portfolio-advogado-areas-grid">
-              ${specialties.map((specialty, index) => `
-                <article class="portfolio-advogado-card portfolio-advogado-area-card">
-                  <span aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-                  <h3>${escapeHtml(specialty.title)}</h3>
-                  <p>${escapeHtml(specialty.description)}</p>
-                </article>
-              `).join("")}
+            <div class="portfolio-grid">
+              ${projects.map(renderProjectCard).join("")}
             </div>
+            <p class="portfolio-hint">Arraste para o lado para ver mais modelos</p>
           </div>
         </section>
 
-        <section class="portfolio-advogado-section portfolio-advogado-differentials" id="diferenciais">
-          <div class="container">
-            <div class="section-heading portfolio-advogado-heading">
-              <p class="eyebrow portfolio-advogado-eyebrow">Diferenciais</p>
-              <h2>Por que esse modelo funciona?</h2>
-            </div>
-            <div class="portfolio-advogado-differentials-grid">
-              ${differentials.map((item) => `
-                <article class="portfolio-advogado-card portfolio-advogado-differential-card">
-                  <span aria-hidden="true"></span>
-                  <h3>${escapeHtml(item)}</h3>
-                </article>
-              `).join("")}
-            </div>
-          </div>
-        </section>
-
-        <section class="portfolio-advogado-section portfolio-advogado-process">
-          <div class="container portfolio-advogado-process-grid">
+        <section class="pd-cta" aria-labelledby="pf-cta-title">
+          <div class="container pd-cta-box">
             <div>
-              <p class="eyebrow portfolio-advogado-eyebrow">Processo</p>
-              <h2>Como criamos seu site</h2>
+              <p class="eyebrow">Não achou o seu segmento?</p>
+              <h2 id="pf-cta-title">Criamos o site do seu negócio a partir do modelo mais próximo</h2>
+              <p>Conte o que você faz e indicamos o melhor ponto de partida. Cores, textos, fotos e seções são ajustados para a sua marca.</p>
             </div>
-            <div class="portfolio-advogado-steps">
-              ${processSteps.map((step, index) => `
-                <article>
-                  <span>${String(index + 1).padStart(2, "0")}</span>
-                  <h3>${escapeHtml(step)}</h3>
-                </article>
-              `).join("")}
+            <div class="pd-cta-actions">
+              <a class="btn btn-white" href="${whatsappUrl}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+              <a class="pd-cta-link" href="/#oferta">Ver planos e preços</a>
             </div>
           </div>
         </section>
-
-        <section class="portfolio-advogado-cta" id="contato">
-          <div class="container portfolio-advogado-cta-box">
-            <div>
-              <p class="eyebrow portfolio-advogado-eyebrow">Projeto sob medida</p>
-              <h2>Quer um site profissional como este?</h2>
-              <p>A Serviços Tech cria sites modernos para advogados, escritórios e profissionais liberais que querem transmitir mais autoridade e conquistar mais clientes.</p>
-            </div>
-            <a class="btn btn-primary btn-large" href="${buildWhatsAppUrl(whatsappMessage)}" target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a>
-          </div>
-        </section>
-      </main>`
+      </main>
+      ${renderPortfolioFilterScript()}`
   });
 }
 
 function renderProjectPage(project) {
-  const sections = project.sections || {};
-  const areas = sections.areas || [];
-  const processSteps = sections.process || [];
-  const finalCta = sections.finalCta || {
-    title: "Quer um site profissional como este?",
-    text: "A Serviços Tech cria sites modernos para empresas que querem transmitir mais confiança e gerar mais contatos.",
-    button: "Solicitar orçamento pelo WhatsApp"
+  const whatsappUrl = buildWhatsAppUrl(getProjectWhatsAppMessage(project));
+  const position = projects.indexOf(project);
+  const related = [1, 2, 3].map((step) => projects[(position + step) % projects.length]);
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://servicostech.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Portfólio", item: "https://servicostech.com.br/portfolio" },
+      { "@type": "ListItem", position: 3, name: project.title, item: `https://servicostech.com.br/portfolio/${project.slug}` }
+    ]
   };
-  const whatsappMessage =
-    project.whatsappMessage ||
-    `Olá! Vi o modelo ${project.name} no portfólio da Serviços Tech e gostaria de solicitar um orçamento.`;
-  const badges = project.features.slice(0, 4);
-  const cardTitle = project.cardTitle || project.name;
 
   return renderLayout({
-    title: `${project.title || project.name} | Portfólio Serviços Tech`,
-    description: project.description,
+    title: `${project.title} | Modelo ${project.name} | Serviços Tech`,
+    description: `${project.subtitle} Veja o modelo ${project.name} funcionando e peça um site parecido.`,
     canonicalPath: `/portfolio/${project.slug}`,
-    image: project.image,
-    headerOptions: {
-      variant: project.slug === "site-para-advogado" ? "lawyer" : "portfolio",
-      whatsappMensagem: whatsappMessage,
-      ctaTexto: "Solicitar orçamento",
-      linksDaPagina: [
-        { href: "#inicio", label: "Início" },
-        { href: "#sobre", label: "Sobre" },
-        { href: "#areas", label: "Áreas de Atuação" },
-        { href: "#diferenciais", label: "Diferenciais" },
-        { href: "#contato", label: "Contato" }
-      ]
-    },
+    image: portfolioAsset(project.ogImage),
+    headerOptions: { whatsappMensagem: getProjectWhatsAppMessage(project) },
     content: `
-      <main class="portfolio-detail-page project-detail-page ${project.slug === "site-para-advogado" ? "portfolio-detail-lawyer" : ""}" style="--portfolio-accent: ${escapeHtml(project.accentColor || "#1E88E5")}">
-        <section class="portfolio-detail-hero project-detail-hero" id="inicio">
-          <div class="container portfolio-detail-hero-grid project-hero-grid">
-            <div class="portfolio-detail-hero-content project-hero-copy">
-              <a class="back-link" href="/portfolio">Voltar ao portfólio</a>
-              <p class="eyebrow">${escapeHtml(project.category)}</p>
-              <h1>${escapeHtml(project.title || project.name)}</h1>
-              <p>${escapeHtml(project.subtitle || project.description)}</p>
-              <div class="portfolio-detail-tags project-meta">
-                ${badges.map((badge) => `<span>${escapeHtml(badge)}</span>`).join("")}
-              </div>
-              <div class="portfolio-detail-actions project-actions">
-                <a class="btn btn-primary" href="${buildWhatsAppUrl(whatsappMessage)}" target="_blank" rel="noopener">${escapeHtml(project.primaryCta || "Quero um site assim")}</a>
-                <a class="btn btn-secondary" href="#areas">${escapeHtml(project.secondaryCta || "Ver seções do modelo")}</a>
+      <script type="application/ld+json">${JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c")}</script>
+      <main class="project-detail-page pd-page" style="--pd-accent: ${escapeHtml(project.accentColor)}">
+        <section class="pd-hero" id="inicio">
+          <div class="container pd-hero-grid">
+            <div class="pd-hero-copy">
+              ${renderPortfolioBreadcrumb([
+                { href: "/", label: "Início" },
+                { href: "/portfolio", label: "Portfólio" },
+                { label: project.segment }
+              ])}
+              <p class="pd-kicker"><span aria-hidden="true"></span>Modelo ${escapeHtml(project.name)}</p>
+              <h1>${escapeHtml(project.title)}</h1>
+              <p class="pd-lead">${escapeHtml(project.subtitle)}</p>
+              <ul class="pd-tags">${renderList(project.features)}</ul>
+              <div class="pd-actions">
+                <a class="btn btn-white" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener">Abrir demonstração</a>
+                <a class="btn pd-btn-outline" href="${whatsappUrl}" target="_blank" rel="noopener">Quero um site assim</a>
               </div>
             </div>
-            <div class="portfolio-detail-mockup">
-              <div class="portfolio-detail-browser">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="portfolio-detail-mockup-visual">
-                <img src="${escapeHtml(project.image)}" alt="Imagem principal do projeto ${escapeHtml(cardTitle)}" width="1100" height="734" fetchpriority="high" decoding="async" />
-                <div>
-                  <p>${escapeHtml(project.category)}</p>
-                  <strong>${escapeHtml(project.heroMockupTitle || project.title || project.name)}</strong>
-                  <a href="${buildWhatsAppUrl(whatsappMessage)}" target="_blank" rel="noopener">${escapeHtml(project.heroMockupButton || "WhatsApp")}</a>
-                </div>
-              </div>
-              <div class="portfolio-detail-mockup-grid">
-                ${areas.slice(0, 2).map((area, index) => `
-                  <article>
-                    <span>${String(index + 1).padStart(2, "0")}</span>
-                    <strong>${escapeHtml(area.title)}</strong>
-                    <p>${escapeHtml(area.description)}</p>
-                  </article>
-                `).join("")}
-              </div>
+            <div class="pd-showcase">
+              <a class="pd-frame" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener" aria-label="Abrir a demonstração do modelo ${escapeHtml(project.name)} em uma nova aba">
+                <span class="project-browser" aria-hidden="true"><i></i><i></i><i></i><em>${escapeHtml(getDemoLabel(project))}</em></span>
+                <span class="pd-viewport">
+                  <img src="${escapeHtml(portfolioAsset(project.screenshot))}" alt="Versão para computador do site ${escapeHtml(project.name)}" width="960" height="1800" fetchpriority="high" decoding="async" />
+                </span>
+              </a>
+              <figure class="pd-phone">
+                <img src="${escapeHtml(portfolioAsset(project.screenshotMobile))}" alt="Versão para celular do site ${escapeHtml(project.name)}" width="780" height="1688" decoding="async" />
+              </figure>
             </div>
           </div>
         </section>
 
-        <section class="portfolio-detail-section" id="apresentacao">
-          <div class="container portfolio-detail-split">
-            <div>
-              <p class="eyebrow">Apresentação</p>
-              <h2>${escapeHtml(sections.presentation?.title || "Uma presença digital pensada para converter")}</h2>
-              <p>${escapeHtml(sections.presentation?.text || project.objective)}</p>
-            </div>
-            <div class="portfolio-detail-card">
-              <span>Objetivo</span>
-              <h3>O que o projeto resolve</h3>
-              <p>${escapeHtml(project.objective)}</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="portfolio-detail-section portfolio-detail-about" id="sobre">
-          <div class="container portfolio-detail-split">
-            <article class="portfolio-detail-card">
-              <span>Sobre</span>
-              <h2>${escapeHtml(sections.about?.title || cardTitle)}</h2>
-              <p>${escapeHtml(sections.about?.text || project.description)}</p>
-            </article>
-            <article class="portfolio-detail-card">
-              <span>Recursos</span>
-              <h2>Principais entregas</h2>
-              <ul class="feature-list">${renderList(project.features)}</ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="portfolio-detail-section portfolio-detail-areas" id="areas">
+        <section class="pd-section pd-sections" id="secoes" aria-labelledby="pd-sections-title">
           <div class="container">
             <div class="section-heading">
-              <p class="eyebrow">Serviços</p>
-              <h2>Seções pensadas para este segmento</h2>
+              <p class="eyebrow">O que tem no modelo</p>
+              <h2 id="pd-sections-title">Seções que respondem às dúvidas de quem visita</h2>
+              <p>Cada bloco do site leva o visitante um passo mais perto do contato. Tudo pode ser adaptado ao seu negócio.</p>
             </div>
-            <div class="portfolio-detail-areas-grid">
-              ${areas.map((area, index) => `
-                <article class="portfolio-detail-card">
-                  <span>${String(index + 1).padStart(2, "0")}</span>
-                  <h3>${escapeHtml(area.title)}</h3>
-                  <p>${escapeHtml(area.description)}</p>
-                </article>
-              `).join("")}
-            </div>
+            <ol class="pd-section-list">
+              ${project.sections.map((section, index) => `
+                <li>
+                  <span class="pd-num" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+                  <h3>${escapeHtml(section.title)}</h3>
+                  <p>${escapeHtml(section.description)}</p>
+                </li>`).join("")}
+            </ol>
           </div>
         </section>
 
-        <section class="portfolio-detail-section portfolio-detail-diferenciais" id="diferenciais">
-          <div class="container portfolio-detail-split">
+        <section class="pd-section pd-why" aria-labelledby="pd-why-title">
+          <div class="container pd-split">
             <div>
-              <p class="eyebrow">Diferenciais</p>
-              <h2>Por que esse modelo funciona?</h2>
-              <p>O conteúdo, os blocos e os botões foram pensados para reduzir dúvidas e conduzir o visitante para uma conversa qualificada.</p>
+              <p class="eyebrow">Por que funciona</p>
+              <h2 id="pd-why-title">${escapeHtml(project.presentation.title)}</h2>
+              <p class="pd-text">${escapeHtml(project.presentation.text)}</p>
+              ${renderPortfolioChecks(project.differentials)}
             </div>
-            <div class="portfolio-detail-diferenciais-grid">
-              ${project.differentials.map((item) => `
-                <article class="portfolio-detail-card">
-                  <span aria-hidden="true"></span>
-                  <h3>${escapeHtml(item)}</h3>
-                </article>
-              `).join("")}
-            </div>
+            <aside class="pd-aside" aria-label="Para quem é e o que está incluso">
+              <h3>Ideal para</h3>
+              ${renderPortfolioChecks(project.idealFor)}
+              <h3>Incluso no seu site</h3>
+              ${renderPortfolioChecks(PORTFOLIO_INCLUDED)}
+              <a class="pd-aside-link" href="/#oferta">Ver planos e preços</a>
+            </aside>
           </div>
         </section>
 
-        <section class="portfolio-detail-section portfolio-detail-processo" id="processo">
-          <div class="container portfolio-detail-processo-grid">
-            <div>
-              <p class="eyebrow">Processo</p>
-              <h2>Como criamos seu site</h2>
-            </div>
-            <div class="portfolio-detail-steps">
-              ${processSteps.map((step, index) => `
-                <article class="portfolio-detail-card">
-                  <span>${String(index + 1).padStart(2, "0")}</span>
-                  <h3>${escapeHtml(step)}</h3>
-                </article>
-              `).join("")}
-            </div>
-          </div>
-        </section>
-
-        <section class="portfolio-detail-section project-gallery-section">
+        <section class="process pd-section pd-process" aria-labelledby="pd-process-title">
           <div class="container">
             <div class="section-heading">
-              <p class="eyebrow">Galeria</p>
-              <h2>Referências visuais do projeto</h2>
+              <p class="eyebrow">Como funciona</p>
+              <h2 id="pd-process-title">Do primeiro contato ao site no ar em até 7 dias</h2>
             </div>
-            <div class="gallery-grid">
-              ${project.gallery.map((image, index) => `
-                <figure class="gallery-card">
-                  <img src="${escapeHtml(image)}" alt="Tela demonstrativa ${index + 1} do projeto ${escapeHtml(cardTitle)}" width="900" height="600" loading="lazy" decoding="async" />
-                </figure>
-              `).join("")}
-            </div>
+            <ol class="process-steps">
+              ${PORTFOLIO_PROCESS.map(([title, text], index) => `<li class="process-step"><span class="process-num" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></li>`).join("")}
+            </ol>
           </div>
         </section>
 
-        <section class="portfolio-detail-section">
-          <div class="container project-detail-grid">
-            <article class="portfolio-detail-card">
-              <span>Tecnologias</span>
-              <h2>Base técnica</h2>
-              <div class="tech-list">
-                ${project.technologies.map((technology) => `<span>${escapeHtml(technology)}</span>`).join("")}
-              </div>
-            </article>
-            <article class="portfolio-detail-card">
-              <span>Contato</span>
-              <h2>Mensagem personalizada</h2>
-              <p>${escapeHtml(whatsappMessage)}</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="portfolio-detail-cta" id="contato">
+        <section class="portfolio pd-section pd-more" aria-labelledby="pd-more-title">
           <div class="container">
-            <div class="portfolio-detail-cta-box conversion-box">
+            <div class="portfolio-top">
+              <div class="section-heading">
+                <p class="eyebrow">Outros modelos</p>
+                <h2 id="pd-more-title">Veja também</h2>
+              </div>
+              <a class="pd-all-link" href="/portfolio">Ver os ${projects.length} modelos</a>
+            </div>
+            <div class="portfolio-grid">
+              ${related.map(renderProjectCard).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="pd-cta" id="contato" aria-labelledby="pd-cta-title">
+          <div class="container pd-cta-box">
+            <div>
               <p class="eyebrow">Projeto sob medida</p>
-              <h2>${escapeHtml(finalCta.title)}</h2>
-              <p>${escapeHtml(finalCta.text)}</p>
-              <a class="btn btn-primary btn-large" href="${buildWhatsAppUrl(whatsappMessage)}" target="_blank" rel="noopener">${escapeHtml(finalCta.button)}</a>
+              <h2 id="pd-cta-title">Quer um site como este para o seu negócio?</h2>
+              <p>Adaptamos o modelo com a sua marca, suas fotos, seus textos e seus serviços. Você aprova cada etapa antes da publicação.</p>
+            </div>
+            <div class="pd-cta-actions">
+              <a class="btn btn-white" href="${whatsappUrl}" target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a>
+              <a class="pd-cta-link" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener">Abrir a demonstração</a>
             </div>
           </div>
         </section>
@@ -1329,7 +1119,6 @@ function renderProjectNotFound(slug) {
     title: "Projeto não encontrado | Serviços Tech",
     description: "O projeto solicitado não foi encontrado no portfólio da Serviços Tech.",
     canonicalPath: `/portfolio/${slug}`,
-    image: projects[0].image,
     content: `
       <main class="project-detail-page">
         <section class="not-found-section">
