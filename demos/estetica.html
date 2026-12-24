@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
 <title>Studio Lumière Estética — Beleza, cuidado e bem-estar em Curitiba</title>
 <meta name="description" content="Studio Lumière Estética em Curitiba. Tratamentos faciais e corporais com tecnologia, acolhimento e resultados reais. Agende sua avaliação.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,9 +93,8 @@
     position:relative;height:calc(100vh - 84px);min-height:560px;
     background-color:var(--rose-soft);
     border-bottom-left-radius:120px;
-    overflow:hidden;
   }
-  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .hero-img img{width:100%;height:100%;object-fit:cover;border-bottom-left-radius:inherit}
   .hero-badge{
     position:absolute;bottom:42px;left:-58px;
     background:var(--cream);
@@ -222,11 +222,21 @@
     .hero-text{padding:48px 0}
     .hero h1{font-size:3rem}
     .hero-img{height:360px;min-height:auto;border-bottom-left-radius:60px}
-    .hero-badge{left:auto;right:20px}
+    .hero-badge{left:20px;bottom:-28px;padding:16px 22px}
+    .hero-badge .num{font-size:2rem}
+    .hero-img{margin-bottom:28px}
+    .nav-cta .btn{padding:11px 16px;font-size:.7rem;letter-spacing:.05em}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .foot-grid > :first-child{grid-column:1 / -1}
     .cards,.testi-grid{grid-template-columns:1fr}
     .cta-band{padding:48px 32px}
     section{padding:72px 0}
     .section-head h2{font-size:2.3rem}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:2.6rem}
+    .foot-grid{grid-template-columns:1fr}
+    .logo{font-size:1.45rem}
   }
 </style>
 </head>
@@ -430,8 +440,8 @@
           </div>
         </div>
         <div class="cta-buttons">
-          <a href="https://wa.me/5541998764521?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Studio%20Lumi%C3%A8re." class="btn btn-wpp">Agendar pelo WhatsApp</a>
-          <a href="tel:+5541998764521" class="btn btn-outline" style="color:#fff;border-color:var(--gold);text-align:center">Ligar agora</a>
+          <a href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20est%C3%A9tica%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." class="btn btn-wpp">Agendar pelo WhatsApp</a>
+          <a href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20est%C3%A9tica%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." target="_blank" rel="noopener" class="btn btn-outline" style="color:#fff;border-color:var(--gold);text-align:center">Ligar agora</a>
         </div>
       </div>
     </div>
@@ -469,7 +479,7 @@
         <ul>
           <li>Rua das Acácias, 478 — Batel</li>
           <li>Curitiba / PR · 80420-090</li>
-          <li><a href="tel:+5541998764521">(41) 99876-4521</a></li>
+          <li><a href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20est%C3%A9tica%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." target="_blank" rel="noopener">(41) 99876-4521</a></li>
           <li><a href="mailto:contato@studiolumiere.com.br">contato@studiolumiere.com.br</a></li>
         </ul>
       </div>
@@ -481,9 +491,10 @@
 </footer>
 
 <!-- WhatsApp flutuante -->
-<a href="https://wa.me/5541998764521?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Studio%20Lumi%C3%A8re." class="wpp-float" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+<a href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20est%C3%A9tica%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." class="wpp-float" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.48-1.38-1.73-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
 </a>
 
+<script src="/demos/demo-kit.js" data-segment="estética" defer></script>
 </body>
 </html>

@@ -3,249 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sorriso Vivo Odontologia — Implantes, Ortodontia e Estética em Campinas/SP</title>
-<meta name="description" content="Clínica odontológica em Campinas com atendimento sem dor em implantes, ortodontia, estética dental e odontopediatria. Agende sua avaliação.">
+<meta name="robots" content="noindex, follow">
+<title>Sorriso Vivo Odontologia — Dentista em Campinas/SP</title>
+<meta name="description" content="Clareamento, implantes, alinhadores invisíveis e prevenção em Campinas. Avaliação inicial gratuita e parcelamento em até 12x. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#5B47E0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --brand:#1E78C8;
-    --brand-dark:#155a98;
-    --accent:#27C0CE;
-    --soft:#EAF3FC;
-    --ink:#16304a;
-    --muted:#5b7186;
-    --line:#e1ecf7;
-    --white:#ffffff;
-    --shadow:0 10px 30px rgba(30,120,200,.12);
-    --shadow-sm:0 6px 18px rgba(22,48,74,.06);
-    --radius:18px;
+    --ink:#1A1633;
+    --violet:#5B47E0;
+    --violet-dark:#4634C4;
+    --lilac:#EEEBFF;
+    --lilac-2:#F7F5FF;
+    --peach:#FFE6D6;
+    --white:#FFFFFF;
+    --muted:#625E7A;
+    --line:rgba(26,22,51,.10);
+    --radius:24px;
+    --shadow:0 2px 6px rgba(26,22,51,.05),0 24px 60px rgba(70,52,196,.14);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:'Nunito Sans',system-ui,-apple-system,sans-serif;
-    color:var(--ink);
-    background:var(--white);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.logo{font-family:'Poppins',sans-serif;line-height:1.2;font-weight:700}
-  a{text-decoration:none;color:inherit}
+  body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.logo{font-family:'Outfit','DM Sans',sans-serif;letter-spacing:-.02em;line-height:1.1}
+  a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
-  .container{max-width:1180px;margin:0 auto;padding:0 24px}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;
-    padding:13px 24px;border-radius:999px;cursor:pointer;border:none;
-    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
-  }
-  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(30,120,200,.28)}
-  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
-  .btn-ghost{background:transparent;color:var(--brand);border:1.5px solid #bcdcf5}
-  .btn-ghost:hover{background:var(--soft)}
-  .eyebrow{
-    font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--brand);
-  }
-  .section{padding:88px 0}
-  .section-head{max-width:680px;margin:0 auto 48px;text-align:center}
-  .section-head h2{font-size:34px;margin:10px 0 14px}
-  .section-head p{color:var(--muted);font-size:17px}
+  .container{width:min(1200px,100% - 48px);margin-inline:auto}
+  .kicker{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--lilac);color:var(--violet);font-size:13px;font-weight:600}
+  .section{padding:100px 0}
+  .head{max-width:640px;margin-bottom:48px}
+  .head.center{margin-inline:auto;text-align:center}
+  .head h2{margin-top:16px;font-size:clamp(32px,4.2vw,50px)}
+  .head p{margin-top:16px;color:var(--muted);font-size:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;font:600 15.5px/1 'DM Sans',sans-serif;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .18s}
+  .btn svg{width:19px;height:19px}
+  .btn-primary{background:var(--violet);color:#fff}
+  .btn-primary:hover{background:var(--violet-dark)}
+  .btn-light{background:var(--white);color:var(--ink);border-color:var(--line)}
+  .btn-light:hover{border-color:var(--violet);color:var(--violet)}
 
   /* Header */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .logo{display:flex;align-items:center;gap:10px;font-size:21px;color:var(--ink)}
-  .logo-mark{
-    width:38px;height:38px;border-radius:11px;
-    background:linear-gradient(135deg,var(--brand),var(--accent));
-    display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;
-    box-shadow:0 6px 14px rgba(30,120,200,.3);
-  }
-  .logo span{color:var(--brand)}
-  .nav-links{display:flex;gap:32px;list-style:none}
-  .nav-links a{font-weight:600;font-size:15px;color:var(--ink);transition:color .15s}
-  .nav-links a:hover{color:var(--brand)}
-  .nav-cta{display:flex;align-items:center;gap:18px}
-  .nav-phone{font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;color:var(--ink)}
-  .nav-phone small{display:block;font-family:'Nunito Sans';font-weight:400;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700}
+  .logo-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--violet);color:#fff}
+  .logo-mark svg{width:22px;height:22px}
+  .logo small{display:block;font:500 12px/1.2 'DM Sans',sans-serif;letter-spacing:.02em;color:var(--muted)}
+  .menu{display:flex;gap:30px;list-style:none;font-weight:500;font-size:15px}
+  .menu a{color:var(--muted);transition:color .18s}
+  .menu a:hover{color:var(--violet)}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .nav-phone{font-weight:600;font-size:15px}
+  .nav-phone small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+  .nav-right .btn{min-height:46px;padding:0 20px;font-size:14.5px}
+  .burger{display:none}
 
   /* Hero */
-  .hero{padding:128px 0 84px;background:linear-gradient(180deg,var(--soft) 0%,#fff 100%)}
-  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
-  .hero-tag{
-    display:inline-flex;align-items:center;gap:8px;background:#fff;
-    border:1px solid var(--line);padding:7px 15px;border-radius:999px;
-    font-size:13.5px;font-weight:600;color:var(--brand);margin-bottom:22px;box-shadow:var(--shadow-sm);
-  }
-  .hero h1{font-size:50px;letter-spacing:-.01em}
-  .hero h1 em{font-style:normal;color:var(--brand)}
-  .hero p.lead{font-size:19px;color:var(--muted);margin:22px 0 32px;max-width:520px}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .hero-stats{display:flex;gap:36px;margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
-  .hero-stats .num{font-family:'Poppins';font-weight:700;font-size:28px;color:var(--ink)}
-  .hero-stats .lbl{font-size:14px;color:var(--muted)}
-  .hero-media{position:relative}
-  .hero-media .photo{
-    border-radius:24px;overflow:hidden;background:#cfe4f5;box-shadow:var(--shadow);
-    aspect-ratio:4/4.4;
-  }
-  .hero-media .photo img{width:100%;height:100%;object-fit:cover}
-  .hero-badge{
-    position:absolute;left:-22px;bottom:34px;background:#fff;border-radius:16px;
-    padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px;
-  }
-  .hero-badge .ico{width:42px;height:42px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px}
-  .hero-badge b{font-family:'Poppins';font-size:15px}
-  .hero-badge small{display:block;color:var(--muted);font-size:13px}
+  .hero{padding:28px 0 0}
+  .hero-card{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:64px 0 64px 64px;border-radius:36px;background:var(--lilac);overflow:hidden}
+  .hero h1{margin-top:20px;font-size:clamp(40px,5.2vw,66px);font-weight:700}
+  .hero h1 span{color:var(--violet)}
+  .hero .kicker{background:var(--white)}
+  .hero .lead{margin-top:20px;max-width:500px;font-size:18.5px;color:var(--muted)}
+  .booking{margin-top:30px;max-width:540px;padding:18px;border-radius:22px;background:var(--white);box-shadow:var(--shadow)}
+  .booking-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+  .booking label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--muted)}
+  .booking select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--lilac-2);font:500 15px 'DM Sans',sans-serif;color:var(--ink)}
+  .periods{display:flex;gap:8px;margin-top:14px}
+  .periods button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--white);font:500 14px 'DM Sans',sans-serif;color:var(--muted);cursor:pointer;transition:all .18s}
+  .periods button[aria-pressed="true"]{border-color:var(--violet);background:var(--violet);color:#fff}
+  .preview{display:none;margin-top:14px;padding:12px 14px;border-radius:14px 14px 14px 4px;background:#DCF8C6;color:#1f2d1a;font-size:14px}
+  .preview.show{display:block}
+  .preview small{display:block;margin-top:6px;color:#4d6346;font-size:12px}
+  .hero-media{position:relative;align-self:stretch;min-height:560px;margin:-64px 0}
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+  .float{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--white);box-shadow:var(--shadow);font-size:14px}
+  .float b{display:block;font-family:'Outfit',sans-serif;font-size:16px}
+  .float small{color:var(--muted);font-size:12.5px}
+  .float .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--peach);color:#C2552B}
+  .float .ic svg{width:20px;height:20px}
+  .float.f1{left:-28px;top:96px}
+  .float.f2{left:24px;bottom:72px}
+  .g-stars{color:#F5A400;letter-spacing:1px}
 
-  /* Trust strip */
-  .trust{background:#fff;border-bottom:1px solid var(--line)}
-  .trust-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding:28px 0}
-  .trust-item{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:600;font-size:15px}
-  .trust-item .ti{font-size:22px}
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:36px 0 0}
+  .perk{display:flex;gap:12px;align-items:center;font-weight:500;font-size:15px}
+  .perk .ic{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:var(--lilac);color:var(--violet)}
+  .perk .ic svg{width:21px;height:21px}
 
-  /* Treatments */
-  .grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .card{
-    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-    padding:30px 28px;box-shadow:var(--shadow-sm);transition:transform .18s ease, box-shadow .18s ease;
-  }
-  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .card .ico{
-    width:56px;height:56px;border-radius:14px;background:var(--soft);
-    display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px;
-  }
-  .card h3{font-size:20px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15px}
+  /* Tratamentos em abas */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px;border-radius:999px;background:var(--lilac-2);border:1px solid var(--line);width:fit-content;margin:0 auto 36px}
+  .tab{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:transparent;font:600 15px 'DM Sans',sans-serif;color:var(--muted);cursor:pointer;transition:all .18s}
+  .tab[aria-selected="true"]{background:var(--violet);color:#fff;box-shadow:0 8px 20px rgba(91,71,224,.25)}
+  .panel{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:32px;background:var(--white)}
+  .js .panel[hidden]{display:none}
+  .panel + .panel{margin-top:20px}
+  .js .panel + .panel{margin-top:0}
+  .panel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+  .panel h3{font-size:34px}
+  .panel p{margin-top:14px;color:var(--muted);font-size:17px}
+  .panel ul{display:grid;gap:10px;margin:22px 0 26px;list-style:none}
+  .panel li{display:flex;gap:10px;font-weight:500}
+  .panel li svg{flex:0 0 20px;width:20px;height:20px;color:var(--violet);margin-top:2px}
+  .panel .meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .panel .meta span{font-size:14px;color:var(--muted)}
+  .panel .meta strong{color:var(--ink)}
 
-  /* Steps */
-  .steps{background:var(--soft)}
-  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
-  .step{background:#fff;border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow-sm);position:relative}
-  .step .n{
-    width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;
-    font-family:'Poppins';font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;
-  }
-  .step h3{font-size:19px;margin-bottom:8px}
-  .step p{color:var(--muted);font-size:15px}
+  /* Antes e depois */
+  .ba-wrap{background:var(--ink);color:#fff}
+  .ba-wrap .kicker{background:rgba(255,255,255,.1);color:#CFC8FF}
+  .ba-wrap .head p{color:rgba(255,255,255,.7)}
+  .ba-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  .ba{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;user-select:none;background:#2a2545}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(1.35);transform-origin:50% 72%}
+  .ba .before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0);filter:sepia(.7) saturate(1.5) brightness(.9) contrast(.95);-webkit-mask-image:radial-gradient(ellipse 11% 6% at 50% 53.5%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 11% 6% at 50% 53.5%,#000 50%,transparent 100%)}
+  .ba .line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+  .ba .knob{position:absolute;top:50%;left:var(--pos,50%);display:grid;place-items:center;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--violet);box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+  .ba .knob svg{width:24px;height:24px}
+  .ba .lbl{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(26,22,51,.7);font-size:13px;font-weight:600;pointer-events:none}
+  .ba .lbl.l{left:16px}.ba .lbl.r{right:16px}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba-note{margin-top:12px;font-size:13px;color:rgba(255,255,255,.55)}
+  .ba-facts{display:grid;gap:14px;margin-top:30px;list-style:none}
+  .ba-facts li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:rgba(255,255,255,.06)}
+  .ba-facts b{display:block;font-family:'Outfit',sans-serif;font-size:18px}
+  .ba-facts span{color:rgba(255,255,255,.68);font-size:15px}
+  .ba-facts .n{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:var(--violet);font-weight:700}
 
-  /* Team */
-  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .doctor{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
-  .doctor .ph{aspect-ratio:1/1;background:#cfe4f5;overflow:hidden}
-  .doctor .ph img{width:100%;height:100%;object-fit:cover}
-  .doctor .info{padding:22px 24px}
-  .doctor h3{font-size:19px}
-  .doctor .spec{color:var(--brand);font-weight:700;font-size:14px;font-family:'Poppins';margin:2px 0 8px}
-  .doctor .crm{color:var(--muted);font-size:13.5px}
+  /* Equipe */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .doc{position:relative;overflow:hidden;border-radius:28px;aspect-ratio:3/4;background:var(--lilac)}
+  .doc img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .doc:hover img{transform:scale(1.04)}
+  .doc figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
+  .doc b{display:block;font-family:'Outfit',sans-serif;font-size:19px}
+  .doc span{display:block;color:var(--violet);font-weight:600;font-size:14px}
+  .doc small{color:var(--muted);font-size:13px}
 
-  /* Structure / features */
-  .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .features-media{border-radius:24px;overflow:hidden;background:#cfe4f5;box-shadow:var(--shadow);aspect-ratio:4/3.2}
-  .features-media img{width:100%;height:100%;object-fit:cover}
-  .feature-list{list-style:none;display:grid;gap:22px}
-  .feature-list li{display:flex;gap:16px}
-  .feature-list .fi{
-    flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--soft);
-    display:flex;align-items:center;justify-content:center;font-size:22px;
-  }
-  .feature-list h3{font-size:17px;margin-bottom:3px}
-  .feature-list p{color:var(--muted);font-size:14.5px}
+  /* Estrutura + pagamento */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .box{padding:36px;border-radius:32px;background:var(--lilac-2);border:1px solid var(--line)}
+  .box h3{font-size:28px}
+  .box p{margin-top:12px;color:var(--muted)}
+  .box.photo{position:relative;min-height:420px;padding:0;overflow:hidden;border:0}
+  .box.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .box.photo .cap{position:absolute;left:20px;right:20px;bottom:20px;padding:22px;border-radius:22px;background:var(--white)}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .tags span{padding:9px 16px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-weight:600;font-size:14px}
+  .pay{display:flex;align-items:baseline;gap:8px;margin-top:22px;font-family:'Outfit',sans-serif}
+  .pay strong{font-size:56px;line-height:1;color:var(--violet)}
+  .pay span{font-size:18px;color:var(--muted)}
+  .box + .box{margin-top:0}
+  .stack{display:grid;gap:22px}
 
-  /* Convenios */
-  .conv{background:var(--soft)}
-  .conv-logos{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:8px}
-  .conv-logos span{
-    background:#fff;border:1px solid var(--line);border-radius:12px;
-    padding:14px 26px;font-family:'Poppins';font-weight:600;font-size:16px;color:var(--ink);box-shadow:var(--shadow-sm);
-  }
+  /* Avaliações */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{padding:26px;border-radius:24px;border:1px solid var(--line);background:var(--white)}
+  .review-top{display:flex;align-items:center;gap:12px}
+  .avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-family:'Outfit',sans-serif;font-weight:600;color:#fff}
+  .review-top b{display:block;font-size:15px}
+  .review-top small{color:var(--muted);font-size:13px}
+  .review-top .g{margin-left:auto;width:22px;height:22px}
+  .review p{margin-top:14px;font-size:16px}
+  .rating-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:-20px;margin-bottom:40px;color:var(--muted)}
+  .rating-bar strong{font-family:'Outfit',sans-serif;font-size:22px;color:var(--ink)}
 
-  /* Contact */
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
-  .contact-info{display:grid;gap:22px;align-content:start}
-  .contact-item{display:flex;gap:16px}
-  .contact-item .ci{width:48px;height:48px;border-radius:13px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
-  .contact-item h3{font-size:16px}
-  .contact-item p{color:var(--muted);font-size:15px}
-  .map-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#cfe4f5;position:relative;min-height:340px}
-  .map-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-  .map-pin{
-    position:relative;z-index:2;margin:auto;width:fit-content;top:50%;transform:translateY(-50%);
-    background:#fff;border-radius:14px;padding:16px 22px;box-shadow:var(--shadow);text-align:center;
-  }
-  .map-pin b{font-family:'Poppins';display:block}
-  .map-pin small{color:var(--muted)}
+  /* FAQ */
+  .faq{display:grid;gap:12px;max-width:820px;margin:0 auto}
+  .faq details{border:1px solid var(--line);border-radius:18px;padding:0 24px;background:var(--white)}
+  .faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;font-size:17px;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";flex:0 0 12px;width:12px;height:12px;border-right:2px solid var(--violet);border-bottom:2px solid var(--violet);transform:rotate(45deg) translateY(-4px);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+  .faq details p{padding:0 0 20px;color:var(--muted)}
 
-  /* CTA band */
-  .cta-band{background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;border-radius:26px;padding:56px;text-align:center;box-shadow:var(--shadow)}
-  .cta-band h2{font-size:32px;margin-bottom:12px}
-  .cta-band p{opacity:.92;font-size:18px;margin-bottom:28px}
-  .cta-band .btn{background:#fff;color:var(--brand)}
-  .cta-band .btn:hover{background:#eef7fd}
+  /* Localização */
+  .visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}
+  .visit-info{padding:40px;border-radius:32px;background:var(--violet);color:#fff}
+  .visit-info h2{font-size:clamp(30px,3.6vw,42px)}
+  .visit-info ul{display:grid;gap:18px;margin:28px 0 32px;list-style:none}
+  .visit-info li{display:flex;gap:14px}
+  .visit-info .ic{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(255,255,255,.14)}
+  .visit-info .ic svg{width:20px;height:20px}
+  .visit-info small{display:block;color:rgba(255,255,255,.7);font-size:13px}
+  .visit-info .btn{background:#fff;color:var(--violet)}
+  .visit-info .btn:hover{background:var(--lilac)}
+  .map{position:relative;min-height:380px;border-radius:32px;overflow:hidden;background:var(--lilac)}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .map-card{position:absolute;right:20px;top:20px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:var(--shadow);font-size:14px}
+  .map-card b{display:block;font-family:'Outfit',sans-serif;font-size:16px}
+  .map-card span{color:var(--muted)}
 
-  /* Footer */
-  footer{background:var(--ink);color:#cdd9e3;padding:64px 0 28px}
-  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+  footer{margin-top:100px;padding:56px 0 30px;background:var(--ink);color:rgba(255,255,255,.66);font-size:14.5px}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}
   footer .logo{color:#fff}
-  footer .logo span{color:var(--accent)}
-  footer p{font-size:14.5px;color:#9fb1c2;margin-top:14px;max-width:280px}
-  .foot-grid h4{font-family:'Poppins';color:#fff;font-size:15px;margin-bottom:16px}
-  .foot-grid ul{list-style:none;display:grid;gap:10px}
-  .foot-grid li{font-size:14.5px}
-  .foot-grid a:hover{color:#fff}
-  .foot-bottom{border-top:1px solid #284a63;margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:#88a0b3}
+  footer .logo small{color:rgba(255,255,255,.6)}
+  footer p{margin-top:14px;max-width:300px}
+  footer h4{margin-bottom:14px;color:#fff;font-size:14px;font-weight:600}
+  footer ul{display:grid;gap:9px;list-style:none}
+  footer a:hover{color:#fff}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
 
-  /* WhatsApp float */
-  .wa{
-    position:fixed;right:26px;bottom:26px;z-index:60;
-    display:flex;align-items:center;gap:12px;background:#25D366;color:#fff;
-    padding:14px 22px 14px 18px;border-radius:999px;font-family:'Poppins';font-weight:600;
-    box-shadow:0 10px 26px rgba(37,211,102,.4);transition:transform .15s ease;
-  }
-  .wa:hover{transform:translateY(-2px)}
-  .wa .wa-ico{font-size:24px;line-height:1}
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 14px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.2);transition:transform .2s}
+  .wa-float:hover{transform:translateY(-2px)}
+  .wa-float svg{width:28px;height:28px}
 
-  @media(max-width:980px){
-    .hero-grid,.features-grid,.contact-grid{grid-template-columns:1fr}
-    .grid-cards,.steps-grid,.team-grid{grid-template-columns:1fr 1fr}
-    .foot-grid{grid-template-columns:1fr 1fr}
-    .nav-links,.nav-phone{display:none}
-    .hero h1{font-size:38px}
+  :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+
+  @media (max-width:1080px){
+    .hero-card{grid-template-columns:1fr;padding:44px 36px 0}
+    .hero-media{min-height:380px;margin:0 -36px}
+    .float.f2{bottom:24px}
+    .hero-media img{border-radius:0}
+    .float.f1{left:16px;top:16px}
+    .perks{grid-template-columns:1fr 1fr}
+    .panel,.ba-grid,.split,.visit{grid-template-columns:1fr}
+    .team,.reviews{grid-template-columns:1fr 1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .nav-phone{display:none}
   }
-  @media(max-width:600px){
-    .grid-cards,.steps-grid,.team-grid,.foot-grid{grid-template-columns:1fr}
-    .section{padding:60px 0}
-    .cta-band{padding:38px 24px}
+  @media (max-width:860px){
+    .menu{display:none}
+    .burger{display:block;position:relative}
+    .burger summary{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--lilac);color:var(--violet);cursor:pointer;list-style:none}
+    .burger summary::-webkit-details-marker{display:none}
+    .burger summary svg{width:20px;height:20px}
+    .burger ul{position:absolute;right:0;top:56px;display:grid;min-width:230px;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .burger a{display:block;padding:12px 16px;border-radius:12px;font-weight:500}
+    .burger a:hover{background:var(--lilac-2)}
+    .section{padding:72px 0}
   }
+  @media (max-width:640px){
+    .container{width:min(1200px,100% - 32px)}
+    .nav-right .btn{display:none}
+    .hero{padding-top:16px}
+    .hero-card{padding:32px 20px 0;border-radius:28px}
+    .hero-media{margin:0 -20px;min-height:320px}
+    .booking-row{grid-template-columns:1fr}
+    .perks,.team,.reviews,.foot{grid-template-columns:1fr}
+    .tabs{border-radius:22px;width:100%}
+    .tab{flex:1 1 40%;padding:0 12px}
+    .panel{padding:16px;gap:24px;border-radius:24px}
+    .panel h3{font-size:28px}
+    .box,.visit-info{padding:26px;border-radius:26px}
+    .doc{aspect-ratio:4/4.4}
+    .wa-float span{display:none}
+    .wa-float{padding:0;width:54px;justify-content:center;right:14px;bottom:14px}
+    footer{margin-top:72px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<header>
+<header class="site-header">
   <div class="container nav">
-    <a href="#inicio" class="logo" aria-label="Sorriso Vivo Odontologia - página inicial">
-      <span class="logo-mark" aria-hidden="true">🦷</span>
-      Sorriso <span>Vivo</span>
+    <a href="#inicio" class="logo" aria-label="Sorriso Vivo Odontologia, início">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5c-2.5 0-4 2-4 4.5 0 2.2.8 3.4 1.4 5 .7 1.9.8 4.1 1.4 5.9.4 1.2 1 1.6 1.6 1.6.8 0 1.2-.8 1.4-2l.6-3.4c.2-1 .9-1.6 2.1-1.6s1.9.6 2.1 1.6l.6 3.4c.2 1.2.6 2 1.4 2 .6 0 1.2-.4 1.6-1.6.6-1.8.7-4 1.4-5.9.6-1.6 1.4-2.8 1.4-5 0-2.5-1.5-4.5-4-4.5-1.9 0-2.8 1-4.5 1s-2.6-1-4.5-1z"/></svg></span>
+      <span>Sorriso Vivo<small>odontologia</small></span>
     </a>
     <nav aria-label="Navegação principal">
-      <ul class="nav-links">
+      <ul class="menu">
         <li><a href="#tratamentos">Tratamentos</a></li>
-        <li><a href="#agendamento">Agendamento</a></li>
+        <li><a href="#antes-e-depois">Antes e depois</a></li>
         <li><a href="#equipe">Equipe</a></li>
-        <li><a href="#convenios">Convênios</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#pagamento">Pagamento</a></li>
+        <li><a href="#visite">Contato</a></li>
       </ul>
     </nav>
-    <div class="nav-cta">
-      <div class="nav-phone">(19) 3256-4500<small>Seg a Sáb, 8h às 20h</small></div>
-      <a href="#contato" class="btn btn-primary">Agendar avaliação</a>
+    <div class="nav-right">
+      <span class="nav-phone">(19) 3256-4500<small>seg. a sáb., 8h às 20h</small></span>
+      <a href="#inicio" class="btn btn-primary">Agendar avaliação</a>
+      <details class="burger">
+        <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <ul>
+          <li><a href="#tratamentos">Tratamentos</a></li>
+          <li><a href="#antes-e-depois">Antes e depois</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#pagamento">Pagamento</a></li>
+          <li><a href="#visite">Contato</a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </header>
@@ -253,111 +294,146 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="inicio">
-    <div class="container hero-grid">
-      <div>
-        <span class="hero-tag" aria-hidden="true">★ Mais de 12 anos transformando sorrisos</span>
-        <h1>O sorriso que você sempre quis, com <em>cuidado</em> e tecnologia</h1>
-        <p class="lead">Na Sorriso Vivo, você encontra especialistas dedicados, tecnologia digital e um atendimento sem dor para cuidar do seu sorriso em todas as fases da vida. Agende sua avaliação em poucos cliques.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn btn-primary">Agendar avaliação</a>
-          <a href="#tratamentos" class="btn btn-ghost">Ver tratamentos</a>
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <span class="kicker">Primeira avaliação gratuita</span>
+          <h1>Sorria sem medo. <span>A gente cuida do resto.</span></h1>
+          <p class="lead">Atendimento sem pressa, tecnologia digital e um plano de tratamento explicado do começo ao fim. Em Campinas, desde 2014.</p>
+          <form class="booking" id="booking" aria-label="Agendar avaliação">
+            <div class="booking-row">
+              <div>
+                <label for="tratamento">O que você procura?</label>
+                <select id="tratamento">
+                  <option>Avaliação geral</option>
+                  <option>Clareamento dental</option>
+                  <option>Alinhadores invisíveis</option>
+                  <option>Implante dentário</option>
+                  <option>Limpeza e prevenção</option>
+                  <option>Dor ou urgência</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" type="submit">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="periods" role="group" aria-label="Melhor período">
+              <button type="button" aria-pressed="true">Manhã</button>
+              <button type="button" aria-pressed="false">Tarde</button>
+              <button type="button" aria-pressed="false">Noite</button>
+            </div>
+            <p class="preview" id="preview" role="status"></p>
+          </form>
         </div>
-        <div class="hero-stats">
-          <div><div class="num">12+</div><div class="lbl">anos de atuação</div></div>
-          <div><div class="num">30 mil</div><div class="lbl">sorrisos cuidados</div></div>
-          <div><div class="num">8</div><div class="lbl">especialidades</div></div>
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1000&q=80" alt="Paciente sorrindo depois do tratamento na Sorriso Vivo" fetchpriority="high">
+          <div class="float f1"><span class="g-stars" aria-hidden="true">★★★★★</span><div><b>4,9 no Google</b><small>620 avaliações</small></div></div>
+          <div class="float f2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div><b>Sem dor, sem susto</b><small>sedação consciente disponível</small></div></div>
         </div>
       </div>
-      <div class="hero-media">
-        <div class="photo">
-          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1600&q=80"
-               alt="Dentista atendendo paciente em consultório odontológico moderno" loading="eager">
-        </div>
-        <div class="hero-badge">
-          <span class="ico" aria-hidden="true">🦷</span>
-          <div><b>Avaliação inicial gratuita</b><small>Primeira consulta sem custo</small></div>
-        </div>
+      <div class="perks">
+        <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span>Parcelamento em até 12x</div>
+        <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Urgência no mesmo dia</div>
+        <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg></span>Escâner digital 3D</div>
+        <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span>Estacionamento no local</div>
       </div>
     </div>
   </section>
-
-  <!-- TRUST STRIP -->
-  <div class="trust">
-    <div class="container trust-row">
-      <div class="trust-item"><span class="ti" aria-hidden="true">🦷</span> Odontologia digital e escâner intraoral</div>
-      <div class="trust-item"><span class="ti" aria-hidden="true">😌</span> Atendimento sem dor e sedação</div>
-      <div class="trust-item"><span class="ti" aria-hidden="true">💳</span> Parcelamento em até 12x</div>
-      <div class="trust-item"><span class="ti" aria-hidden="true">🅿️</span> Estacionamento próprio no local</div>
-    </div>
-  </div>
 
   <!-- TRATAMENTOS -->
   <section class="section" id="tratamentos">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Nossos tratamentos</span>
-        <h2>Tudo para o seu sorriso em um só lugar</h2>
-        <p>Reunimos especialistas nas principais áreas da odontologia para cuidar de você e da sua família com segurança, conforto e resultado.</p>
+      <div class="head center">
+        <span class="kicker">Tratamentos</span>
+        <h2>Um sorriso saudável começa por um bom plano.</h2>
+        <p>Escolha uma área para ver como funciona o tratamento.</p>
       </div>
-      <div class="grid-cards">
-        <article class="card">
-          <div class="ico" aria-hidden="true">🦷</div>
-          <h3>Odontologia Geral</h3>
-          <p>Limpeza, restaurações e prevenção para manter sua saúde bucal sempre em dia, com check-ups periódicos.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">😬</div>
-          <h3>Ortodontia</h3>
-          <p>Aparelhos fixos, estéticos e alinhadores invisíveis para deixar seus dentes alinhados com discrição.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">⚙️</div>
-          <h3>Implantes Dentários</h3>
-          <p>Reposição de dentes perdidos com implantes de titânio, devolvendo função, estética e confiança ao sorrir.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">✨</div>
-          <h3>Clareamento Dental</h3>
-          <p>Dentes mais brancos com técnicas seguras, em consultório ou supervisionado em casa, sem agredir o esmalte.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">😁</div>
-          <h3>Lentes &amp; Facetas</h3>
-          <p>Design do sorriso com lentes de contato dental e facetas para harmonizar forma, cor e proporção dos dentes.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🧒</div>
-          <h3>Odontopediatria</h3>
-          <p>Atendimento lúdico e acolhedor para as crianças criarem uma relação positiva com o dentista desde cedo.</p>
-        </article>
+      <div class="tabs" role="tablist" aria-label="Áreas de tratamento">
+        <button class="tab" role="tab" id="t-estetica" aria-controls="p-estetica" aria-selected="true">Estética</button>
+        <button class="tab" role="tab" id="t-orto" aria-controls="p-orto" aria-selected="false" tabindex="-1">Ortodontia</button>
+        <button class="tab" role="tab" id="t-implante" aria-controls="p-implante" aria-selected="false" tabindex="-1">Implantes</button>
+        <button class="tab" role="tab" id="t-prev" aria-controls="p-prev" aria-selected="false" tabindex="-1">Prevenção</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-estetica" aria-labelledby="t-estetica">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=75" alt="Dentista avaliando o sorriso de uma paciente" loading="lazy" decoding="async">
+        <div>
+          <h3>Clareamento e lentes de contato</h3>
+          <p>Planejamos o sorriso digitalmente para você ver o resultado antes de começar, com cor e formato que combinam com o seu rosto.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Clareamento em consultório ou caseiro</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Lentes e facetas em cerâmica</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Simulação digital do novo sorriso</li>
+          </ul>
+          <div class="meta"><a href="#inicio" class="btn btn-primary">Agendar avaliação</a><span>clareamento a partir de <strong>R$ 690</strong></span></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-orto" aria-labelledby="t-orto" hidden>
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=75" alt="Paciente colocando alinhador ortodôntico transparente" loading="lazy" decoding="async">
+        <div>
+          <h3>Alinhadores invisíveis</h3>
+          <p>Dentes alinhados sem fios nem bráquetes. Você troca as placas em casa e vem à clínica só para as revisões.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Planejamento 3D com prévia do resultado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Aparelho fixo tradicional e estético</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ortodontia para crianças e adultos</li>
+          </ul>
+          <div class="meta"><a href="#inicio" class="btn btn-primary">Agendar avaliação</a><span>em até <strong>12x</strong> no cartão</span></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-implante" aria-labelledby="t-implante" hidden>
+        <img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=900&q=75" alt="Modelo de implante dentário ao lado de próteses" loading="lazy" decoding="async">
+        <div>
+          <h3>Implantes e próteses</h3>
+          <p>Reposição de um ou de todos os dentes com implantes de titânio e próteses feitas sob medida, com cirurgia guiada.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tomografia e planejamento no local</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Carga imediata quando indicada</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sedação consciente para mais conforto</li>
+          </ul>
+          <div class="meta"><a href="#inicio" class="btn btn-primary">Agendar avaliação</a><span>avaliação com <strong>tomografia</strong></span></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-prev" aria-labelledby="t-prev" hidden>
+        <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=900&q=75" alt="Escovas de dente de bambu em um copo de vidro" loading="lazy" decoding="async">
+        <div>
+          <h3>Limpeza e prevenção</h3>
+          <p>Consultas de rotina para a família inteira, com orientação de higiene e acompanhamento das crianças desde o primeiro dente.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Limpeza com ultrassom e polimento</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Odontopediatria acolhedora</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Lembrete de retorno pelo WhatsApp</li>
+          </ul>
+          <div class="meta"><a href="#inicio" class="btn btn-primary">Agendar avaliação</a><span>aceitamos <strong>convênios</strong></span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- AGENDAMENTO -->
-  <section class="section steps" id="agendamento">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Como funciona</span>
-        <h2>Sua avaliação em 3 passos simples</h2>
-        <p>Simplificamos todo o processo para que você se preocupe apenas com o que importa: o seu sorriso.</p>
+  <!-- ANTES E DEPOIS -->
+  <section class="section ba-wrap" id="antes-e-depois">
+    <div class="container ba-grid">
+      <div>
+        <div class="ba" id="ba">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1200&q=80" alt="Sorriso depois do clareamento" loading="lazy" decoding="async">
+          <img class="before" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1200&q=80" alt="Sorriso antes do clareamento" loading="lazy" decoding="async">
+          <span class="line" aria-hidden="true"></span>
+          <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+          <span class="lbl l" aria-hidden="true">Antes</span>
+          <span class="lbl r" aria-hidden="true">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">
+        </div>
+        <p class="ba-note">Imagem ilustrativa. Resultados variam de pessoa para pessoa.</p>
       </div>
-      <div class="steps-grid">
-        <div class="step">
-          <div class="n">1</div>
-          <h3>Fale com a gente</h3>
-          <p>Entre em contato pelo WhatsApp ou telefone e conte o que você precisa. Nossa equipe te orienta com atenção.</p>
+      <div>
+        <div class="head" style="margin:0">
+          <span class="kicker">Antes e depois</span>
+          <h2>Arraste e veja a diferença.</h2>
+          <p>Clareamento em consultório com acompanhamento entre as sessões para proteger a sensibilidade.</p>
         </div>
-        <div class="step">
-          <div class="n">2</div>
-          <h3>Faça sua avaliação</h3>
-          <p>Na primeira consulta gratuita, examinamos seu sorriso e montamos um plano de tratamento personalizado.</p>
-        </div>
-        <div class="step">
-          <div class="n">3</div>
-          <h3>Comece o tratamento</h3>
-          <p>Com orçamento transparente e parcelamento facilitado, iniciamos o cuidado no seu ritmo e conforto.</p>
-        </div>
+        <ul class="ba-facts">
+          <li><span class="n">1</span><div><b>Avaliação e moldagem digital</b><span>Checamos a saúde da gengiva antes de clarear.</span></div></li>
+          <li><span class="n">2</span><div><b>Sessões no consultório</b><span>Em média três sessões, com intervalo de uma semana.</span></div></li>
+          <li><span class="n">3</span><div><b>Manutenção em casa</b><span>Moldeira sob medida para manter a cor por mais tempo.</span></div></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -365,143 +441,113 @@
   <!-- EQUIPE -->
   <section class="section" id="equipe">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Nossa equipe</span>
-        <h2>Especialistas em quem você pode confiar</h2>
-        <p>Dentistas qualificados e dedicados, que unem experiência clínica a um atendimento próximo, gentil e sem dor.</p>
+      <div class="head">
+        <span class="kicker">Equipe</span>
+        <h2>Especialistas que explicam antes de tratar.</h2>
       </div>
-      <div class="team-grid">
-        <article class="doctor">
-          <div class="ph">
-            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1600&q=80"
-                 alt="Retrato do Dr. Bruno Carvalho, implantodontista" loading="lazy">
-          </div>
-          <div class="info">
-            <h3>Dr. Bruno Carvalho</h3>
-            <div class="spec">Implantodontia</div>
-            <div class="crm">CRO-SP 78.412 · 15 anos de experiência</div>
-          </div>
+      <div class="team">
+        <figure class="doc">
+          <img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=700&q=75" alt="Dr. Bruno Carvalho de jaleco branco" loading="lazy" decoding="async">
+          <figcaption><b>Dr. Bruno Carvalho</b><span>Implantodontia</span><small>CRO-SP 78.412 · responsável técnico</small></figcaption>
+        </figure>
+        <figure class="doc">
+          <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?auto=format&fit=crop&w=700&q=75" alt="Dra. Marina Lopes segurando instrumentos odontológicos" loading="lazy" decoding="async">
+          <figcaption><b>Dra. Marina Lopes</b><span>Ortodontia e alinhadores</span><small>CRO-SP 91.203</small></figcaption>
+        </figure>
+        <figure class="doc">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=75" alt="Dr. Thiago Mendes sorrindo de pijama cirúrgico azul" loading="lazy" decoding="async">
+          <figcaption><b>Dr. Thiago Mendes</b><span>Clínica geral e prevenção</span><small>CRO-SP 104.558</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRUTURA E PAGAMENTO -->
+  <section class="section" id="pagamento" style="padding-top:0">
+    <div class="container split">
+      <div class="box photo">
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1000&q=75" alt="Consultório odontológico moderno e iluminado" loading="lazy" decoding="async">
+        <div class="cap"><h3>Consultórios novos e bem iluminados</h3><p>Esterilização com rastreio de cada kit e equipamentos revisados todo mês.</p></div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Pague do seu jeito</h3>
+          <p>Cartão, Pix ou boleto. Orçamento por escrito, sem surpresa no meio do tratamento.</p>
+          <div class="pay"><strong>12x</strong><span>sem juros no cartão</span></div>
+        </div>
+        <div class="box">
+          <h3>Convênios aceitos</h3>
+          <div class="tags"><span>Amil Dental</span><span>Bradesco Dental</span><span>SulAmérica Odonto</span><span>OdontoPrev</span><span>MetLife</span><span>Particular</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="head center">
+        <span class="kicker">Avaliações</span>
+        <h2>Quem senta na nossa cadeira, volta.</h2>
+      </div>
+      <div class="rating-bar"><strong>4,9</strong><span class="g-stars" aria-hidden="true">★★★★★</span><span>média de 620 avaliações no Google</span></div>
+      <div class="reviews">
+        <article class="review">
+          <div class="review-top"><span class="avatar" style="background:#5B47E0">AC</span><div><b>Ana Clara S.</b><small>há 2 semanas</small></div><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4 5.6-4z"/></svg></div>
+          <p>Tinha pavor de dentista e fui tratada com uma paciência enorme. Fiz o clareamento e não senti nada.</p>
         </article>
-        <article class="doctor">
-          <div class="ph">
-            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=1600&q=80"
-                 alt="Retrato da Dra. Marina Lopes, ortodontista" loading="lazy">
-          </div>
-          <div class="info">
-            <h3>Dra. Marina Lopes</h3>
-            <div class="spec">Ortodontia</div>
-            <div class="crm">CRO-SP 91.203 · 12 anos de experiência</div>
-          </div>
+        <article class="review">
+          <div class="review-top"><span class="avatar" style="background:#E07A47">RM</span><div><b>Ricardo M.</b><small>há 1 mês</small></div><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4 5.6-4z"/></svg></div>
+          <p>O Dr. Bruno mostrou a tomografia e explicou cada etapa do implante. Orçamento claro e parcelado.</p>
         </article>
-        <article class="doctor">
-          <div class="ph">
-            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1600&q=80"
-                 alt="Retrato da Dra. Júlia Mendes, odontopediatra" loading="lazy">
-          </div>
-          <div class="info">
-            <h3>Dra. Júlia Mendes</h3>
-            <div class="spec">Odontopediatria</div>
-            <div class="crm">CRO-SP 104.558 · 9 anos de experiência</div>
-          </div>
+        <article class="review">
+          <div class="review-top"><span class="avatar" style="background:#2E9E7A">JP</span><div><b>Juliana P.</b><small>há 3 meses</small></div><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4 5.6-4z"/></svg></div>
+          <p>Meus filhos adoram a Dra. Marina. Agendo tudo pelo WhatsApp e ainda recebo lembrete da consulta.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ESTRUTURA / DIFERENCIAIS -->
-  <section class="section" style="background:#fafcfe">
-    <div class="container features-grid">
-      <div class="features-media">
-        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80"
-             alt="Consultório odontológico moderno, limpo e bem iluminado" loading="lazy">
+  <!-- FAQ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="head center">
+        <span class="kicker">Dúvidas</span>
+        <h2>Perguntas frequentes</h2>
       </div>
-      <div>
-        <span class="eyebrow">Estrutura e diferenciais</span>
-        <h2 style="font-size:32px;margin:10px 0 26px">Tecnologia e conforto para uma experiência tranquila</h2>
-        <ul class="feature-list">
-          <li>
-            <span class="fi" aria-hidden="true">🖥️</span>
-            <div><h3>Escâner e raio-x digital</h3><p>Diagnóstico preciso e sem desconforto, com imagens em alta definição na hora.</p></div>
-          </li>
-          <li>
-            <span class="fi" aria-hidden="true">🦠</span>
-            <div><h3>Biossegurança rigorosa</h3><p>Esterilização completa de instrumentos e protocolos que seguem as normas da vigilância sanitária.</p></div>
-          </li>
-          <li>
-            <span class="fi" aria-hidden="true">😌</span>
-            <div><h3>Atendimento sem dor</h3><p>Técnicas modernas de anestesia e sedação para que você relaxe durante todo o procedimento.</p></div>
-          </li>
-          <li>
-            <span class="fi" aria-hidden="true">💳</span>
-            <div><h3>Pagamento facilitado</h3><p>Orçamento transparente e parcelamento em até 12x para caber no seu bolso.</p></div>
-          </li>
+      <div class="faq">
+        <details open><summary>A primeira avaliação é mesmo gratuita?</summary><p>Sim. Na primeira consulta examinamos sua boca, tiramos dúvidas e entregamos o plano de tratamento com orçamento por escrito.</p></details>
+        <details><summary>Vocês atendem urgência?</summary><p>Atendemos casos de dor no mesmo dia, de segunda a sábado. Chame no WhatsApp para encaixe.</p></details>
+        <details><summary>Clareamento deixa os dentes sensíveis?</summary><p>Pode haver sensibilidade leve e passageira. Usamos gel dessensibilizante e ajustamos o intervalo entre as sessões.</p></details>
+        <details><summary>Atendem crianças?</summary><p>Sim. Temos odontopediatria e um consultório preparado para receber os pequenos com calma.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="section" id="visite" style="padding-top:0">
+    <div class="container visit">
+      <div class="visit-info">
+        <h2>Venha conhecer a clínica.</h2>
+        <ul>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Endereço</small>Av. Francisco Glicério, 980 · Centro · Campinas/SP</div></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Horário</small>Seg. a sex., 8h às 20h · Sáb., 8h às 14h</div></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Telefone e WhatsApp</small>(19) 3256-4500 · (19) 99712-4400</div></li>
         </ul>
+        <a class="btn" href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20dentista%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
       </div>
-    </div>
-  </section>
-
-  <!-- CONVENIOS -->
-  <section class="section conv" id="convenios">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Convênios atendidos</span>
-        <h2>Trabalhamos com os principais planos odontológicos</h2>
-        <p>Aceitamos diversos convênios e também atendemos particular. Consulte a cobertura do seu plano com a nossa recepção.</p>
-      </div>
-      <div class="conv-logos">
-        <span>Amil Dental</span>
-        <span>Bradesco Dental</span>
-        <span>SulAmérica Odonto</span>
-        <span>OdontoPrev</span>
-        <span>Porto Seguro Odonto</span>
-        <span>MetLife</span>
-        <span>Particular</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTATO -->
-  <section class="section" id="contato">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Fale conosco</span>
-        <h2>Vamos cuidar do seu sorriso</h2>
-        <p>Entre em contato para agendar sua avaliação gratuita ou tirar dúvidas. Nossa equipe responde com agilidade.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="contact-item">
-            <span class="ci" aria-hidden="true">📍</span>
-            <div><h3>Endereço</h3><p>Av. Francisco Glicério, 980 — Centro<br>Campinas/SP · CEP 13012-100</p></div>
-          </div>
-          <div class="contact-item">
-            <span class="ci" aria-hidden="true">📞</span>
-            <div><h3>Telefone e WhatsApp</h3><p>(19) 3256-4500 · (19) 99712-4400</p></div>
-          </div>
-          <div class="contact-item">
-            <span class="ci" aria-hidden="true">✉️</span>
-            <div><h3>E-mail</h3><p>contato@sorrisovivo.com.br</p></div>
-          </div>
-          <div class="contact-item">
-            <span class="ci" aria-hidden="true">🕗</span>
-            <div><h3>Horário de funcionamento</h3><p>Segunda a sexta: 8h às 20h<br>Sábado: 8h às 14h</p></div>
-          </div>
-          <a href="https://wa.me/5519997124400?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Sorriso%20Vivo." class="btn btn-primary" style="margin-top:6px">Agendar pelo WhatsApp</a>
-        </div>
-        <div class="map-card" aria-label="Mapa da localização da clínica">
-          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&q=80"
-               alt="Vista aérea de ruas e quarteirões da região central da cidade" loading="lazy">
-          <div class="map-pin">
-            <b>Sorriso Vivo Odontologia</b>
-            <small>Av. Francisco Glicério, 980 — Centro, Campinas/SP</small>
-          </div>
-        </div>
-      </div>
-
-      <div class="cta-band" style="margin-top:64px">
-        <h2>Seu novo sorriso começa hoje</h2>
-        <p>Agende agora sua avaliação gratuita e descubra o melhor tratamento para você.</p>
-        <a href="https://wa.me/5519997124400?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Sorriso%20Vivo." class="btn">Agendar minha avaliação</a>
+      <div class="map" aria-label="Mapa ilustrativo da localização da clínica">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="640" height="420" fill="#EEEBFF"/>
+          <rect x="60" y="40" width="150" height="110" rx="16" fill="#E2F3E6"/>
+          <rect x="440" y="250" width="160" height="120" rx="16" fill="#E2F3E6"/>
+          <g fill="#E4DFFC"><rect x="250" y="40" width="140" height="100" rx="10"/><rect x="60" y="200" width="150" height="160" rx="10"/><rect x="250" y="250" width="140" height="120" rx="10"/><rect x="440" y="40" width="160" height="150" rx="10"/></g>
+          <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M0 175H640" stroke-width="22"/><path d="M0 395H640" stroke-width="10"/><path d="M230 0V420" stroke-width="12"/><path d="M415 0V420" stroke-width="22"/><path d="M0 20 640 120" stroke-width="8"/></g>
+          <circle cx="415" cy="175" r="40" fill="#5B47E0" opacity=".14"/>
+          <path d="M415 187s-26-22-26-41a26 26 0 0 1 52 0c0 19-26 41-26 41z" fill="#5B47E0"/>
+          <circle cx="415" cy="146" r="9" fill="#fff"/>
+        </svg>
+        <div class="map-card"><b>Sorriso Vivo</b><span>Av. Francisco Glicério, 980</span></div>
       </div>
     </div>
   </section>
@@ -509,49 +555,83 @@
 
 <footer>
   <div class="container">
-    <div class="foot-grid">
+    <div class="foot">
       <div>
-        <div class="logo"><span class="logo-mark" aria-hidden="true">🦷</span> Sorriso <span>Vivo</span></div>
-        <p>Cuidando dos sorrisos das famílias de Campinas com tecnologia, atendimento sem dor e profissionais dedicados desde 2012.</p>
+        <a href="#inicio" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5c-2.5 0-4 2-4 4.5 0 2.2.8 3.4 1.4 5 .7 1.9.8 4.1 1.4 5.9.4 1.2 1 1.6 1.6 1.6.8 0 1.2-.8 1.4-2l.6-3.4c.2-1 .9-1.6 2.1-1.6s1.9.6 2.1 1.6l.6 3.4c.2 1.2.6 2 1.4 2 .6 0 1.2-.4 1.6-1.6.6-1.8.7-4 1.4-5.9.6-1.6 1.4-2.8 1.4-5 0-2.5-1.5-4.5-4-4.5-1.9 0-2.8 1-4.5 1s-2.6-1-4.5-1z"/></svg></span><span>Sorriso Vivo<small>odontologia</small></span></a>
+        <p>Odontologia completa para a família, com atendimento humano e tecnologia digital em Campinas.</p>
       </div>
-      <div>
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="#tratamentos">Tratamentos</a></li>
-          <li><a href="#agendamento">Agendamento</a></li>
-          <li><a href="#equipe">Nossa equipe</a></li>
-          <li><a href="#convenios">Convênios</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Tratamentos</h4>
-        <ul>
-          <li><a href="#tratamentos">Implantes</a></li>
-          <li><a href="#tratamentos">Ortodontia</a></li>
-          <li><a href="#tratamentos">Clareamento</a></li>
-          <li><a href="#tratamentos">Lentes &amp; Facetas</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <ul>
-          <li>Av. Francisco Glicério, 980 — Centro</li>
-          <li>Campinas/SP · 13012-100</li>
-          <li>(19) 3256-4500</li>
-          <li>contato@sorrisovivo.com.br</li>
-        </ul>
-      </div>
+      <div><h4>Tratamentos</h4><ul><li><a href="#tratamentos">Clareamento</a></li><li><a href="#tratamentos">Alinhadores</a></li><li><a href="#tratamentos">Implantes</a></li><li><a href="#tratamentos">Prevenção</a></li></ul></div>
+      <div><h4>Clínica</h4><ul><li><a href="#equipe">Equipe</a></li><li><a href="#pagamento">Pagamento</a></li><li><a href="#visite">Como chegar</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li>(19) 3256-4500</li><li>contato@sorrisovivo.com.br</li><li>Seg. a sáb., 8h às 20h</li></ul></div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Sorriso Vivo Odontologia. Todos os direitos reservados.</span>
-      <span>Responsável Técnico: Dr. Bruno Carvalho · CRO-SP 78.412</span>
+      <span>© 2026 Sorriso Vivo Odontologia · Responsável técnico: Dr. Bruno Carvalho · CRO-SP 78.412</span>
+      <span>Política de privacidade</span>
     </div>
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/5519997124400?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Sorriso%20Vivo." aria-label="Falar no WhatsApp">
-  <span class="wa-ico" aria-hidden="true">💬</span> Fale conosco
+<a class="wa-float" href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20dentista%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.6-4.1c-.3-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
+  <span>Agendar</span>
 </a>
 
+<script>
+  // Agendamento: mostra a mensagem que iria para o WhatsApp da clínica
+  (function () {
+    var form = document.getElementById('booking');
+    var buttons = form.querySelectorAll('.periods button');
+    var preview = document.getElementById('preview');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      });
+    });
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var tratamento = document.getElementById('tratamento').value.toLowerCase();
+      var periodo = form.querySelector('.periods [aria-pressed="true"]').textContent.toLowerCase();
+      preview.innerHTML = '"Olá! Quero agendar: ' + tratamento + ', de preferência no período da ' + periodo + '."' +
+        '<small>Site modelo: no site real, esta mensagem abre direto no WhatsApp da clínica.</small>';
+      preview.classList.add('show');
+    });
+  })();
+
+  // Abas de tratamentos (setas do teclado incluídas)
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+  })();
+
+  // Comparador antes/depois
+  (function () {
+    var box = document.getElementById('ba');
+    var range = box.querySelector('input');
+    function set() { box.style.setProperty('--pos', range.value + '%'); }
+    range.addEventListener('input', set);
+    set();
+  })();
+
+  document.querySelectorAll('.burger a').forEach(function (link) {
+    link.addEventListener('click', function () { link.closest('details').removeAttribute('open'); });
+  });
+</script>
+<script src="/demos/demo-kit.js" data-segment="dentista" defer></script>
 </body>
 </html>

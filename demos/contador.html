@@ -3,617 +3,695 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Saldo Certo Contabilidade — abertura de empresa, contabilidade digital, departamento pessoal e planejamento tributário para você pagar menos imposto dentro da lei.">
-<title>Saldo Certo Contabilidade | Abertura de Empresa, Contabilidade Digital e Consultoria Tributária</title>
+<meta name="robots" content="noindex, follow">
+<title>Saldo Certo Contabilidade — Contabilidade online para MEI, Simples e Presumido</title>
+<meta name="description" content="Contabilidade digital com contador dedicado. Planos para MEI, Simples Nacional e Lucro Presumido, abertura de empresa e troca de contador sem custo.">
+<meta name="theme-color" content="#0F3D2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --brand:#0F8A5F;
-    --brand-deep:#0a6446;
-    --slate:#516170;
-    --slate-dark:#16261F;
-    --bg-light:#EFF6F2;
-    --accent:#34D399;
-    --white:#fff;
-    --border:#DDE9E3;
-    --shadow:0 10px 30px rgba(16,38,31,.08);
-    --shadow-lg:0 24px 60px rgba(10,100,70,.16);
+    --paper:#F4F2EC;
+    --paper-2:#ECE9E0;
+    --white:#FFFFFF;
+    --ink:#10201A;
+    --forest:#0F3D2E;
+    --forest-2:#0B2E22;
+    --green:#1E7A55;
+    --green-dark:#166244;
+    --mint:#CFEBD9;
+    --lime:#C6F36B;
+    --amber:#B7791F;
+    --muted:#5B6B64;
+    --line:rgba(16,32,26,.12);
+    --radius:20px;
+    --shadow:0 1px 2px rgba(16,32,26,.06),0 18px 48px rgba(16,32,26,.10);
   }
-  *{margin:0;padding:0;box-sizing:border-box}
+  *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    color:var(--slate-dark);
-    background:var(--white);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{text-decoration:none;color:inherit}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.logo,.num{font-family:'Bricolage Grotesque','Inter',sans-serif;letter-spacing:-.02em;line-height:1.08}
+  a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
-  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  .container{width:min(1180px,100% - 48px);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.08em}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+  .section{padding:104px 0}
+  .head{max-width:680px;margin-bottom:52px}
+  .head h2{font-size:clamp(34px,4.4vw,52px);margin-top:14px}
+  .head p{margin-top:16px;color:var(--muted);font-size:18px}
+  .mark{background:linear-gradient(transparent 58%,var(--mint) 58%);padding:0 .08em}
 
-  /* ---------- Header ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    background:rgba(255,255,255,.92);
-    backdrop-filter:saturate(180%) blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--slate-dark)}
-  .logo .mark{
-    width:38px;height:38px;border-radius:10px;
-    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);
-    display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:19px;font-weight:800;
-    box-shadow:0 6px 16px rgba(15,138,95,.35);
-  }
-  .logo .sub{font-weight:500;font-size:12px;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;display:block;margin-top:-4px}
-  nav ul{display:flex;gap:34px;list-style:none}
-  nav ul a{font-size:15px;font-weight:500;color:var(--slate);transition:color .2s}
-  nav ul a:hover{color:var(--brand)}
-  .nav-cta{display:flex;align-items:center;gap:18px}
-  .nav-phone{font-size:14px;font-weight:600;color:var(--slate-dark)}
-  .nav-phone span{display:block;font-size:11px;font-weight:500;color:var(--slate);text-transform:uppercase;letter-spacing:.04em}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    font-weight:600;font-size:15px;border-radius:9px;padding:13px 24px;
-    cursor:pointer;border:none;transition:transform .15s,box-shadow .2s,background .2s;
-  }
-  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(15,138,95,.28)}
-  .btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px)}
-  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
-  .btn-ghost:hover{background:rgba(255,255,255,.22)}
-  .btn-outline{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
-  .btn-outline:hover{background:var(--bg-light)}
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease;font-family:inherit}
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--forest);color:#fff}
+  .btn-primary:hover{background:var(--forest-2)}
+  .btn-ghost{background:transparent;border-color:rgba(16,32,26,.22);color:var(--ink)}
+  .btn-ghost:hover{background:var(--white);border-color:var(--ink)}
+  .btn-lime{background:var(--lime);color:var(--forest-2)}
+  .btn-lime:hover{background:#b6e65a}
 
-  /* ---------- Hero ---------- */
-  .hero{position:relative;padding:150px 0 96px;overflow:hidden;color:#fff}
-  .hero-bg{position:absolute;inset:0;z-index:-2;background:#0a6446}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.28}
-  .hero-overlay{
-    position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(115deg,rgba(10,100,70,.96) 0%,rgba(15,138,95,.86) 48%,rgba(10,100,70,.62) 100%);
-  }
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .hero .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
-    padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:.03em;margin-bottom:24px;
-  }
-  .hero .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(52,211,153,.25)}
-  .hero h1{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin-bottom:22px}
-  .hero h1 em{font-style:normal;color:#9DECC6}
-  .hero p.lead{font-size:19px;color:rgba(255,255,255,.88);max-width:520px;margin-bottom:34px}
-  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-  .hero-trust{display:flex;gap:30px;margin-top:42px;padding-top:30px;border-top:1px solid rgba(255,255,255,.18)}
-  .hero-trust .t-num{font-size:28px;font-weight:800;letter-spacing:-.02em}
-  .hero-trust .t-num em{font-style:normal;color:var(--accent)}
-  .hero-trust .t-label{font-size:13px;color:rgba(255,255,255,.78)}
-  .hero-card{
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
-    border-radius:18px;padding:8px;box-shadow:var(--shadow-lg);backdrop-filter:blur(4px);
-  }
-  .hero-card .pic{border-radius:13px;overflow:hidden;background:#0a6446;height:340px}
-  .hero-card .pic img{width:100%;height:100%;object-fit:cover}
-  .hero-badge{
-    display:flex;align-items:center;gap:14px;background:#fff;color:var(--slate-dark);
-    margin:-44px 18px 8px;position:relative;border-radius:12px;padding:15px 18px;box-shadow:var(--shadow);
-  }
-  .hero-badge .ic{width:42px;height:42px;border-radius:10px;background:rgba(52,211,153,.14);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
-  .hero-badge .bt{font-size:14px;font-weight:700}
-  .hero-badge .bs{font-size:12px;color:var(--slate)}
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(244,242,236,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+  .logo{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:700}
+  .logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--forest);color:var(--lime)}
+  .logo-mark svg{width:22px;height:22px}
+  .logo small{display:block;margin-top:2px;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--muted)}
+  .menu{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+  .menu a{color:var(--muted);transition:color .18s}
+  .menu a:hover{color:var(--ink)}
+  .nav-actions{display:flex;align-items:center;gap:12px}
+  .nav-actions .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+  .burger{display:none}
 
-  /* ---------- Logos strip ---------- */
-  .clients{background:var(--white);border-bottom:1px solid var(--border);padding:30px 0}
-  .clients .row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .clients .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:600;white-space:nowrap}
-  .clients .names{display:flex;gap:42px;flex-wrap:wrap;flex:1;justify-content:flex-end}
-  .clients .names span{font-size:18px;font-weight:700;color:#9DB1A8;letter-spacing:-.01em}
+  /* Hero */
+  .hero{padding:72px 0 88px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;background:var(--white);border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted)}
+  .pill b{padding:3px 9px;border-radius:999px;background:var(--mint);color:var(--forest);font-size:12px;font-weight:600}
+  .hero h1{margin-top:22px;font-size:clamp(40px,5vw,62px);font-weight:700}
+  .hero .lead{margin-top:22px;max-width:540px;font-size:19px;color:var(--muted)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .proof{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:38px;padding-top:28px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .proof strong{color:var(--ink);font-weight:600}
+  .stars{color:#E0A100;letter-spacing:2px}
 
-  /* ---------- Section base ---------- */
-  section{padding:92px 0}
-  .sec-head{max-width:640px;margin-bottom:54px}
-  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-  .kicker{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--brand);margin-bottom:14px}
-  h2{font-size:38px;line-height:1.15;font-weight:800;letter-spacing:-.025em;color:var(--slate-dark);margin-bottom:16px}
-  .sec-head p{font-size:18px;color:var(--slate)}
+  /* Painel (mock de app) */
+  .dash-wrap{position:relative}
+  .dash{position:relative;padding:22px;background:var(--white);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+  .dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .dash-top span{font-weight:600;font-size:15px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--paper);font-size:12.5px;font-weight:600;color:var(--muted)}
+  .dash-kpi{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:18px}
+  .kpi{padding:16px;border-radius:16px;background:var(--paper)}
+  .kpi small{display:block;font-size:12.5px;color:var(--muted)}
+  .kpi .num{display:block;margin-top:6px;font-size:28px;font-weight:700}
+  .kpi em{display:inline-block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--green)}
+  .kpi.dark{background:var(--forest);color:#fff}
+  .kpi.dark small{color:rgba(255,255,255,.7)}
+  .kpi.dark em{color:var(--lime)}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:118px;margin-top:18px;padding:14px 14px 0;border-radius:16px;background:linear-gradient(180deg,#fbfaf6,#f4f2ec)}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .bar i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--mint);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+  .bar:last-child i{background:var(--green)}
+  .bar span{font-size:11px;color:var(--muted);padding-bottom:8px}
+  @keyframes grow{from{transform:scaleY(.15)}to{transform:none}}
+  .tasks{display:grid;gap:8px;margin-top:16px;list-style:none}
+  .task{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+  .task .ic{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--mint);color:var(--forest)}
+  .task .ic svg{width:17px;height:17px}
+  .task div{flex:1;min-width:0}
+  .task b{display:block;font-weight:600}
+  .task small{color:var(--muted);font-size:12.5px}
+  .status{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .ok{background:#E3F4EA;color:var(--green-dark)}
+  .wait{background:#FBF0DC;color:var(--amber)}
+  .float-note{position:absolute;z-index:2;right:-18px;top:-22px;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);font-size:13px;font-weight:500}
+  .float-note .wa-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#25D366;color:#fff}
+  .float-note .wa-dot svg{width:17px;height:17px}
 
-  /* ---------- Services ---------- */
-  .services{background:var(--bg-light)}
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .svc-card{
-    background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;
-    transition:transform .2s,box-shadow .2s,border-color .2s;
-  }
-  .svc-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#BFE3D2}
-  .svc-card .ic{
-    width:54px;height:54px;border-radius:13px;
-    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);
-    display:flex;align-items:center;justify-content:center;margin-bottom:22px;
-    color:#fff;font-size:26px;
-  }
-  .svc-card h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
-  .svc-card p{font-size:15px;color:var(--slate);margin-bottom:18px}
-  .svc-card a.more{font-size:14px;font-weight:600;color:var(--brand);display:inline-flex;align-items:center;gap:6px}
-  .svc-card a.more:after{content:"\2192";transition:transform .2s}
-  .svc-card:hover a.more:after{transform:translateX(4px)}
+  /* Faixa de segmentos */
+  .segments{border-block:1px solid var(--line);background:var(--white)}
+  .segments .container{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:22px 0}
+  .segments p{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .segments ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+  .segments li{padding:7px 14px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:500}
 
-  /* ---------- Stats ---------- */
-  .stats{background:var(--brand-deep);color:#fff;position:relative;overflow:hidden}
-  .stats:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% -10%,rgba(52,211,153,.45),transparent 55%)}
-  .stats .inner{position:relative}
-  .stats .sec-head h2{color:#fff}
-  .stats .sec-head p{color:rgba(255,255,255,.82)}
-  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
-  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:30px 28px}
-  .stat .num{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff;display:flex;align-items:baseline;gap:4px}
-  .stat .num .u{font-size:24px;color:var(--accent)}
-  .stat .lbl{margin-top:12px;font-size:15px;color:rgba(255,255,255,.85);font-weight:500}
-  .stats .disclaimer{margin-top:30px;font-size:13px;color:rgba(255,255,255,.6)}
+  /* Planos */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .plan{position:relative;display:flex;flex-direction:column;padding:32px 28px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+  .plan h3{font-size:24px}
+  .plan .for{margin-top:6px;color:var(--muted);font-size:14.5px}
+  .price{display:flex;align-items:baseline;gap:6px;margin:24px 0 4px;font-family:'Bricolage Grotesque',sans-serif}
+  .price small{font-family:'Inter',sans-serif;font-size:14px;color:var(--muted)}
+  .price strong{font-size:46px;font-weight:700;letter-spacing:-.03em}
+  .plan .from{font-size:13px;color:var(--muted)}
+  .plan ul{display:grid;gap:12px;margin:26px 0 30px;list-style:none;font-size:15px}
+  .plan li{display:flex;gap:10px}
+  .plan li svg{flex:0 0 18px;width:18px;height:18px;margin-top:3px;color:var(--green)}
+  .plan .btn{margin-top:auto}
+  .plan.featured{background:var(--forest);border-color:var(--forest);color:#fff}
+  .plan.featured .for,.plan.featured .from,.plan.featured .price small{color:rgba(255,255,255,.7)}
+  .plan.featured li svg{color:var(--lime)}
+  .tag{position:absolute;top:-13px;left:28px;padding:5px 12px;border-radius:999px;background:var(--lime);color:var(--forest-2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .plans-note{margin-top:22px;font-size:14px;color:var(--muted)}
 
-  /* ---------- Methodology ---------- */
-  .method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-  .step{position:relative;background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px 26px;box-shadow:var(--shadow)}
-  .step .n{font-size:14px;font-weight:800;color:var(--brand);letter-spacing:.05em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-  .step .n .line{flex:1;height:2px;background:linear-gradient(90deg,var(--brand),transparent)}
-  .step h3{font-size:19px;font-weight:700;margin-bottom:9px}
-  .step p{font-size:15px;color:var(--slate)}
+  /* Simulador */
+  .sim{background:var(--forest);color:#fff}
+  .sim .eyebrow{color:var(--lime)}
+  .sim .head p{color:rgba(255,255,255,.72)}
+  .sim-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .sim-grid .head{margin:0}
+  .sim-list{display:grid;gap:14px;margin-top:30px;list-style:none;color:rgba(255,255,255,.82)}
+  .sim-list li{display:flex;gap:12px}
+  .sim-list svg{flex:0 0 20px;width:20px;height:20px;color:var(--lime);margin-top:2px}
+  .sim-card{padding:32px;border-radius:24px;background:var(--white);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+  .sim-card label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
+  .sim-card label output{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .range{width:100%;margin:18px 0 6px;accent-color:var(--green);height:28px;cursor:pointer}
+  .range-scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+  .sim-out{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+  .sim-out div{padding:16px;border-radius:16px;background:var(--paper)}
+  .sim-out small{display:block;font-size:12.5px;color:var(--muted)}
+  .sim-out strong{display:block;margin-top:4px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;letter-spacing:-.02em}
+  .sim-out .total{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--mint)}
+  .sim-out .total strong{font-size:34px;color:var(--forest)}
+  .sim-alert{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FBF0DC;color:#7A4E0E;font-size:14px}
+  .sim-alert.show{display:block}
+  .sim-foot{margin-top:16px;font-size:12.5px;color:var(--muted)}
 
-  /* ---------- About / testimonial ---------- */
-  .about{background:var(--bg-light)}
-  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
-  .about-pic{border-radius:18px;overflow:hidden;background:#0a6446;height:440px;box-shadow:var(--shadow-lg);position:relative}
-  .about-pic img{width:100%;height:100%;object-fit:cover}
-  .about-pic .float{
-    position:absolute;left:24px;bottom:24px;right:24px;background:#fff;border-radius:13px;padding:18px 20px;
-    box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;
-  }
-  .about-pic .float .av{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-  .about-pic .float .ft{font-size:14px;font-weight:700;line-height:1.3}
-  .about-pic .float .fs{font-size:12px;color:var(--slate)}
-  .about ul.checks{list-style:none;margin:24px 0 30px;display:grid;gap:14px}
-  .about ul.checks li{display:flex;gap:12px;font-size:16px;color:var(--slate-dark)}
-  .about ul.checks li .ck{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,.16);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
-  blockquote{
-    background:#fff;border:1px solid var(--border);border-left:4px solid var(--brand);
-    border-radius:12px;padding:24px 26px;margin-top:30px;box-shadow:var(--shadow);
-  }
-  blockquote p{font-size:16px;color:var(--slate-dark);font-style:italic;margin-bottom:16px}
-  blockquote .by{display:flex;align-items:center;gap:12px}
-  blockquote .by .av{width:42px;height:42px;border-radius:50%;background:var(--slate);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-  blockquote .by .bn{font-size:14px;font-weight:700}
-  blockquote .by .br{font-size:13px;color:var(--slate)}
+  /* Serviços */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+  .service{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:28px 0;border-top:1px solid var(--line)}
+  .service .n{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;color:var(--green);padding-top:5px}
+  .service h3{font-size:24px}
+  .service p{margin-top:8px;color:var(--muted)}
 
-  /* ---------- CTA / Contact ---------- */
-  .contact{background:linear-gradient(120deg,var(--brand-deep),var(--brand));color:#fff}
-  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-  .contact h2{color:#fff;font-size:40px}
-  .contact p.lead{font-size:18px;color:rgba(255,255,255,.88);margin-bottom:28px;max-width:480px}
-  .contact .info{display:grid;gap:16px}
-  .contact .info .item{display:flex;gap:14px;align-items:flex-start;font-size:16px}
-  .contact .info .item .ic{width:40px;height:40px;flex-shrink:0;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:18px}
-  .contact .info .item .it{font-size:13px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.04em}
-  .contact .info .item .iv{font-weight:600}
-  .form-card{background:#fff;color:var(--slate-dark);border-radius:18px;padding:34px;box-shadow:var(--shadow-lg)}
-  .form-card h3{font-size:22px;font-weight:800;margin-bottom:6px}
-  .form-card .fsub{font-size:14px;color:var(--slate);margin-bottom:22px}
-  .field{margin-bottom:16px}
-  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--slate-dark)}
-  .field input,.field select,.field textarea{
-    width:100%;border:1px solid var(--border);border-radius:9px;padding:12px 14px;font-size:15px;font-family:inherit;
-    background:#F6FAF8;color:var(--slate-dark);transition:border-color .2s,background .2s;
-  }
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand);background:#fff}
-  .form-card .btn-primary{width:100%;margin-top:6px;padding:15px}
-  .form-card .priv{font-size:12px;color:var(--slate);text-align:center;margin-top:14px}
+  /* Como funciona */
+  .steps-wrap{background:var(--white);border-block:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s;list-style:none}
+  .step{position:relative;padding:28px;border-radius:var(--radius);background:var(--paper)}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;margin-bottom:22px;border-radius:50%;background:var(--forest);color:var(--lime);font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px}
+  .step h3{font-size:22px}
+  .step p{margin-top:8px;color:var(--muted)}
+  .step .time{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;color:var(--green)}
 
-  /* ---------- Footer ---------- */
-  footer{background:var(--slate-dark);color:rgba(255,255,255,.72);padding:64px 0 28px}
-  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:46px}
+  /* Sobre */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .about-media{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+  .about-media img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
+  .about-media .tall{aspect-ratio:3/4}
+  .about-media .side{display:grid;gap:14px;align-content:end}
+  .about-media .side img{aspect-ratio:1/1}
+  .crc{padding:18px;border-radius:var(--radius);background:var(--forest);color:#fff}
+  .crc small{display:block;color:rgba(255,255,255,.7);font-size:12.5px}
+  .crc strong{display:block;margin-top:4px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px}
+  .about h2{font-size:clamp(32px,4vw,48px);margin-top:14px}
+  .about p{margin-top:18px;color:var(--muted);font-size:17px}
+  .checks{display:grid;gap:12px;margin-top:26px;list-style:none}
+  .checks li{display:flex;gap:12px;font-weight:500}
+  .checks svg{flex:0 0 22px;width:22px;height:22px;color:var(--green)}
+  .sign{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .sign b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:20px}
+  .sign span{font-size:14px;color:var(--muted)}
+
+  /* Depoimentos */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{display:flex;flex-direction:column;padding:28px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+  .review blockquote{margin:14px 0 24px;font-size:16.5px;line-height:1.6}
+  .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .who img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+  .who b{display:block;font-size:15px}
+  .who span{font-size:13px;color:var(--muted)}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+  .faq{display:grid;gap:12px}
+  .faq details{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+  .faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;font-size:16.5px;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:0 0 30px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--paper);font-size:20px;font-weight:500;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{padding:0 0 20px;color:var(--muted)}
+
+  /* Contato */
+  .contact{background:var(--forest-2);color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .contact h2{font-size:clamp(34px,4.4vw,54px)}
+  .contact .lead{margin-top:18px;color:rgba(255,255,255,.72);font-size:18px;max-width:480px}
+  .info{display:grid;gap:18px;margin-top:34px;list-style:none}
+  .info li{display:flex;gap:14px;align-items:flex-start}
+  .info .ic{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(255,255,255,.08);color:var(--lime)}
+  .info .ic svg{width:20px;height:20px}
+  .info small{display:block;color:rgba(255,255,255,.6);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+  .form{padding:32px;border-radius:24px;background:var(--white);color:var(--ink)}
+  .form h3{font-size:26px}
+  .form > p{margin-top:6px;color:var(--muted);font-size:14.5px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .field{display:grid;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:13px;font-weight:600}
+  .field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font:inherit;color:inherit;outline:none;transition:border-color .18s,background-color .18s}
+  .field textarea{min-height:96px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);background:#fff}
+  .form .btn{width:100%;margin-top:18px}
+  .form-ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#E3F4EA;color:var(--green-dark);font-size:14px}
+  .form-ok.show{display:block}
+
+  /* Footer */
+  footer{background:var(--forest-2);color:rgba(255,255,255,.66);border-top:1px solid rgba(255,255,255,.08);padding:56px 0 30px;font-size:14.5px}
+  .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
   footer .logo{color:#fff}
-  footer .logo .sub{color:rgba(255,255,255,.55)}
-  .foot-about{font-size:14px;color:rgba(255,255,255,.6);margin-top:18px;max-width:300px}
-  footer h4{color:#fff;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:18px}
-  footer ul{list-style:none;display:grid;gap:11px}
-  footer ul a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
-  footer ul a:hover{color:#fff}
-  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:rgba(255,255,255,.5)}
-  .foot-bottom .socials{display:flex;gap:12px}
-  .foot-bottom .socials a{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;transition:background .2s}
-  .foot-bottom .socials a:hover{background:var(--brand)}
+  footer .logo small{color:rgba(255,255,255,.6)}
+  footer p{margin-top:14px;max-width:320px}
+  footer h4{margin-bottom:14px;color:#fff;font-size:14px;font-weight:600}
+  footer ul{display:grid;gap:9px;list-style:none}
+  footer a:hover{color:#fff}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
 
-  /* ---------- WhatsApp float ---------- */
-  .wa{
-    position:fixed;right:26px;bottom:26px;z-index:200;
-    display:flex;align-items:center;gap:12px;background:#25D366;color:#fff;
-    padding:14px 20px 14px 16px;border-radius:50px;font-weight:700;font-size:15px;
-    box-shadow:0 14px 34px rgba(37,211,102,.45);transition:transform .15s,box-shadow .2s;
-  }
-  .wa:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(37,211,102,.55)}
-  .wa .waic{width:30px;height:30px;border-radius:50%;background:#fff;color:#25D366;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.22);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.06)}
+  .wa-float svg{width:30px;height:30px}
 
-  /* ---------- Responsive ---------- */
-  @media(max-width:980px){
-    nav ul,.nav-phone{display:none}
-    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
-    .svc-grid,.stat-grid,.method-grid{grid-template-columns:repeat(2,1fr)}
-    .foot-grid{grid-template-columns:1fr 1fr}
-    .hero h1{font-size:38px}
-    h2{font-size:30px}
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+  @media (max-width:1040px){
+    .hero-grid,.sim-grid,.about,.contact-grid,.faq-grid{grid-template-columns:1fr}
+    .plans,.reviews,.steps{grid-template-columns:1fr 1fr}
+    .plans .plan.featured{order:-1;grid-column:1/-1}
+    .services{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .float-note{right:12px}
   }
-  @media(max-width:560px){
-    .svc-grid,.stat-grid,.method-grid,.foot-grid{grid-template-columns:1fr}
-    .clients .names{justify-content:flex-start}
-    .hero-trust{flex-wrap:wrap;gap:20px}
+  @media (max-width:860px){
+    .menu,.nav-actions .btn-ghost{display:none}
+    .burger{display:block;position:relative}
+    .burger summary{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--white);cursor:pointer;list-style:none}
+    .burger summary::-webkit-details-marker{display:none}
+    .burger summary svg{width:20px;height:20px}
+    .burger ul{position:absolute;right:0;top:54px;display:grid;min-width:220px;padding:8px;list-style:none;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+    .burger a{display:block;padding:12px 14px;border-radius:10px;font-weight:500}
+    .burger a:hover{background:var(--paper)}
+    .section{padding:76px 0}
   }
+  @media (max-width:640px){
+    .container{width:min(1180px,100% - 36px)}
+    .nav-actions .btn-primary{display:none}
+    .hero{padding:44px 0 64px}
+    .hero-actions .btn{flex:1 1 100%}
+    .plans,.reviews,.steps,.fields,.foot{grid-template-columns:1fr}
+    .dash{padding:16px}
+    .dash-kpi{grid-template-columns:1fr}
+    .float-note{position:static;margin-bottom:12px;width:fit-content}
+    .sim-card,.form{padding:22px}
+    .sim-out{grid-template-columns:1fr}
+    .about-media{grid-template-columns:1fr 1fr}
+    .wa-float{width:52px;height:52px;right:14px;bottom:14px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{animation:none}}
 </style>
 </head>
 <body>
 
-<!-- ===== Header ===== -->
-<header>
+<header class="site-header">
   <div class="container nav">
-    <a href="#" class="logo" aria-label="Saldo Certo Contabilidade — página inicial">
-      <span class="mark">✓</span>
-      <span>Saldo Certo<span class="sub">Contabilidade &amp; Consultoria</span></span>
+    <a href="#inicio" class="logo" aria-label="Saldo Certo Contabilidade, início">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <span>Saldo Certo<small>contabilidade digital</small></span>
     </a>
     <nav aria-label="Navegação principal">
-      <ul>
+      <ul class="menu">
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#simulador">Simulador</a></li>
         <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#resultados">Resultados</a></li>
         <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
       </ul>
     </nav>
-    <div class="nav-cta">
-      <div class="nav-phone">
-        <span>Atendimento</span>
-        (11) 4210-3300
-      </div>
-      <a href="#contato" class="btn btn-primary">Abrir minha empresa</a>
+    <div class="nav-actions">
+      <a href="#contato" class="btn btn-ghost">Entrar</a>
+      <a href="#contato" class="btn btn-primary">Falar com um contador</a>
+      <details class="burger">
+        <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <ul>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="#contato">Falar com um contador</a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </header>
 
-<!-- ===== Hero ===== -->
-<section class="hero">
-  <div class="hero-bg">
-    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80" alt="Mesa de trabalho com calculadora, gráficos financeiros e relatórios contábeis" loading="eager">
-  </div>
-  <div class="hero-overlay"></div>
-  <div class="container">
-    <div class="hero-grid">
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
       <div>
-        <span class="eyebrow"><span class="dot"></span> Contabilidade digital desde 2010</span>
-        <h1>Sua contabilidade <em>em dia</em>, sua empresa livre para crescer.</h1>
-        <p class="lead">Cuidamos de toda a burocracia contábil, fiscal e trabalhista do seu negócio com tecnologia e um contador de verdade ao seu lado. Você ganha tempo, paga menos imposto dentro da lei e dorme tranquilo.</p>
+        <span class="pill"><b>Novo</b> Troca de contador sem custo e sem dor de cabeça</span>
+        <h1>Contabilidade em dia, <span class="mark">sem papelada</span> e sem susto.</h1>
+        <p class="lead">Contador dedicado, impostos calculados no prazo e tudo acompanhado pelo celular. Para MEI, Simples Nacional e Lucro Presumido.</p>
         <div class="hero-actions">
-          <a href="#contato" class="btn btn-primary">Falar com um contador</a>
-          <a href="#como-funciona" class="btn btn-ghost">Como funciona</a>
+          <a href="#planos" class="btn btn-primary">Ver planos e preços</a>
+          <a href="#simulador" class="btn btn-ghost">Simular meu imposto</a>
         </div>
-        <div class="hero-trust">
-          <div>
-            <div class="t-num">+1.200</div>
-            <div class="t-label">empresas atendidas</div>
+        <div class="proof">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,9</strong> no Google · 380 avaliações</span>
+          <span><strong>+1.200</strong> empresas atendidas</span>
+          <span>CRC-SP <strong>2SP-034.118</strong></span>
+        </div>
+      </div>
+
+      <div class="dash-wrap" aria-label="Exemplo do painel do cliente Saldo Certo">
+        <div class="float-note"><span class="wa-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.6-4.1c-.3-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></span> Guia do DAS enviada no seu WhatsApp</div>
+        <div class="dash">
+          <div class="dash-top">
+            <span>Painel da empresa</span>
+            <span class="chip">Julho · 2026</span>
           </div>
-          <div>
-            <div class="t-num">14<em> anos</em></div>
-            <div class="t-label">de mercado</div>
+          <div class="dash-kpi">
+            <div class="kpi"><small>Faturamento do mês</small><span class="num">R$ 13.850</span><em>▲ 12% sobre junho</em></div>
+            <div class="kpi dark"><small>Imposto do mês (DAS)</small><span class="num">R$ 831</span><em>Pago em dia</em></div>
           </div>
-          <div>
-            <div class="t-num">4,9<em>/5</em></div>
-            <div class="t-label">satisfação dos clientes</div>
+          <div class="bars" aria-hidden="true">
+            <div class="bar"><i style="height:44%"></i><span>fev</span></div>
+            <div class="bar"><i style="height:52%;animation-delay:.05s"></i><span>mar</span></div>
+            <div class="bar"><i style="height:48%;animation-delay:.1s"></i><span>abr</span></div>
+            <div class="bar"><i style="height:63%;animation-delay:.15s"></i><span>mai</span></div>
+            <div class="bar"><i style="height:70%;animation-delay:.2s"></i><span>jun</span></div>
+            <div class="bar"><i style="height:82%;animation-delay:.25s"></i><span>jul</span></div>
           </div>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="pic">
-          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=80" alt="Contador apresentando relatórios financeiros para cliente em reunião">
-        </div>
-        <div class="hero-badge">
-          <div class="ic">−32%</div>
-          <div>
-            <div class="bt">Economia em impostos</div>
-            <div class="bs">redução média com planejamento tributário*</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Clients strip ===== -->
-<div class="clients">
-  <div class="container row">
-    <span class="label">Atendemos empresas de todos os portes</span>
-    <div class="names">
-      <span>Comércio</span>
-      <span>Serviços</span>
-      <span>Indústria</span>
-      <span>Startups</span>
-      <span>Profissionais liberais</span>
-    </div>
-  </div>
-</div>
-
-<!-- ===== Services ===== -->
-<section id="servicos" class="services">
-  <div class="container">
-    <div class="sec-head">
-      <span class="kicker">Nossos serviços</span>
-      <h2>Tudo o que a sua empresa precisa em um só lugar</h2>
-      <p>Da abertura ao crescimento, cuidamos da contabilidade, dos impostos e da folha para você focar no que faz a empresa crescer.</p>
-    </div>
-    <div class="svc-grid">
-      <article class="svc-card">
-        <div class="ic" aria-hidden="true">🏢</div>
-        <h3>Abertura de Empresa</h3>
-        <p>Abrimos seu CNPJ de forma rápida e sem dor de cabeça, com o melhor enquadramento e regime tributário para o seu caso.</p>
-        <a href="#contato" class="more">Saiba mais</a>
-      </article>
-      <article class="svc-card">
-        <div class="ic" aria-hidden="true">📊</div>
-        <h3>Contabilidade Mensal</h3>
-        <p>Escrituração, balancetes e obrigações em dia, com relatórios claros e um contador disponível para tirar suas dúvidas.</p>
-        <a href="#contato" class="more">Saiba mais</a>
-      </article>
-      <article class="svc-card">
-        <div class="ic" aria-hidden="true">👥</div>
-        <h3>Departamento Pessoal</h3>
-        <p>Admissões, folha de pagamento, férias, rescisões e eSocial com total segurança trabalhista para o seu time.</p>
-        <a href="#contato" class="more">Saiba mais</a>
-      </article>
-      <article class="svc-card">
-        <div class="ic" aria-hidden="true">🧾</div>
-        <h3>Impostos &amp; Declarações</h3>
-        <p>Apuração de tributos, emissão de guias e Imposto de Renda de pessoas físicas e jurídicas, sempre no prazo.</p>
-        <a href="#contato" class="more">Saiba mais</a>
-      </article>
-      <article class="svc-card">
-        <div class="ic" aria-hidden="true">💡</div>
-        <h3>Planejamento Tributário</h3>
-        <p>Analisamos sua operação para reduzir a carga de impostos de forma legal e aumentar a lucratividade do negócio.</p>
-        <a href="#contato" class="more">Saiba mais</a>
-      </article>
-      <article class="svc-card" style="background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;border:none">
-        <div class="ic" style="background:rgba(255,255,255,.18)" aria-hidden="true">🔄</div>
-        <h3 style="color:#fff">Quer trocar de contador?</h3>
-        <p style="color:rgba(255,255,255,.85)">Cuidamos de toda a migração da sua empresa sem burocracia e sem custo extra. Você nem sente a transição.</p>
-        <a href="#contato" class="more" style="color:#fff">Quero migrar</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Stats ===== -->
-<section id="resultados" class="stats">
-  <div class="container inner">
-    <div class="sec-head">
-      <span class="kicker" style="color:#9DECC6">Resultados em números</span>
-      <h2>Empresas mais organizadas e mais lucrativas</h2>
-      <p>Indicadores que acompanhamos junto aos nossos clientes ao longo dos últimos anos.</p>
-    </div>
-    <div class="stat-grid">
-      <div class="stat">
-        <div class="num">+1.200</div>
-        <div class="lbl">empresas ativas na nossa carteira</div>
-      </div>
-      <div class="stat">
-        <div class="num">−32<span class="u">%</span></div>
-        <div class="lbl">de economia média em impostos com planejamento</div>
-      </div>
-      <div class="stat">
-        <div class="num">48<span class="u">h</span></div>
-        <div class="lbl">é o prazo médio para abrir o seu CNPJ</div>
-      </div>
-      <div class="stat">
-        <div class="num">98<span class="u">%</span></div>
-        <div class="lbl">dos clientes permanecem conosco ano após ano</div>
-      </div>
-    </div>
-    <p class="disclaimer">* Valores ilustrativos, baseados em médias de clientes da Saldo Certo. Resultados variam conforme o porte, o setor e o regime tributário de cada empresa.</p>
-  </div>
-</section>
-
-<!-- ===== Como funciona ===== -->
-<section id="como-funciona">
-  <div class="container">
-    <div class="sec-head center">
-      <span class="kicker">Como funciona</span>
-      <h2>Migrar para a Saldo Certo é simples</h2>
-      <p>Conduzimos cada etapa por você, de forma 100% digital, sem você precisar parar a operação da empresa.</p>
-    </div>
-    <div class="method-grid">
-      <div class="step">
-        <div class="n">01<span class="line"></span></div>
-        <h3>Diagnóstico</h3>
-        <p>Conversamos sobre a sua empresa, entendemos o momento atual e indicamos o melhor caminho contábil e tributário.</p>
-      </div>
-      <div class="step">
-        <div class="n">02<span class="line"></span></div>
-        <h3>Migração sem dor</h3>
-        <p>Cuidamos de toda a transferência de documentos e do contato com o contador anterior. Você não levanta um dedo.</p>
-      </div>
-      <div class="step">
-        <div class="n">03<span class="line"></span></div>
-        <h3>Rotina mensal</h3>
-        <p>Você envia os documentos pelo nosso portal e recebe guias, relatórios e a folha sempre dentro do prazo.</p>
-      </div>
-      <div class="step">
-        <div class="n">04<span class="line"></span></div>
-        <h3>Acompanhamento</h3>
-        <p>Um contador dedicado acompanha o seu negócio e orienta as melhores decisões para você economizar e crescer.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== About / testimonial ===== -->
-<section id="sobre" class="about">
-  <div class="container about-grid">
-    <div class="about-pic">
-      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="Equipe da Saldo Certo Contabilidade reunida em ambiente de trabalho">
-      <div class="float">
-        <div class="av">PR</div>
-        <div>
-          <div class="ft">Paula Ribeiro</div>
-          <div class="fs">Contadora responsável · CRC-SP 1SP-298.640</div>
+          <ul class="tasks">
+            <li class="task">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span>
+              <div><b>DAS · Simples Nacional</b><small>vencimento 20/07</small></div>
+              <span class="status ok">Pago</span>
+            </li>
+            <li class="task">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-2.5-5"/></svg></span>
+              <div><b>Folha de pagamento</b><small>3 colaboradores</small></div>
+              <span class="status ok">Enviada</span>
+            </li>
+            <li class="task">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+              <div><b>Pró-labore</b><small>vencimento 05/08</small></div>
+              <span class="status wait">Agendado</span>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
-    <div>
-      <span class="kicker">Quem somos</span>
-      <h2>Um contador de verdade, não só um sistema</h2>
-      <p style="font-size:18px;color:var(--slate)">Somos um escritório de contabilidade que une tecnologia e atendimento humano. Há 14 anos ajudamos empreendedores a abrir, organizar e fazer crescer suas empresas — com linguagem simples, prazos cumpridos e proximidade de verdade.</p>
-      <ul class="checks">
-        <li><span class="ck">✓</span> Um contador dedicado que conhece a sua empresa pelo nome</li>
-        <li><span class="ck">✓</span> Portal digital para enviar documentos e acompanhar tudo online</li>
-        <li><span class="ck">✓</span> Respostas claras, sem &ldquo;contabilês&rdquo; e sem letra miúda</li>
+  </section>
+
+  <div class="segments">
+    <div class="container">
+      <p>Especialistas em</p>
+      <ul>
+        <li>Prestadores de serviço</li>
+        <li>Comércio e e-commerce</li>
+        <li>Profissionais da saúde</li>
+        <li>Startups</li>
+        <li>MEI</li>
       </ul>
-      <blockquote>
-        <p>"Troquei de contador com receio da burocracia, mas a Saldo Certo cuidou de tudo. Hoje recebo meus relatórios em dia, pago menos imposto e finalmente entendo a saúde financeira da minha empresa."</p>
-        <div class="by">
-          <div class="av">MF</div>
-          <div>
-            <div class="bn">Marcos Faria</div>
-            <div class="br">Sócio, Faria Comércio de Materiais</div>
-          </div>
-        </div>
-      </blockquote>
     </div>
   </div>
-</section>
 
-<!-- ===== Contact / CTA ===== -->
-<section id="contato" class="contact">
-  <div class="container contact-grid">
-    <div>
-      <span class="kicker" style="color:#9DECC6">Vamos conversar</span>
-      <h2>Fale com um contador agora</h2>
-      <p class="lead">Conte sobre a sua empresa e receba uma proposta sem compromisso. Respondemos em até 1 dia útil.</p>
-      <div class="info">
-        <div class="item">
-          <div class="ic" aria-hidden="true">✆</div>
-          <div>
-            <div class="it">Telefone / WhatsApp</div>
-            <div class="iv">(11) 4210-3300</div>
-          </div>
+  <!-- PLANOS -->
+  <section class="section" id="planos">
+    <div class="container">
+      <div class="head">
+        <span class="eyebrow">Planos</span>
+        <h2>Preço fechado, sem taxa escondida.</h2>
+        <p>Escolha pelo porte da sua empresa. Você pode mudar de plano quando o negócio crescer.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>MEI</h3>
+          <p class="for">Para quem fatura até R$ 81 mil por ano.</p>
+          <div class="price"><small>R$</small><strong>89</strong><small>/mês</small></div>
+          <p class="from">cobrança mensal, sem fidelidade</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Guia do DAS todo mês no WhatsApp</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Declaração anual (DASN-SIMEI)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ajuda para emitir notas fiscais</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Alerta quando chegar perto do limite</li>
+          </ul>
+          <a href="#contato" class="btn btn-ghost">Quero o plano MEI</a>
+        </article>
+        <article class="plan featured">
+          <span class="tag">Mais escolhido</span>
+          <h3>Simples Nacional</h3>
+          <p class="for">Para empresas de serviço e comércio.</p>
+          <div class="price"><small>a partir de R$</small><strong>349</strong><small>/mês</small></div>
+          <p class="from">abertura da empresa inclusa no plano anual</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Contabilidade e balanço completos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Apuração e guias de impostos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Folha de pagamento até 3 funcionários</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pró-labore e distribuição de lucros</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Contador dedicado no WhatsApp</li>
+          </ul>
+          <a href="#contato" class="btn btn-lime">Começar agora</a>
+        </article>
+        <article class="plan">
+          <h3>Lucro Presumido</h3>
+          <p class="for">Para quem já passou do Simples.</p>
+          <div class="price"><small>a partir de R$</small><strong>790</strong><small>/mês</small></div>
+          <p class="from">valor conforme volume de notas e equipe</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tudo do plano Simples Nacional</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>PIS, COFINS, IRPJ e CSLL apurados</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Planejamento tributário trimestral</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reunião mensal de resultados</li>
+          </ul>
+          <a href="#contato" class="btn btn-ghost">Pedir proposta</a>
+        </article>
+      </div>
+      <p class="plans-note">Valores ilustrativos deste site modelo. Planos para empresas com mais funcionários sob consulta.</p>
+    </div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section class="section sim" id="simulador">
+    <div class="container sim-grid">
+      <div class="head">
+        <span class="eyebrow">Simulador</span>
+        <h2>Quanto você pagaria de imposto no Simples?</h2>
+        <p>Arraste para informar o faturamento médio do mês. A conta usa as faixas do Anexo III (prestação de serviços).</p>
+        <ul class="sim-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Veja a alíquota efetiva, não só a nominal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Descubra em que faixa a sua empresa está</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nosso contador revisa o cálculo com o Fator R</li>
+        </ul>
+      </div>
+      <div class="sim-card">
+        <label for="fat">Faturamento médio por mês <output id="fatOut" for="fat">R$ 20.000</output></label>
+        <input class="range" id="fat" type="range" min="5000" max="450000" step="1000" value="20000">
+        <div class="range-scale"><span>R$ 5 mil</span><span>R$ 450 mil</span></div>
+        <div class="sim-out" aria-live="polite">
+          <div><small>Faturamento em 12 meses</small><strong id="rbt">R$ 240.000</strong></div>
+          <div><small>Faixa do Simples</small><strong id="faixa">2ª faixa</strong></div>
+          <div><small>Alíquota efetiva</small><strong id="aliq">7,30%</strong></div>
+          <div><small>Alíquota nominal</small><strong id="nominal">11,20%</strong></div>
+          <div class="total"><small>Imposto estimado por mês</small><strong id="das">R$ 1.460</strong></div>
         </div>
-        <div class="item">
-          <div class="ic" aria-hidden="true">✉</div>
-          <div>
-            <div class="it">E-mail</div>
-            <div class="iv">contato@saldocerto.com.br</div>
-          </div>
-        </div>
-        <div class="item">
-          <div class="ic" aria-hidden="true">⌖</div>
-          <div>
-            <div class="it">Escritório</div>
-            <div class="iv">Av. Brigadeiro Faria Lima, 1234 — 8º andar · Pinheiros, São Paulo / SP</div>
-          </div>
-        </div>
-        <div class="item">
-          <div class="ic" aria-hidden="true">◔</div>
-          <div>
-            <div class="it">Atendimento</div>
-            <div class="iv">Seg. a Sex., das 9h às 18h</div>
-          </div>
-        </div>
+        <p class="sim-alert" id="simAlert">Acima de R$ 4,8 milhões por ano a empresa sai do Simples. Fale com a gente sobre o Lucro Presumido.</p>
+        <p class="sim-foot">Estimativa ilustrativa. O valor real depende da atividade, do Fator R e do histórico da empresa.</p>
       </div>
     </div>
-    <form class="form-card" aria-label="Formulário de contato">
-      <h3>Solicite sua proposta</h3>
-      <p class="fsub">Preencha os dados abaixo e nossa equipe entra em contato.</p>
-      <div class="field">
-        <label for="nome">Nome completo</label>
-        <input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name">
-      </div>
-      <div class="field">
-        <label for="empresa">Empresa</label>
-        <input id="empresa" name="empresa" type="text" placeholder="Nome da empresa (ou “ainda vou abrir”)" autocomplete="organization">
-      </div>
-      <div class="field">
-        <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" placeholder="voce@email.com.br" autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="regime">Regime tributário</label>
-        <select id="regime" name="regime">
-          <option>Ainda vou abrir a empresa</option>
-          <option>MEI</option>
-          <option>Simples Nacional</option>
-          <option>Lucro Presumido</option>
-          <option>Lucro Real</option>
-          <option>Não sei informar</option>
-        </select>
-      </div>
-      <button type="submit" class="btn btn-primary">Quero falar com um contador</button>
-      <p class="priv">Seus dados estão seguros e em conformidade com a LGPD.</p>
-    </form>
-  </div>
-</section>
+  </section>
 
-<!-- ===== Footer ===== -->
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="head">
+        <span class="eyebrow">Serviços</span>
+        <h2>Da abertura do CNPJ ao balanço do ano.</h2>
+      </div>
+      <div class="services">
+        <div class="service"><span class="n">01</span><div><h3>Abertura de empresa</h3><p>CNPJ, inscrições e alvará com o regime tributário certo desde o primeiro dia.</p></div></div>
+        <div class="service"><span class="n">02</span><div><h3>Contabilidade mensal</h3><p>Escrituração, balancetes e relatórios claros para você entender o resultado.</p></div></div>
+        <div class="service"><span class="n">03</span><div><h3>Departamento pessoal</h3><p>Admissões, férias, rescisões, folha e eSocial sem erro e sem multa.</p></div></div>
+        <div class="service"><span class="n">04</span><div><h3>Impostos e declarações</h3><p>Guias no prazo, declarações acessórias e Imposto de Renda dos sócios.</p></div></div>
+        <div class="service"><span class="n">05</span><div><h3>Planejamento tributário</h3><p>Revisão do enquadramento para pagar o menor imposto dentro da lei.</p></div></div>
+        <div class="service"><span class="n">06</span><div><h3>Troca de contador</h3><p>Buscamos documentos e saldos com o escritório anterior, sem custo extra.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section steps-wrap" id="como-funciona">
+    <div class="container">
+      <div class="head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Trocar de contador leva menos de uma semana.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step"><h3>Conversa rápida</h3><p>Entendemos a sua empresa e indicamos o plano e o regime ideais.</p><span class="time">20 minutos, por vídeo ou WhatsApp</span></li>
+        <li class="step"><h3>A gente cuida da troca</h3><p>Pedimos ao contador anterior tudo o que é preciso. Você não precisa ligar para ninguém.</p><span class="time">de 3 a 5 dias úteis</span></li>
+        <li class="step"><h3>Painel no ar</h3><p>Você recebe o acesso ao painel e conhece o contador que vai cuidar da sua empresa.</p><span class="time">em até 7 dias</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section" id="sobre">
+    <div class="container about">
+      <div class="about-media">
+        <img class="tall" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80" alt="Paula Ribeiro, contadora responsável da Saldo Certo" loading="lazy" decoding="async">
+        <div class="side">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="Contadora em reunião com cliente no escritório" loading="lazy" decoding="async">
+          <div class="crc"><small>Responsável técnica</small><strong>CRC-SP 1SP-298.640</strong></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Quem somos</span>
+        <h2>Um contador de verdade, não só um sistema.</h2>
+        <p>A Saldo Certo nasceu em 2010 para tirar a burocracia do caminho de quem empreende. A tecnologia faz o trabalho repetitivo; o nosso time cuida do que exige olho humano.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>Um contador dedicado que conhece a sua empresa pelo nome</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>Respostas no WhatsApp no mesmo dia útil</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>Relatórios em português claro, sem "contabilês"</li>
+        </ul>
+        <div class="sign"><b>Paula Ribeiro</b><span>Sócia e contadora responsável</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="section" id="depoimentos" style="padding-top:0">
+    <div class="container">
+      <div class="head">
+        <span class="eyebrow">Depoimentos</span>
+        <h2>Quem trocou não volta para a papelada.</h2>
+      </div>
+      <div class="reviews">
+        <figure class="review">
+          <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+          <blockquote>"Troquei de contador com receio da burocracia e não precisei fazer nada. Hoje recebo as guias no WhatsApp e pago tudo em dia."</blockquote>
+          <figcaption class="who"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=70" alt="" loading="lazy"><div><b>Marcos Faria</b><span>Faria Comércio de Materiais</span></div></figcaption>
+        </figure>
+        <figure class="review">
+          <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+          <blockquote>"Abriram minha empresa em poucos dias e me explicaram o Fator R. Passei a pagar bem menos imposto como psicóloga."</blockquote>
+          <figcaption class="who"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=120&h=120&q=70" alt="" loading="lazy"><div><b>Renata Lins</b><span>Psicóloga · Simples Nacional</span></div></figcaption>
+        </figure>
+        <figure class="review">
+          <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+          <blockquote>"O painel mostra tudo o que está pendente. Quando tenho dúvida, a Paula responde no mesmo dia. É outro nível de atendimento."</blockquote>
+          <figcaption class="who"><img src="https://images.unsplash.com/photo-1611095973763-414019e72400?auto=format&fit=crop&w=120&h=120&q=70" alt="" loading="lazy"><div><b>Diego Arantes</b><span>Fundador · Arantes Digital</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section steps-wrap" id="duvidas">
+    <div class="container faq-grid">
+      <div class="head">
+        <span class="eyebrow">Dúvidas</span>
+        <h2>Perguntas frequentes</h2>
+        <p>Não achou a sua? Chame no WhatsApp: um contador responde no mesmo dia útil.</p>
+      </div>
+      <div class="faq">
+        <details open><summary>Quanto custa trocar de contador?</summary><p>Nada. A transição está inclusa em todos os planos: buscamos documentos, saldos e senhas com o escritório anterior.</p></details>
+        <details><summary>Preciso ir até o escritório?</summary><p>Não. Tudo é feito online, com reuniões por vídeo quando necessário. Se preferir, você pode nos visitar na Faria Lima.</p></details>
+        <details><summary>Em quanto tempo abro a minha empresa?</summary><p>Na maioria dos casos o CNPJ sai em até 5 dias úteis. Prazos de alvará variam conforme a prefeitura.</p></details>
+        <details><summary>Sou MEI e passei do limite. E agora?</summary><p>Fazemos o desenquadramento e a migração para o Simples Nacional, calculando o imposto da forma mais vantajosa.</p></details>
+        <details><summary>Atendem empresas de outras cidades?</summary><p>Sim. Atendemos empresas de todo o Brasil, com o mesmo contador dedicado e o mesmo painel.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section contact" id="contato">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow" style="color:var(--lime)">Vamos conversar</span>
+        <h2 style="margin-top:14px">Fale com um contador hoje.</h2>
+        <p class="lead">Conte o momento da sua empresa e receba uma proposta sem compromisso em até um dia útil.</p>
+        <ul class="info">
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Telefone e WhatsApp</small>(11) 4210-3300</div></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>E-mail</small>contato@saldocerto.com.br</div></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Escritório</small>Av. Brigadeiro Faria Lima, 1234, 8º andar · São Paulo/SP</div></li>
+        </ul>
+      </div>
+      <form class="form" id="leadForm" novalidate>
+        <h3>Receba sua proposta</h3>
+        <p>Leva menos de um minuto.</p>
+        <div class="fields">
+          <div class="field"><label for="nome">Nome</label><input id="nome" autocomplete="name" placeholder="Seu nome" required></div>
+          <div class="field"><label for="whats">WhatsApp</label><input id="whats" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
+          <div class="field full"><label for="tipo">Situação da empresa</label>
+            <select id="tipo"><option>Ainda vou abrir</option><option>Sou MEI</option><option>Simples Nacional</option><option>Lucro Presumido</option></select>
+          </div>
+          <div class="field full"><label for="msg">Mensagem (opcional)</label><textarea id="msg" placeholder="Ex.: tenho 2 funcionários e quero trocar de contador"></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Quero minha proposta</button>
+        <p class="form-ok" id="formOk" role="status">Tudo certo! Este é um site modelo: no site real, a sua mensagem chegaria direto ao WhatsApp do escritório.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
 <footer>
   <div class="container">
-    <div class="foot-grid">
+    <div class="foot">
       <div>
-        <a href="#" class="logo">
-          <span class="mark">✓</span>
-          <span>Saldo Certo<span class="sub">Contabilidade &amp; Consultoria</span></span>
-        </a>
-        <p class="foot-about">Contabilidade digital com atendimento humano para abrir, organizar e fazer a sua empresa crescer. Há 14 anos ao lado de quem empreende.</p>
+        <a href="#inicio" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Saldo Certo<small>contabilidade digital</small></span></a>
+        <p>Contabilidade online com contador dedicado para quem empreende em qualquer lugar do Brasil.</p>
       </div>
-      <div>
-        <h4>Serviços</h4>
-        <ul>
-          <li><a href="#servicos">Abertura de Empresa</a></li>
-          <li><a href="#servicos">Contabilidade Mensal</a></li>
-          <li><a href="#servicos">Departamento Pessoal</a></li>
-          <li><a href="#servicos">Planejamento Tributário</a></li>
-          <li><a href="#servicos">Imposto de Renda</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Empresa</h4>
-        <ul>
-          <li><a href="#sobre">Sobre nós</a></li>
-          <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#resultados">Resultados</a></li>
-          <li><a href="#contato">Trocar de contador</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <ul>
-          <li><a href="tel:+551142103300">(11) 4210-3300</a></li>
-          <li><a href="mailto:contato@saldocerto.com.br">contato@saldocerto.com.br</a></li>
-          <li><a href="#contato">Av. Faria Lima, 1234 — SP</a></li>
-        </ul>
-      </div>
+      <div><h4>Planos</h4><ul><li><a href="#planos">MEI</a></li><li><a href="#planos">Simples Nacional</a></li><li><a href="#planos">Lucro Presumido</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#sobre">Quem somos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li>(11) 4210-3300</li><li>contato@saldocerto.com.br</li><li>Seg. a sex., das 9h às 18h</li></ul></div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Saldo Certo Contabilidade Ltda. · CNPJ 09.876.543/0001-21 · CRC-SP 2SP-034.118 · Todos os direitos reservados.</span>
-      <div class="socials">
-        <a href="#" aria-label="LinkedIn">in</a>
-        <a href="#" aria-label="Instagram">ig</a>
-        <a href="#" aria-label="YouTube">yt</a>
-      </div>
+      <span>© 2026 Saldo Certo Contabilidade Ltda. · CNPJ 09.876.543/0001-21 · CRC-SP 2SP-034.118</span>
+      <span>Política de privacidade · Termos de uso</span>
     </div>
   </div>
 </footer>
 
-<!-- ===== WhatsApp float ===== -->
-<a class="wa" href="https://wa.me/551142103300?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20um%20contador%20da%20Saldo%20Certo." aria-label="Fale com a Saldo Certo pelo WhatsApp" target="_blank" rel="noopener">
-  <span class="waic" aria-hidden="true">✆</span>
-  Fale no WhatsApp
+<a class="wa-float" href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20contabilidade%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.6-4.1c-.3-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
 
+<script>
+  // Simulador do Simples Nacional — Anexo III (faixa, alíquota nominal, parcela a deduzir)
+  (function () {
+    var faixas = [
+      [180000, 0.06, 0],
+      [360000, 0.112, 9360],
+      [720000, 0.135, 17640],
+      [1800000, 0.16, 35640],
+      [3600000, 0.21, 125640],
+      [4800000, 0.33, 648000]
+    ];
+    var brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    var pct = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var input = document.getElementById('fat');
+    var $ = function (id) { return document.getElementById(id); };
+
+    function update() {
+      var mensal = Number(input.value);
+      var rbt12 = mensal * 12;
+      $('fatOut').textContent = brl.format(mensal);
+      $('rbt').textContent = brl.format(rbt12);
+      var acima = rbt12 > 4800000;
+      $('simAlert').classList.toggle('show', acima);
+      if (acima) {
+        ['faixa', 'aliq', 'nominal', 'das'].forEach(function (id) { $(id).textContent = '—'; });
+        return;
+      }
+      var i = faixas.findIndex(function (f) { return rbt12 <= f[0]; });
+      var f = faixas[i];
+      var efetiva = (rbt12 * f[1] - f[2]) / rbt12;
+      $('faixa').textContent = (i + 1) + 'ª faixa';
+      $('nominal').textContent = pct.format(f[1]);
+      $('aliq').textContent = pct.format(efetiva);
+      $('das').textContent = brl.format(mensal * efetiva);
+    }
+    input.addEventListener('input', update);
+    update();
+  })();
+
+  // Formulário demonstrativo: não envia dados, só mostra a confirmação
+  document.getElementById('leadForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    document.getElementById('formOk').classList.add('show');
+  });
+
+  // Fecha o menu mobile ao escolher um link
+  document.querySelectorAll('.burger a').forEach(function (link) {
+    link.addEventListener('click', function () { link.closest('details').removeAttribute('open'); });
+  });
+</script>
+<script src="/demos/demo-kit.js" data-segment="contabilidade" defer></script>
 </body>
 </html>
