@@ -70,6 +70,7 @@
     box-shadow:0 6px 14px rgba(14,154,161,.3);
   }
   .logo span{color:var(--teal)}
+  .logo .logo-mark{color:#fff}
   .nav-links{display:flex;gap:32px;list-style:none}
   .nav-links a{font-weight:600;font-size:15px;color:var(--ink);transition:color .15s}
   .nav-links a:hover{color:var(--teal)}
@@ -226,6 +227,11 @@
     .hero h1{font-size:38px}
   }
   @media(max-width:600px){
+    .nav{height:66px;gap:10px}
+    .logo{font-size:18px;gap:8px;white-space:nowrap}
+    .logo-mark{width:34px;height:34px;font-size:18px}
+    .nav-cta .btn{padding:10px 18px;font-size:14px;white-space:nowrap}
+    .hide-sm{display:none}
     .grid-cards,.steps-grid,.team-grid,.foot-grid{grid-template-columns:1fr}
     .section{padding:60px 0}
     .cta-band{padding:38px 24px}
@@ -251,7 +257,7 @@
     </nav>
     <div class="nav-cta">
       <div class="nav-phone">(19) 3242-7800<small>Seg a Sex, 7h às 19h</small></div>
-      <a href="#contato" class="btn btn-primary">Agendar consulta</a>
+      <a href="#contato" class="btn btn-primary">Agendar<span class="hide-sm"> consulta</span></a>
     </div>
   </div>
 </header>
