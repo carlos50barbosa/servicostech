@@ -819,7 +819,7 @@ function renderLayout({ title, description, canonicalPath, image, content, heade
 }
 
 // Versão dos prints do portfólio (assets/portfolio): troque ao gerar imagens novas.
-const PORTFOLIO_ASSET_VERSION = "20261224b";
+const PORTFOLIO_ASSET_VERSION = "20261224c";
 
 const PORTFOLIO_FILTERS = [
   { id: "all", label: "Todos" },
@@ -971,7 +971,7 @@ function renderPortfolioIndexPage() {
             </div>
             <div class="pd-cta-actions">
               <a class="btn btn-white" href="${whatsappUrl}" target="_blank" rel="noopener">Falar no WhatsApp</a>
-              <a class="pd-cta-link" href="/#oferta">Ver planos e preços</a>
+              <a class="pd-cta-link" href="/#oferta">Conhecer os planos</a>
             </div>
           </div>
         </section>
@@ -1065,7 +1065,7 @@ function renderProjectPage(project) {
               ${renderPortfolioChecks(project.idealFor)}
               <h3>Incluso no seu site</h3>
               ${renderPortfolioChecks(PORTFOLIO_INCLUDED)}
-              <a class="pd-aside-link" href="/#oferta">Ver planos e preços</a>
+              <a class="pd-aside-link" href="/#oferta">Conhecer os planos</a>
             </aside>
           </div>
         </section>

@@ -18,7 +18,7 @@ const projects = [
     subtitle:
       "Visual sóbrio, áreas de atuação bem explicadas e um caminho direto para o cliente agendar a consulta.",
     description: "Site institucional sóbrio, com áreas de atuação, autoridade e captação por WhatsApp.",
-    features: ["Áreas de atuação", "História do escritório", "Formulário de consulta", "WhatsApp"],
+    features: ["Áreas de atuação", "Página para cada área", "História do escritório", "Formulário de consulta", "Política de privacidade"],
     presentation: {
       title: "Autoridade antes do primeiro contato",
       text:
@@ -58,7 +58,7 @@ const projects = [
     subtitle:
       "Agendamento na primeira tela, tratamentos explicados sem jargão e um comparador de antes e depois que prende a atenção.",
     description: "Agendamento em dois cliques, tratamentos em abas e comparador de antes e depois.",
-    features: ["Agendamento rápido", "Tratamentos em abas", "Antes e depois", "Convênios e parcelamento"],
+    features: ["Agendamento rápido", "Tratamentos em abas", "Página de tratamentos", "Antes e depois", "Mapa de localização"],
     presentation: {
       title: "Menos medo, mais agendamentos",
       text:
@@ -98,7 +98,7 @@ const projects = [
     subtitle:
       "Fotos que dão fome, cardápio fácil de consultar no celular e reserva de mesa sem precisar ligar.",
     description: "Site com cardápio, ambiente, reservas e pedidos concentrados em um só lugar.",
-    features: ["Cardápio com fotos", "Reserva de mesa", "Galeria do ambiente", "Horários e mapa"],
+    features: ["Cardápio com fotos", "Cardápio completo", "Reserva de mesa", "Galeria do ambiente", "Horários e mapa"],
     presentation: {
       title: "O clima da casa antes da primeira visita",
       text:
@@ -138,7 +138,7 @@ const projects = [
     subtitle:
       "Planos com preço, simulador de imposto e um passo a passo da troca de contador que tira as objeções do caminho.",
     description: "Planos com preço, simulador de impostos do Simples Nacional e dúvidas frequentes.",
-    features: ["Planos com preço", "Simulador do Simples", "Troca de contador", "Dúvidas frequentes"],
+    features: ["Planos com preço", "Simulador do Simples", "Página de serviços", "Troca de contador", "Dúvidas frequentes"],
     presentation: {
       title: "Um escritório contábil com cara de produto digital",
       text:
@@ -178,7 +178,7 @@ const projects = [
     subtitle:
       "Uma página elegante para apresentar tratamentos, mostrar o espaço e receber agendamentos de avaliação.",
     description: "Landing page elegante com tratamentos, resultados e agendamento de avaliação.",
-    features: ["Tratamentos", "Depoimentos", "Avaliação gratuita", "Agendamento pelo WhatsApp"],
+    features: ["Tratamentos", "Página de cada protocolo", "Depoimentos", "Avaliação gratuita", "Agendamento pelo WhatsApp"],
     presentation: {
       title: "Delicadeza que vende",
       text:
@@ -218,7 +218,7 @@ const projects = [
     subtitle:
       "Visual com atitude, serviços com preço, galeria de cortes e agendamento rápido com o barbeiro preferido.",
     description: "Landing page com atitude: serviços, preços, galeria e agendamento rápido.",
-    features: ["Serviços com preço", "Galeria de cortes", "Escolha do barbeiro", "Agendamento rápido"],
+    features: ["Serviços com preço", "Clube de assinatura", "Galeria de cortes", "Escolha do barbeiro", "Agendamento rápido"],
     presentation: {
       title: "Personalidade de barbearia de bairro, presença de marca grande",
       text:
@@ -258,7 +258,7 @@ const projects = [
     subtitle:
       "Especialidades, corpo clínico, convênios e agendamento em poucos passos, com visual limpo e acolhedor.",
     description: "Site institucional com especialidades, equipe e agendamento direto pelo WhatsApp.",
-    features: ["Especialidades", "Corpo clínico", "Convênios", "Agendamento em 3 passos"],
+    features: ["Especialidades", "Página por especialidade", "Corpo clínico", "Convênios", "Mapa de localização"],
     presentation: {
       title: "Uma clínica organizada também na internet",
       text:
@@ -298,7 +298,7 @@ const projects = [
     subtitle:
       "Serviços, resultados em números e uma metodologia clara para gerar reuniões comerciais qualificadas.",
     description: "Site corporativo orientado a resultado, com serviços, metodologia e prova social.",
-    features: ["Serviços", "Resultados em números", "Metodologia", "Agendamento de reunião"],
+    features: ["Serviços", "Página de serviços", "Resultados em números", "Metodologia", "Agendamento de reunião"],
     presentation: {
       title: "Conhecimento transformado em reuniões",
       text:

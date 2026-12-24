@@ -9,252 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --blue:#1D4ED8;
-    --blue-deep:#0B3D91;
-    --slate:#475569;
-    --slate-dark:#1E293B;
-    --bg-light:#F1F5F9;
-    --green:#10B981;
-    --white:#fff;
-    --border:#E2E8F0;
-    --shadow:0 10px 30px rgba(15,23,42,.08);
-    --shadow-lg:0 24px 60px rgba(11,61,145,.16);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    color:var(--slate-dark);
-    background:var(--white);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{text-decoration:none;color:inherit}
-  img{display:block;max-width:100%}
-  .container{max-width:1200px;margin:0 auto;padding:0 24px}
-
-  /* ---------- Header ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    background:rgba(255,255,255,.92);
-    backdrop-filter:saturate(180%) blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--slate-dark)}
-  .logo .mark{
-    width:38px;height:38px;border-radius:10px;
-    background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);
-    display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:19px;font-weight:800;
-    box-shadow:0 6px 16px rgba(29,78,216,.35);
-  }
-  .logo .sub{font-weight:500;font-size:12px;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;display:block;margin-top:-4px}
-  nav ul{display:flex;gap:34px;list-style:none}
-  nav ul a{font-size:15px;font-weight:500;color:var(--slate);transition:color .2s}
-  nav ul a:hover{color:var(--blue)}
-  .nav-cta{display:flex;align-items:center;gap:18px}
-  .nav-phone{font-size:14px;font-weight:600;color:var(--slate-dark)}
-  .nav-phone span{display:block;font-size:11px;font-weight:500;color:var(--slate);text-transform:uppercase;letter-spacing:.04em}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    font-weight:600;font-size:15px;border-radius:9px;padding:13px 24px;
-    cursor:pointer;border:none;transition:transform .15s,box-shadow .2s,background .2s;
-  }
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(29,78,216,.28)}
-  .btn-primary:hover{background:var(--blue-deep);transform:translateY(-2px)}
-  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
-  .btn-ghost:hover{background:rgba(255,255,255,.22)}
-  .btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
-  .btn-outline:hover{background:var(--bg-light)}
-
-  /* ---------- Hero ---------- */
-  .hero{position:relative;padding:150px 0 96px;overflow:hidden;color:#fff}
-  .hero-bg{position:absolute;inset:0;z-index:-2;background:#0B3D91}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.32}
-  .hero-overlay{
-    position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(115deg,rgba(11,61,145,.96) 0%,rgba(29,78,216,.86) 48%,rgba(11,61,145,.62) 100%);
-  }
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .hero .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
-    padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:.03em;margin-bottom:24px;
-  }
-  .hero .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.25)}
-  .hero h1{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin-bottom:22px}
-  .hero h1 em{font-style:normal;color:#A5C8FF}
-  .hero p.lead{font-size:19px;color:rgba(255,255,255,.88);max-width:520px;margin-bottom:34px}
-  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-  .hero-trust{display:flex;gap:30px;margin-top:42px;padding-top:30px;border-top:1px solid rgba(255,255,255,.18)}
-  .hero-trust .t-num{font-size:28px;font-weight:800;letter-spacing:-.02em}
-  .hero-trust .t-num em{font-style:normal;color:var(--green)}
-  .hero-trust .t-label{font-size:13px;color:rgba(255,255,255,.78)}
-  .hero-card{
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
-    border-radius:18px;padding:8px;box-shadow:var(--shadow-lg);backdrop-filter:blur(4px);
-  }
-  .hero-card .pic{border-radius:13px;overflow:hidden;background:#0B3D91;height:340px}
-  .hero-card .pic img{width:100%;height:100%;object-fit:cover}
-  .hero-badge{
-    display:flex;align-items:center;gap:14px;background:#fff;color:var(--slate-dark);
-    margin:-44px 18px 8px;position:relative;border-radius:12px;padding:15px 18px;box-shadow:var(--shadow);
-  }
-  .hero-badge .ic{width:42px;height:42px;border-radius:10px;background:rgba(16,185,129,.12);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
-  .hero-badge .bt{font-size:14px;font-weight:700}
-  .hero-badge .bs{font-size:12px;color:var(--slate)}
-
-  /* ---------- Logos strip ---------- */
-  .clients{background:var(--white);border-bottom:1px solid var(--border);padding:30px 0}
-  .clients .row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .clients .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:600;white-space:nowrap}
-  .clients .names{display:flex;gap:42px;flex-wrap:wrap;flex:1;justify-content:flex-end}
-  .clients .names span{font-size:18px;font-weight:700;color:#94A3B8;letter-spacing:-.01em}
-
-  /* ---------- Section base ---------- */
-  section{padding:92px 0}
-  .sec-head{max-width:640px;margin-bottom:54px}
-  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-  .kicker{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--blue);margin-bottom:14px}
-  h2{font-size:38px;line-height:1.15;font-weight:800;letter-spacing:-.025em;color:var(--slate-dark);margin-bottom:16px}
-  .sec-head p{font-size:18px;color:var(--slate)}
-
-  /* ---------- Services ---------- */
-  .services{background:var(--bg-light)}
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .svc-card{
-    background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;
-    transition:transform .2s,box-shadow .2s,border-color .2s;
-  }
-  .svc-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#C7D7FB}
-  .svc-card .ic{
-    width:54px;height:54px;border-radius:13px;
-    background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);
-    display:flex;align-items:center;justify-content:center;margin-bottom:22px;
-    color:#fff;font-size:26px;
-  }
-  .svc-card h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
-  .svc-card p{font-size:15px;color:var(--slate);margin-bottom:18px}
-  .svc-card a.more{font-size:14px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
-  .svc-card a.more:after{content:"\2192";transition:transform .2s}
-  .svc-card:hover a.more:after{transform:translateX(4px)}
-
-  /* ---------- Stats ---------- */
-  .stats{background:var(--blue-deep);color:#fff;position:relative;overflow:hidden}
-  .stats:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% -10%,rgba(29,78,216,.55),transparent 55%)}
-  .stats .inner{position:relative}
-  .stats .sec-head h2{color:#fff}
-  .stats .sec-head p{color:rgba(255,255,255,.82)}
-  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
-  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:30px 28px}
-  .stat .num{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff;display:flex;align-items:baseline;gap:4px}
-  .stat .num .u{font-size:24px;color:var(--green)}
-  .stat .lbl{margin-top:12px;font-size:15px;color:rgba(255,255,255,.85);font-weight:500}
-  .stats .disclaimer{margin-top:30px;font-size:13px;color:rgba(255,255,255,.6)}
-
-  /* ---------- Methodology ---------- */
-  .method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-  .step{position:relative;background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px 26px;box-shadow:var(--shadow)}
-  .step .n{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.05em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-  .step .n .line{flex:1;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
-  .step h3{font-size:19px;font-weight:700;margin-bottom:9px}
-  .step p{font-size:15px;color:var(--slate)}
-
-  /* ---------- About / testimonial ---------- */
-  .about{background:var(--bg-light)}
-  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
-  .about-pic{border-radius:18px;overflow:hidden;background:#0B3D91;height:440px;box-shadow:var(--shadow-lg);position:relative}
-  .about-pic img{width:100%;height:100%;object-fit:cover}
-  .about-pic .float{
-    position:absolute;left:24px;bottom:24px;right:24px;background:#fff;border-radius:13px;padding:18px 20px;
-    box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;
-  }
-  .about-pic .float .av{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-  .about-pic .float .ft{font-size:14px;font-weight:700;line-height:1.3}
-  .about-pic .float .fs{font-size:12px;color:var(--slate)}
-  .about ul.checks{list-style:none;margin:24px 0 30px;display:grid;gap:14px}
-  .about ul.checks li{display:flex;gap:12px;font-size:16px;color:var(--slate-dark)}
-  .about ul.checks li .ck{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:rgba(16,185,129,.14);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
-  blockquote{
-    background:#fff;border:1px solid var(--border);border-left:4px solid var(--blue);
-    border-radius:12px;padding:24px 26px;margin-top:30px;box-shadow:var(--shadow);
-  }
-  blockquote p{font-size:16px;color:var(--slate-dark);font-style:italic;margin-bottom:16px}
-  blockquote .by{display:flex;align-items:center;gap:12px}
-  blockquote .by .av{width:42px;height:42px;border-radius:50%;background:var(--slate);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-  blockquote .by .bn{font-size:14px;font-weight:700}
-  blockquote .by .br{font-size:13px;color:var(--slate)}
-
-  /* ---------- CTA / Contact ---------- */
-  .contact{background:linear-gradient(120deg,var(--blue-deep),var(--blue));color:#fff}
-  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-  .contact h2{color:#fff;font-size:40px}
-  .contact p.lead{font-size:18px;color:rgba(255,255,255,.88);margin-bottom:28px;max-width:480px}
-  .contact .info{display:grid;gap:16px}
-  .contact .info .item{display:flex;gap:14px;align-items:flex-start;font-size:16px}
-  .contact .info .item .ic{width:40px;height:40px;flex-shrink:0;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:18px}
-  .contact .info .item .it{font-size:13px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.04em}
-  .contact .info .item .iv{font-weight:600}
-  .form-card{background:#fff;color:var(--slate-dark);border-radius:18px;padding:34px;box-shadow:var(--shadow-lg)}
-  .form-card h3{font-size:22px;font-weight:800;margin-bottom:6px}
-  .form-card .fsub{font-size:14px;color:var(--slate);margin-bottom:22px}
-  .field{margin-bottom:16px}
-  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--slate-dark)}
-  .field input,.field select,.field textarea{
-    width:100%;border:1px solid var(--border);border-radius:9px;padding:12px 14px;font-size:15px;font-family:inherit;
-    background:#F8FAFC;color:var(--slate-dark);transition:border-color .2s,background .2s;
-  }
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff}
-  .form-card .btn-primary{width:100%;margin-top:6px;padding:15px}
-  .form-card .priv{font-size:12px;color:var(--slate);text-align:center;margin-top:14px}
-
-  /* ---------- Footer ---------- */
-  footer{background:var(--slate-dark);color:rgba(255,255,255,.72);padding:64px 0 28px}
-  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:46px}
-  footer .logo{color:#fff}
-  footer .logo .sub{color:rgba(255,255,255,.55)}
-  .foot-about{font-size:14px;color:rgba(255,255,255,.6);margin-top:18px;max-width:300px}
-  footer h4{color:#fff;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:18px}
-  footer ul{list-style:none;display:grid;gap:11px}
-  footer ul a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
-  footer ul a:hover{color:#fff}
-  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:rgba(255,255,255,.5)}
-  .foot-bottom .socials{display:flex;gap:12px}
-  .foot-bottom .socials a{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;transition:background .2s}
-  .foot-bottom .socials a:hover{background:var(--blue)}
-
-  /* ---------- WhatsApp float ---------- */
-  .wa{
-    position:fixed;right:26px;bottom:26px;z-index:200;
-    display:flex;align-items:center;gap:12px;background:#25D366;color:#fff;
-    padding:14px 20px 14px 16px;border-radius:50px;font-weight:700;font-size:15px;
-    box-shadow:0 14px 34px rgba(37,211,102,.45);transition:transform .15s,box-shadow .2s;
-  }
-  .wa:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(37,211,102,.55)}
-  .wa .waic{width:30px;height:30px;border-radius:50%;background:#fff;color:#25D366;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
-
-  /* ---------- Responsive ---------- */
-  @media(max-width:980px){
-    nav ul,.nav-phone{display:none}
-    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
-    .svc-grid,.stat-grid,.method-grid{grid-template-columns:repeat(2,1fr)}
-    .foot-grid{grid-template-columns:1fr 1fr}
-    .hero h1{font-size:38px}
-    h2{font-size:30px}
-  }
-  @media(max-width:560px){
-    .nav{height:66px;gap:12px}
-    .logo{font-size:19px;gap:9px}
-    .logo .sub{font-size:10px;white-space:nowrap}
-    .nav-cta .btn{padding:10px 14px;font-size:13.5px;white-space:nowrap}
-    .svc-grid,.stat-grid,.method-grid,.foot-grid{grid-template-columns:1fr}
-    .clients .names{justify-content:flex-start}
-    .hero-trust{flex-wrap:wrap;gap:20px}
-  }
-</style>
+<link rel="stylesheet" href="/demos/consultoria/estilo.css?v=20261224">
 </head>
 <body>
 
@@ -317,7 +72,7 @@
       </div>
       <div class="hero-card">
         <div class="pic">
-          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=80" alt="Consultores analisando relatórios e gráficos de desempenho em reunião">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80" alt="Consultores conduzindo um workshop de planejamento com a equipe do cliente">
         </div>
         <div class="hero-badge">
           <div class="ic">+38%</div>
@@ -355,40 +110,40 @@
     </div>
     <div class="svc-grid">
       <article class="svc-card">
-        <div class="ic" aria-hidden="true">◎</div>
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
         <h3>Planejamento Estratégico</h3>
         <p>Definição de objetivos, posicionamento e metas com indicadores claros e um roteiro de execução por trimestre.</p>
-        <a href="#contato" class="more">Saiba mais</a>
+        <a href="/demos/consultoria/servicos.html#planejamento-estrategico" class="more" aria-label="Saiba mais sobre Planejamento Estratégico">Saiba mais</a>
       </article>
       <article class="svc-card">
-        <div class="ic" aria-hidden="true">₿</div>
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19"/><path d="M16.5 6.5c-.9-1.2-2.5-1.9-4.5-1.9-2.6 0-4.3 1.3-4.3 3.2 0 4.6 9.1 2.4 9.1 7.2 0 2-1.8 3.3-4.8 3.3-2.2 0-4-.8-5-2.1"/></svg></div>
         <h3>Gestão Financeira</h3>
         <p>Fluxo de caixa, formação de preço, controle de custos e estrutura de capital para proteger margem e liquidez.</p>
-        <a href="#contato" class="more">Saiba mais</a>
+        <a href="/demos/consultoria/servicos.html#gestao-financeira" class="more" aria-label="Saiba mais sobre Gestão Financeira">Saiba mais</a>
       </article>
       <article class="svc-card">
-        <div class="ic" aria-hidden="true">⚙</div>
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6.5" height="6.5" rx="1.5"/><rect x="14.5" y="14.5" width="6.5" height="6.5" rx="1.5"/><path d="M9.5 6.25H14a3.75 3.75 0 0 1 3.75 3.75v4.5"/><path d="m15.5 12.3 2.25 2.2 2.25-2.2"/></svg></div>
         <h3>Processos &amp; Eficiência</h3>
         <p>Mapeamento e redesenho de processos para reduzir desperdício, padronizar a operação e ganhar produtividade.</p>
-        <a href="#contato" class="more">Saiba mais</a>
+        <a href="/demos/consultoria/servicos.html#processos-e-eficiencia" class="more" aria-label="Saiba mais sobre Processos &amp; Eficiência">Saiba mais</a>
       </article>
       <article class="svc-card">
-        <div class="ic" aria-hidden="true">↗</div>
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5l6-6 4 4 8-8"/><path d="M15 7.5h6v6"/></svg></div>
         <h3>Expansão Comercial</h3>
         <p>Estruturação de funil, metas e remuneração de vendas para escalar a receita com previsibilidade e controle.</p>
-        <a href="#contato" class="more">Saiba mais</a>
+        <a href="/demos/consultoria/servicos.html#expansao-comercial" class="more" aria-label="Saiba mais sobre Expansão Comercial">Saiba mais</a>
       </article>
       <article class="svc-card">
-        <div class="ic" aria-hidden="true">▤</div>
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".6"/><rect x="10.5" y="5" width="3" height="13" rx=".6"/><rect x="16" y="13.5" width="3" height="4.5" rx=".6"/></svg></div>
         <h3>BI &amp; Dados</h3>
         <p>Painéis de indicadores e cultura data-driven para que a liderança decida com informação em tempo real.</p>
-        <a href="#contato" class="more">Saiba mais</a>
+        <a href="/demos/consultoria/servicos.html#bi-e-dados" class="more" aria-label="Saiba mais sobre BI &amp; Dados">Saiba mais</a>
       </article>
-      <article class="svc-card" style="background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;border:none">
-        <div class="ic" style="background:rgba(255,255,255,.18)" aria-hidden="true">✦</div>
-        <h3 style="color:#fff">Não sabe por onde começar?</h3>
-        <p style="color:rgba(255,255,255,.85)">Agende um diagnóstico inicial gratuito de 45 minutos e receba um direcionamento objetivo para a sua empresa.</p>
-        <a href="#contato" class="more" style="color:#fff">Agendar diagnóstico</a>
+      <article class="svc-card is-cta">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6"/><path d="M12 17h.01"/></svg></div>
+        <h3>Não sabe por onde começar?</h3>
+        <p>Agende um diagnóstico inicial gratuito de 45 minutos e receba um direcionamento objetivo para a sua empresa.</p>
+        <a href="#contato" class="more">Agendar diagnóstico</a>
       </article>
     </div>
   </div>
@@ -465,7 +220,7 @@
       <div class="float">
         <div class="av">RM</div>
         <div>
-          <div class="ft">RicardoMello</div>
+          <div class="ft">Ricardo Mello</div>
           <div class="fs">Sócio-fundador e Diretor de Estratégia</div>
         </div>
       </div>
@@ -502,28 +257,28 @@
       <p class="lead">Conte o desafio da sua empresa e receba um diagnóstico inicial sem compromisso. Respondemos em até 1 dia útil.</p>
       <div class="info">
         <div class="item">
-          <div class="ic" aria-hidden="true">✆</div>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.9 4.9-2.4 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-2.4 4.9 1.9v3.2a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></svg></div>
           <div>
             <div class="it">Telefone / WhatsApp</div>
             <div class="iv">(11) 4003-2210</div>
           </div>
         </div>
         <div class="item">
-          <div class="ic" aria-hidden="true">✉</div>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
           <div>
             <div class="it">E-mail</div>
             <div class="iv">contato@nexoconsultoria.com.br</div>
           </div>
         </div>
         <div class="item">
-          <div class="ic" aria-hidden="true">⌖</div>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
           <div>
             <div class="it">Escritório</div>
             <div class="iv">Av. Paulista, 1842 — 14º andar · Bela Vista, São Paulo / SP</div>
           </div>
         </div>
         <div class="item">
-          <div class="ic" aria-hidden="true">◔</div>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
           <div>
             <div class="it">Atendimento</div>
             <div class="iv">Seg. a Sex., das 9h às 18h</div>
@@ -576,11 +331,11 @@
       <div>
         <h4>Serviços</h4>
         <ul>
-          <li><a href="#servicos">Planejamento Estratégico</a></li>
-          <li><a href="#servicos">Gestão Financeira</a></li>
-          <li><a href="#servicos">Processos &amp; Eficiência</a></li>
-          <li><a href="#servicos">Expansão Comercial</a></li>
-          <li><a href="#servicos">BI &amp; Dados</a></li>
+          <li><a href="/demos/consultoria/servicos.html#planejamento-estrategico">Planejamento Estratégico</a></li>
+          <li><a href="/demos/consultoria/servicos.html#gestao-financeira">Gestão Financeira</a></li>
+          <li><a href="/demos/consultoria/servicos.html#processos-e-eficiencia">Processos &amp; Eficiência</a></li>
+          <li><a href="/demos/consultoria/servicos.html#expansao-comercial">Expansão Comercial</a></li>
+          <li><a href="/demos/consultoria/servicos.html#bi-e-dados">BI &amp; Dados</a></li>
         </ul>
       </div>
       <div>
@@ -603,7 +358,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Nexo Consultoria Empresarial Ltda. · CNPJ 12.345.678/0001-90 · Todos os direitos reservados.</span>
+      <span>© 2026 Nexo Consultoria Empresarial Ltda. · CNPJ 12.345.678/0001-90 · Todos os direitos reservados.<br><span class="foot-legal"><a href="/demos/consultoria/privacidade.html">Política de privacidade</a> · Site por <a href="/">Serviços Tech</a></span></span>
       <div class="socials">
         <a href="#" aria-label="LinkedIn">in</a>
         <a href="#" aria-label="Instagram">ig</a>
@@ -615,10 +370,10 @@
 
 <!-- ===== WhatsApp float ===== -->
 <a class="wa" href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20consultoria%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." aria-label="Fale com a Nexo pelo WhatsApp" target="_blank" rel="noopener">
-  <span class="waic" aria-hidden="true">✆</span>
-  Fale no WhatsApp
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.6 1.9 6.6L3 29l7.1-2.3c1.9 1 4 1.6 6.2 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.2 1.4 1.4-4.1-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.7 4.6-10.3 10.3-10.3s10.3 4.6 10.3 10.3-4.6 10.4-10.2 10.4zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.7.7.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span class="wa-lbl">Fale no WhatsApp</span>
 </a>
 
-<script src="/demos/demo-kit.js" data-segment="consultoria" defer></script>
+<script src="/demos/demo-kit.js" data-segment="consultoria" data-brand-de="da Nexo Consultoria" defer></script>
 </body>
 </html>

@@ -9,261 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --black:#0F0F0F;
-    --black-2:#1A1A1A;
-    --graphite:#262626;
-    --graphite-2:#333333;
-    --amber:#C8962A;
-    --amber-light:#E0B452;
-    --off:#EDEAE3;
-    --muted:#9A958A;
-    --line:rgba(200,150,42,.28);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Inter',sans-serif;
-    background:var(--black);
-    color:var(--off);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,.display{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.02;text-transform:uppercase}
-  .oswald{font-family:'Oswald',sans-serif}
-  a{text-decoration:none;color:inherit}
-  img{display:block;max-width:100%}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-  .amber{color:var(--amber)}
-
-  /* ---------- HEADER ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    background:rgba(15,15,15,.86);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(200,150,42,.18);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .logo{display:flex;align-items:center;gap:12px;font-family:'Anton',sans-serif;font-size:26px;letter-spacing:1px;text-transform:uppercase}
-  .logo .mark{
-    width:38px;height:38px;border:2px solid var(--amber);
-    display:flex;align-items:center;justify-content:center;
-    color:var(--amber);font-size:20px;transform:rotate(45deg);
-  }
-  .logo .mark span{transform:rotate(-45deg)}
-  .logo b{font-weight:400}
-  .logo small{color:var(--amber);font-size:13px;letter-spacing:3px;font-family:'Oswald',sans-serif;display:block;line-height:1}
-  nav.main ul{display:flex;gap:34px;list-style:none}
-  nav.main a{
-    font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;
-    text-transform:uppercase;letter-spacing:1.5px;color:var(--off);
-    transition:color .2s;position:relative;padding:6px 0;
-  }
-  nav.main a:hover{color:var(--amber)}
-  .nav-toggle{display:none}
-  .burger{display:none}
-  .nav-cta-mobile{display:none}
-  .btn{
-    display:inline-block;font-family:'Oswald',sans-serif;font-weight:600;
-    text-transform:uppercase;letter-spacing:2px;font-size:14px;
-    padding:14px 28px;border:none;cursor:pointer;transition:.2s;
-  }
-  .btn-amber{background:var(--amber);color:#0F0F0F}
-  .btn-amber:hover{background:var(--amber-light)}
-  .btn-outline{background:transparent;color:var(--off);border:1.5px solid var(--amber)}
-  .btn-outline:hover{background:var(--amber);color:#0F0F0F}
-  .btn-lg{padding:18px 40px;font-size:16px}
-
-  /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--black);overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background-color:#161310}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
-  .hero-bg::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,rgba(15,15,15,.96) 0%,rgba(15,15,15,.8) 38%,rgba(15,15,15,.35) 100%);}
-  .hero-inner{position:relative;z-index:2;padding-top:76px}
-  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--amber);
-    font-family:'Oswald',sans-serif;letter-spacing:4px;text-transform:uppercase;font-size:14px;font-weight:500;margin-bottom:22px}
-  .eyebrow::before{content:"";width:42px;height:2px;background:var(--amber)}
-  .hero h1{font-size:96px;max-width:760px;margin-bottom:24px}
-  .hero h1 em{font-style:normal;color:var(--amber);display:block}
-  .hero p.lead{font-size:19px;color:#cfc9bd;max-width:520px;margin-bottom:38px}
-  .hero-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-  .hero-meta{display:flex;gap:44px;margin-top:64px;padding-top:34px;border-top:1px solid rgba(255,255,255,.08);max-width:620px}
-  .hero-meta .num{font-family:'Anton',sans-serif;font-size:40px;color:var(--amber);line-height:1}
-  .hero-meta span{display:block;font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:6px;font-family:'Oswald',sans-serif}
-
-  /* ---------- SECTION SHELL ---------- */
-  section{position:relative}
-  .pad{padding:110px 0}
-  .sec-head{margin-bottom:60px}
-  .sec-tag{color:var(--amber);font-family:'Oswald',sans-serif;letter-spacing:4px;text-transform:uppercase;font-size:14px;font-weight:500;display:block;margin-bottom:16px}
-  .sec-head h2{font-size:60px}
-  .sec-head .sub{color:var(--muted);font-size:17px;max-width:560px;margin-top:18px}
-
-  /* ---------- SERVICES / PRICES ---------- */
-  #servicos{background:var(--black-2)}
-  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
-  .price-row{
-    display:flex;align-items:baseline;gap:18px;
-    padding:26px 0;border-bottom:1px dashed rgba(200,150,42,.25);
-  }
-  .price-row .info{flex:0 0 auto;max-width:62%}
-  .price-row .info h3{font-family:'Oswald',sans-serif;font-weight:600;text-transform:none;font-size:21px;letter-spacing:0;margin-bottom:4px}
-  .price-row .info p{font-size:14px;color:var(--muted);line-height:1.45}
-  .price-row .dots{flex:1 1 auto;border-bottom:2px dotted rgba(255,255,255,.16);transform:translateY(-6px)}
-  .price-row .price{flex:0 0 auto;font-family:'Anton',sans-serif;font-size:30px;color:var(--amber);white-space:nowrap}
-  .price-row .price small{font-size:15px;color:var(--off);opacity:.6;font-family:'Oswald',sans-serif}
-  .price-note{margin-top:44px;display:flex;gap:14px;align-items:center;color:var(--muted);font-size:14px}
-  .price-note span{color:var(--amber);font-family:'Oswald',sans-serif;letter-spacing:1px}
-
-  /* ---------- GALLERY ---------- */
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
-  .g-item{position:relative;overflow:hidden;background-color:#1f1b16}
-  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .3s}
-  .g-item:hover img{transform:scale(1.06)}
-  .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,15,15,.7));opacity:0;transition:.3s}
-  .g-item:hover::after{opacity:1}
-  .g-tall{grid-row:span 2}
-  .g-wide{grid-column:span 2}
-
-  /* ---------- ABOUT ---------- */
-  #sobre{background:var(--black)}
-  .about{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
-  .about-img{position:relative}
-  .about-img .frame{position:relative;aspect-ratio:4/5;background-color:#1f1b16;overflow:hidden}
-  .about-img .frame img{width:100%;height:100%;object-fit:cover}
-  .about-img .badge{
-    position:absolute;bottom:-26px;left:-26px;background:var(--amber);color:#0F0F0F;
-    padding:24px 30px;font-family:'Anton',sans-serif;line-height:1;
-  }
-  .about-img .badge .big{font-size:46px;display:block}
-  .about-img .badge .small{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-  .about h2{font-size:56px;margin-bottom:26px}
-  .about p{color:#c5bfb3;font-size:16px;margin-bottom:18px}
-  .about .feats{list-style:none;margin-top:30px;display:grid;gap:16px}
-  .about .feats li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--off)}
-  .about .feats .ic{color:var(--amber);font-family:'Anton';font-size:18px;flex:0 0 auto;line-height:1.4}
-
-  /* ---------- TEAM ---------- */
-  #equipe{background:var(--black-2)}
-  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .barber{background:var(--black);border:1px solid rgba(255,255,255,.06)}
-  .barber .ph{aspect-ratio:1/1.12;background-color:#1f1b16;overflow:hidden;position:relative}
-  .barber .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:.4s}
-  .barber:hover .ph img{filter:grayscale(0);transform:scale(1.04)}
-  .barber .body{padding:24px 26px 28px}
-  .barber h3{font-family:'Oswald',sans-serif;font-weight:600;text-transform:none;font-size:22px;letter-spacing:0}
-  .barber .role{color:var(--amber);font-family:'Oswald',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin:4px 0 12px}
-  .barber p{font-size:14px;color:var(--muted)}
-  .barber .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
-  .barber .tags span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--off);border:1px solid var(--line);padding:5px 10px;font-family:'Oswald',sans-serif}
-
-  /* ---------- HOURS / LOCATION ---------- */
-  #contato{background:var(--black);position:relative}
-  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .hours-grid .col{padding:64px}
-  .hours-grid .left{background:var(--black-2);border:1px solid rgba(255,255,255,.06)}
-  .hours-grid .right{position:relative;overflow:hidden;background-color:#161310;min-height:440px}
-  .hours-grid .right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
-  .hours-grid .right::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,15,15,.8),rgba(15,15,15,.55))}
-  .hours-grid .right .ov{position:relative;z-index:2}
-  .hours-grid h3{font-size:34px;margin-bottom:28px}
-  .hr-line{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
-  .hr-line span:first-child{color:var(--off);font-family:'Oswald',sans-serif;letter-spacing:.5px}
-  .hr-line span:last-child{color:var(--amber);font-family:'Oswald',sans-serif;font-weight:500}
-  .hr-line.closed span:last-child{color:var(--muted)}
-  .contact-block{margin-top:6px}
-  .contact-block .row{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
-  .contact-block .ic{width:42px;height:42px;flex:0 0 auto;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:18px}
-  .contact-block .row .t small{display:block;color:var(--muted);font-family:'Oswald',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-bottom:3px}
-  .contact-block .row .t b{font-family:'Oswald',sans-serif;font-weight:500;font-size:18px}
-
-  /* ---------- CTA STRIP ---------- */
-  .cta-strip{background:var(--amber);color:#0F0F0F;padding:60px 0}
-  .cta-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-  .cta-strip h2{font-size:48px;color:#0F0F0F;max-width:680px}
-  .cta-strip .btn-dark{background:#0F0F0F;color:var(--off)}
-  .cta-strip .btn-dark:hover{background:#262626}
-
-  /* ---------- FOOTER ---------- */
-  footer{background:#0B0B0B;padding:70px 0 32px;border-top:1px solid rgba(200,150,42,.18)}
-  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
-  .f-grid p{color:var(--muted);font-size:14px;margin-top:18px;max-width:280px}
-  .f-grid h4{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:14px;color:var(--amber);margin-bottom:18px}
-  .f-grid ul{list-style:none}
-  .f-grid li{margin-bottom:11px}
-  .f-grid a,.f-grid li{color:#b8b2a6;font-size:14px;transition:.2s}
-  .f-grid a:hover{color:var(--amber)}
-  .f-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;border-top:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:13px;flex-wrap:wrap;gap:12px}
-  .socials{display:flex;gap:12px}
-  .socials a{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--off);font-family:'Oswald',sans-serif;font-size:13px;transition:.2s}
-  .socials a:hover{background:var(--amber);color:#0F0F0F;border-color:var(--amber)}
-
-  /* ---------- WHATSAPP FLOAT ---------- */
-  .wa{
-    position:fixed;right:26px;bottom:26px;z-index:200;
-    display:flex;align-items:center;gap:12px;
-    background:#25D366;color:#0B2D17;
-    padding:14px 20px 14px 16px;border-radius:50px;
-    font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:14px;
-    box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.2s;
-  }
-  .wa:hover{transform:translateY(-3px)}
-  .wa .wac{width:30px;height:30px;border-radius:50%;background:#0B2D17;color:#25D366;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
-
-  /* ---------- RESPONSIVE ---------- */
-  @media(max-width:980px){
-    .hero h1{font-size:64px}
-    .price-grid,.about,.team,.hours-grid,.f-grid,.gallery{grid-template-columns:1fr}
-    .gallery{grid-auto-rows:200px}
-    .g-tall,.g-wide{grid-row:auto;grid-column:auto}
-    .hours-grid .col{padding:40px}
-    .sec-head h2{font-size:42px}
-
-    /* ---- Menu mobile (hambúrguer) ---- */
-    .nav-cta-desktop{display:none}
-    .burger{
-      display:flex;flex-direction:column;justify-content:center;gap:5px;
-      width:46px;height:42px;cursor:pointer;flex:0 0 auto;
-      border:1px solid var(--line);background:transparent;
-    }
-    .burger span{width:22px;height:2px;margin:0 auto;background:var(--amber);transition:transform .25s,opacity .25s}
-    nav.main{
-      position:absolute;top:100%;left:0;right:0;
-      background:rgba(15,15,15,.98);backdrop-filter:blur(10px);
-      border-bottom:1px solid rgba(200,150,42,.18);
-      max-height:0;overflow:hidden;transition:max-height .3s ease;
-    }
-    nav.main ul{flex-direction:column;gap:0;padding:6px 0}
-    nav.main li{border-top:1px solid rgba(255,255,255,.06)}
-    nav.main li:first-child{border-top:none}
-    nav.main a{display:block;padding:16px 32px;letter-spacing:2px}
-    .nav-cta-mobile{display:block;padding:16px 32px 22px;border-top:1px solid rgba(255,255,255,.06)}
-    .nav-cta-mobile a{display:block;text-align:center;padding:15px}
-    .nav-toggle:checked ~ nav.main{max-height:80vh}
-    .nav-toggle:checked ~ .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-    .nav-toggle:checked ~ .burger span:nth-child(2){opacity:0}
-    .nav-toggle:checked ~ .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  }
-  @media(max-width:560px){
-    .wrap{padding:0 20px}
-    .hero h1{font-size:46px}
-    .hero-meta{gap:24px;flex-wrap:wrap}
-    .cta-strip h2{font-size:32px}
-    .wa span.lbl{display:none}
-    .logo{font-size:20px;gap:9px;letter-spacing:.5px}
-    .logo .mark{width:32px;height:32px;font-size:17px}
-    .logo small{font-size:10.5px;letter-spacing:2px}
-    .about-img .badge{left:12px;bottom:-20px;padding:18px 22px}
-    .price-row{gap:14px}
-    .price-row .dots{display:none}
-    .price-row .info{flex:1 1 0;min-width:0;max-width:none}
-    .price-row .price{font-size:26px;text-align:right}
-    .price-row .price small{display:block;font-size:12px}
-  }
-</style>
+<link rel="stylesheet" href="/demos/barbearia/estilo.css?v=20261224">
 </head>
 <body>
 
@@ -352,7 +98,7 @@
         <div class="price">R$ 120 <small>a partir</small></div>
       </div>
     </div>
-    <p class="price-note"><span>★ NAVALHA CLUB</span>&nbsp; Assinatura mensal de corte + barba ilimitados por R$ 199/mês. Pergunte ao seu barbeiro.</p>
+    <p class="price-note"><span>★ NAVALHA CLUB</span>&nbsp; Assinatura mensal de corte + barba ilimitados por R$ 199/mês. <a href="/demos/barbearia/clube.html">Conheça os planos do clube &rarr;</a></p>
   </div>
 </section>
 
@@ -368,10 +114,10 @@
         <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1600&q=80" alt="Corte masculino degradê finalizado">
       </div>
       <div class="g-item g-wide">
-        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=80" alt="Barbeiro aparando barba de cliente">
+        <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1600&q=80" alt="Barbeiro acertando a barba de um cliente com a navalha">
       </div>
       <div class="g-item">
-        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1600&q=80" alt="Cadeira de barbeiro clássica em ambiente escuro">
+        <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1600&q=80" alt="Cadeira de barbeiro clássica em ambiente escuro">
       </div>
       <div class="g-item">
         <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1600&q=80" alt="Detalhe de corte com máquina na nuca">
@@ -463,19 +209,19 @@
         <div class="hr-line closed"><span>Feriados</span><span>Sob consulta</span></div>
       </div>
       <div class="col right">
-        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=80" alt="Fachada e ambiente da Navalha Barbearia Club">
+        <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=1600&q=80" alt="Barbeiro atendendo um cliente no salão da Navalha Barbearia Club">
         <div class="ov contact-block">
           <h3>Fala com a gente</h3>
           <div class="row">
-            <div class="ic">◉</div>
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
             <div class="t"><small>Endereço</small><b>Rua Aspicuelta, 478 — Vila Madalena<br>São Paulo · SP · 05433-011</b></div>
           </div>
           <div class="row">
-            <div class="ic">✆</div>
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.9 4.9-2.4 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-2.4 4.9 1.9v3.2a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></svg></div>
             <div class="t"><small>Telefone / WhatsApp</small><b>(11) 95412-8870</b></div>
           </div>
           <div class="row">
-            <div class="ic">✦</div>
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 14h.01M15.5 14h.01M8 17l-2 4M16 17l2 4"/></svg></div>
             <div class="t"><small>Estação mais próxima</small><b>Metrô Vila Madalena — 6 min a pé</b></div>
           </div>
           <a href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20barbearia%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." class="btn btn-amber" style="margin-top:8px">Agendar pelo WhatsApp</a>
@@ -508,6 +254,7 @@
           <li><a href="#galeria">Trabalhos</a></li>
           <li><a href="#sobre">A Casa</a></li>
           <li><a href="#equipe">Barbeiros</a></li>
+          <li><a href="/demos/barbearia/clube.html">Navalha Club</a></li>
         </ul>
       </div>
       <div>
@@ -530,7 +277,7 @@
       </div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 Navalha Barbearia Club · CNPJ 28.114.530/0001-72 · Todos os direitos reservados.</span>
+      <span>© 2026 Navalha Barbearia Club · CNPJ 28.114.530/0001-72 · Todos os direitos reservados.<br><span class="foot-legal"><a href="/demos/barbearia/privacidade.html">Política de privacidade</a> · Site por <a href="/">Serviços Tech</a></span></span>
       <div class="socials">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="Facebook">FB</a>
@@ -542,7 +289,7 @@
 
 <!-- WHATSAPP FLOAT -->
 <a class="wa" href="https://wa.me/5511915155349?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20barbearia%20no%20portf%C3%B3lio%20da%20Servi%C3%A7os%20Tech%20e%20quero%20um%20parecido." aria-label="Falar no WhatsApp">
-  <span class="wac">✆</span><span class="lbl">Agendar no WhatsApp</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.6 1.9 6.6L3 29l7.1-2.3c1.9 1 4 1.6 6.2 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.2 1.4 1.4-4.1-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.7 4.6-10.3 10.3-10.3s10.3 4.6 10.3 10.3-4.6 10.4-10.2 10.4zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.7.7.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg><span class="lbl">Agendar no WhatsApp</span>
 </a>
 
 <script>
@@ -554,6 +301,6 @@
   });
 </script>
 
-<script src="/demos/demo-kit.js" data-segment="barbearia" defer></script>
+<script src="/demos/demo-kit.js" data-segment="barbearia" data-brand-de="da Navalha Barbearia Club" defer></script>
 </body>
 </html>
