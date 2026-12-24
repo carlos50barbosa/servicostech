@@ -166,7 +166,7 @@ const projects = [
       }
     },
     gallery: [
-      "https://images.unsplash.com/photo-1581091870622-1e7e19f08eba?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=85"
     ]
